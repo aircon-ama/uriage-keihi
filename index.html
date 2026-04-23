@@ -9,434 +9,229 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#f0f2f5;
-  --sf:#ffffff;
-  --sf2:#e8ecf0;
-  --sf3:#dde2e8;
-  --bd:rgba(0,0,0,.07);
-  --bd2:rgba(0,0,0,.14);
-  --tx:#1a1d23;
-  --tx2:#5a6070;
-  --tx3:#9aa0ac;
-  --acma-blue:#2196c8;
-  --acma-green:#7dc242;
-  --acma-gray:#58595b;
-  --profit:#1e8a4a;
-  --profit-bg:#e8f5ee;
-  --red:#c0392b;
-  --red-bg:#fdf0ed;
-  --warn:#e67e00;
-  --warn-bg:#fff3e0;
-  --r:12px;
-  --rl:16px;
-  --shadow:0 2px 12px rgba(0,0,0,.08);
-  --shadow-lg:0 8px 32px rgba(0,0,0,.12);
+  --bg:#f0f2f5;--sf:#ffffff;--sf2:#e8ecf0;--bd:rgba(0,0,0,.07);--bd2:rgba(0,0,0,.14);
+  --tx:#1a1d23;--tx2:#5a6070;--tx3:#9aa0ac;
+  --blue:#2196c8;--green:#7dc242;--profit:#1e8a4a;--profit-bg:#e8f5ee;
+  --red:#c0392b;--red-bg:#fdf0ed;--warn:#e67e00;--warn-bg:#fff3e0;
+  --r:12px;--rl:16px;
+  --shadow:0 2px 12px rgba(0,0,0,.08);--shadow-lg:0 8px 32px rgba(0,0,0,.12);
 }
-body{
-  font-family:'Noto Sans JP','DM Sans',sans-serif;
-  background:var(--bg);
-  color:var(--tx);
-  min-height:100vh;
-  font-size:14px;
-  line-height:1.6;
-}
+body{font-family:'Noto Sans JP','DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;font-size:14px;line-height:1.6;}
 
-/* ===== HEADER ===== */
-.app-header{
-  background:#1a1d23;
-  padding:0 24px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  height:64px;
-  position:sticky;
-  top:0;
-  z-index:100;
-  box-shadow:0 2px 16px rgba(0,0,0,.25);
-}
-.h-brand{display:flex;align-items:center;gap:12px;}
-.h-logo{height:44px;width:auto;object-fit:contain;}
-.h-tagline{
-  font-size:11px;
-  color:rgba(255,255,255,.5);
-  letter-spacing:.5px;
-  font-weight:400;
-  margin-top:1px;
-}
-.h-actions{display:flex;gap:10px;}
-.btn-hdr{
-  padding:9px 20px;
-  border-radius:10px;
-  font-size:13px;
-  font-weight:700;
-  cursor:pointer;
-  border:none;
-  white-space:nowrap;
-  transition:all .2s;
-  letter-spacing:.2px;
-  font-family:inherit;
-}
-.btn-hdr.sales{background:var(--acma-blue);color:#fff;}
-.btn-hdr.sales:hover{background:#1a7aad;transform:translateY(-1px);box-shadow:0 4px 12px rgba(33,150,200,.4);}
+/* HEADER */
+.app-header{background:#1a1d23;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.25);}
+.h-tagline{font-size:11px;color:rgba(255,255,255,.6);font-weight:600;letter-spacing:.3px;}
+.h-actions{display:flex;gap:8px;}
+.btn-hdr{padding:8px 16px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:none;white-space:nowrap;transition:all .2s;font-family:inherit;}
+.btn-hdr.sales{background:var(--blue);color:#fff;}
 .btn-hdr.exp{background:var(--red);color:#fff;}
-.btn-hdr.exp:hover{background:#b52828;transform:translateY(-1px);box-shadow:0 4px 12px rgba(214,48,49,.4);}
+@media(max-width:640px){.h-actions{display:none;}.app-header{height:52px;}}
 
-/* ===== NAV ===== */
-.app-nav{
-  background:var(--sf);
-  border-bottom:1px solid var(--bd);
-  padding:0 20px;
-  display:flex;
-  gap:0;
-  overflow-x:auto;
-  box-shadow:0 1px 4px rgba(0,0,0,.05);
-}
-.nb{
-  padding:16px 20px;
-  font-size:13px;
-  font-weight:700;
-  border:none;
-  background:none;
-  color:var(--tx2);
-  cursor:pointer;
-  border-bottom:3px solid transparent;
-  transition:all .15s;
-  white-space:nowrap;
-  font-family:inherit;
-  letter-spacing:.2px;
-}
-.nb:hover{color:var(--acma-blue);}
-.nb.active{color:var(--acma-blue);border-bottom-color:var(--acma-blue);}
+/* NAV */
+.app-nav{background:var(--sf);border-bottom:1px solid var(--bd);display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.nb{padding:14px 14px;font-size:12px;font-weight:700;border:none;background:none;color:var(--tx2);cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;white-space:nowrap;font-family:inherit;}
+.nb:hover{color:var(--blue);}
+.nb.active{color:var(--blue);border-bottom-color:var(--blue);}
+@media(max-width:640px){.nb{padding:12px 10px;font-size:11px;}}
 
-/* ===== WRAP ===== */
-.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 80px;}
+/* LAYOUT */
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 100px;}
 .sec{display:none;}.sec.active{display:block;}
+@media(max-width:640px){.wrap{padding:14px 12px 100px;}}
 
-/* ===== SECTION TITLE ===== */
-.sec-title{
-  font-size:22px;
-  font-weight:900;
-  letter-spacing:-.5px;
-  margin-bottom:20px;
-  color:var(--tx);
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-.sec-title::after{
-  content:'';
-  flex:1;
-  height:2px;
-  background:linear-gradient(90deg,var(--acma-blue),transparent);
-  border-radius:2px;
-  margin-left:8px;
-}
+/* SECTION TITLE */
+.sec-title{font-size:20px;font-weight:900;letter-spacing:-.5px;margin-bottom:16px;color:var(--tx);display:flex;align-items:center;gap:8px;}
+.sec-title::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--blue),transparent);border-radius:2px;margin-left:8px;}
+@media(max-width:640px){.sec-title{font-size:17px;margin-bottom:14px;}.sec-title::after{display:none;}}
 
-/* ===== METRIC CARDS ===== */
-.mg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
-.mg3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
-.mg4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
-@media(max-width:640px){
-  .mg4{grid-template-columns:1fr 1fr;}
-  .mg3{grid-template-columns:1fr 1fr;}
-  .h-actions{display:none;}
-}
-.mc{
-  background:var(--sf);
-  border-radius:var(--rl);
-  padding:18px 20px;
-  box-shadow:var(--shadow);
-  border:1px solid var(--bd);
-  position:relative;
-  overflow:hidden;
-  transition:transform .15s;
-}
-.mc:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
-.mc-accent{
-  position:absolute;
-  top:0;left:0;right:0;
-  height:3px;
-  border-radius:var(--rl) var(--rl) 0 0;
-}
-.mc-l{font-size:11px;color:var(--tx2);font-weight:700;letter-spacing:.5px;margin-bottom:6px;text-transform:uppercase;}
-.mc-v{font-size:26px;font-weight:900;letter-spacing:-1px;line-height:1;}
-.mc-s{font-size:11px;color:var(--tx3);margin-top:4px;}
+/* GRIDS */
+.mg4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.mg3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.mg2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+@media(max-width:900px){.mg4{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.mg3{grid-template-columns:1fr 1fr;}.mg4{grid-template-columns:1fr 1fr;}}
 
-/* ===== CARDS ===== */
-.card{
-  background:var(--sf);
-  border-radius:var(--rl);
-  padding:20px 22px;
-  margin-bottom:16px;
-  box-shadow:var(--shadow);
-  border:1px solid var(--bd);
-}
-.card-t{
-  font-size:15px;
-  font-weight:800;
-  margin-bottom:16px;
-  color:var(--tx);
-  letter-spacing:-.2px;
-}
+/* METRIC CARDS */
+.mc{background:var(--sf);border-radius:var(--rl);padding:14px 14px;box-shadow:var(--shadow);border:1px solid var(--bd);position:relative;overflow:hidden;}
+.mc-accent{position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--rl) var(--rl) 0 0;}
+.mc-l{font-size:10px;color:var(--tx2);font-weight:700;letter-spacing:.5px;margin-bottom:5px;text-transform:uppercase;line-height:1.4;}
+.mc-v{font-size:22px;font-weight:900;letter-spacing:-1px;line-height:1;}
+.mc-s{font-size:11px;color:var(--tx3);margin-top:3px;}
+@media(max-width:640px){.mc{padding:12px 11px;}.mc-v{font-size:19px;}.mc-l{font-size:9px;}}
 
-/* ===== TABLE ===== */
-.tc{
-  background:var(--sf);
-  border-radius:var(--rl);
-  overflow:hidden;
-  margin-bottom:16px;
-  box-shadow:var(--shadow);
-  border:1px solid var(--bd);
-}
-table{width:100%;border-collapse:collapse;}
-th{
-  font-size:11px;font-weight:700;color:var(--tx2);
-  padding:11px 13px;background:var(--sf2);
-  text-align:left;border-bottom:1px solid var(--bd);
-  white-space:nowrap;letter-spacing:.4px;text-transform:uppercase;
-}
-td{padding:12px 13px;border-bottom:1px solid var(--bd);vertical-align:middle;font-size:13px;}
+/* CARDS */
+.card{background:var(--sf);border-radius:var(--rl);padding:18px 16px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid var(--bd);}
+.card-t{font-size:14px;font-weight:800;margin-bottom:14px;color:var(--tx);}
+@media(max-width:640px){.card{padding:14px 12px;margin-bottom:12px;}}
+
+/* TABLE */
+.tc{background:var(--sf);border-radius:var(--rl);overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid var(--bd);overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;min-width:320px;}
+th{font-size:10px;font-weight:700;color:var(--tx2);padding:10px 11px;background:var(--sf2);text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap;letter-spacing:.4px;text-transform:uppercase;}
+td{padding:11px;border-bottom:1px solid var(--bd);vertical-align:middle;font-size:12px;}
 tr:last-child td{border-bottom:none;}
 tr:hover td{background:#f8f9fb;}
-.empty{text-align:center;padding:40px;color:var(--tx3);font-size:13px;}
+.empty{text-align:center;padding:32px;color:var(--tx3);font-size:13px;}
 
-/* ===== BADGES ===== */
-.bdg{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.3px;}
-.b-paid{background:#e8f5ee;color:#1e8a4a;}
-.b-unpaid{background:#fff3e0;color:#e67e00;}
-.b-cash{background:#e8f5ee;color:#1e8a4a;}
-.b-card{background:#e3f2fd;color:#1565c0;}
-.b-job{background:#e3f2fd;color:var(--acma-blue);}
-.b-other{background:#f3e5f5;color:#7b1fa2;}
-.b-fixed{background:#f0eafa;color:#4a1e8a;}
+/* BADGES */
+.bdg{display:inline-block;padding:2px 9px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.3px;white-space:nowrap;}
+.b-paid{background:#e8f5ee;color:#1e8a4a;}.b-unpaid{background:#fff3e0;color:#e67e00;}
+.b-cash{background:#e8f5ee;color:#1e8a4a;}.b-card{background:#e3f2fd;color:#1565c0;}
+.b-job{background:#e3f2fd;color:var(--blue);}.b-other{background:#f3e5f5;color:#7b1fa2;}
 
-/* ===== FILTERS ===== */
-.fr{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;}
-.fr input,.fr select{
-  font-size:13px;padding:9px 12px;
-  border:1px solid var(--bd2);border-radius:10px;
-  background:var(--sf);color:var(--tx);outline:none;
-  font-family:inherit;transition:border-color .15s;
-}
-.fr input:focus,.fr select:focus{border-color:var(--acma-blue);}
-.er{display:flex;justify-content:flex-end;margin-bottom:12px;gap:8px;}
+/* FILTERS */
+.fr{display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap;align-items:center;}
+.fr input,.fr select{font-size:12px;padding:8px 10px;border:1px solid var(--bd2);border-radius:9px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;transition:border-color .15s;}
+.fr input:focus,.fr select:focus{border-color:var(--blue);}
+.er{display:flex;justify-content:flex-end;margin-bottom:10px;gap:8px;}
+@media(max-width:640px){.er{justify-content:flex-start;}}
 
-/* ===== BUTTONS ===== */
-.btn{
-  padding:9px 18px;border-radius:10px;font-size:13px;font-weight:700;
-  cursor:pointer;border:1.5px solid var(--bd2);background:none;color:var(--tx);
-  transition:all .15s;font-family:inherit;letter-spacing:.2px;
-}
-.btn:hover{background:var(--sf2);border-color:var(--acma-blue);color:var(--acma-blue);}
+/* BUTTONS */
+.btn{padding:8px 16px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--bd2);background:none;color:var(--tx);transition:all .15s;font-family:inherit;}
+.btn:hover{background:var(--sf2);border-color:var(--blue);color:var(--blue);}
 .btn-p{background:var(--tx);color:#fff;border-color:var(--tx);}
-.btn-p:hover{background:#2d3340;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.2);}
-.btn-sm{
-  padding:5px 11px;font-size:11px;border-radius:8px;cursor:pointer;
-  border:1px solid var(--bd2);background:none;color:var(--tx2);
-  transition:all .12s;font-family:inherit;font-weight:600;
-}
-.btn-sm:hover{background:var(--sf2);color:var(--acma-blue);border-color:var(--acma-blue);}
+.btn-p:hover{background:#2d3340;}
+.btn-sm{padding:4px 9px;font-size:10px;border-radius:7px;cursor:pointer;border:1px solid var(--bd2);background:none;color:var(--tx2);transition:all .12s;font-family:inherit;font-weight:600;}
+.btn-sm:hover{background:var(--sf2);color:var(--blue);border-color:var(--blue);}
 .btn-d{border-color:var(--red);color:var(--red);}
-.btn-d:hover{background:var(--red-bg);border-color:var(--red);}
+.btn-d:hover{background:var(--red-bg);}
 
-/* ===== SPINNER ===== */
-.spinner-overlay{
-  display:none;position:fixed;inset:0;
-  background:rgba(26,29,35,.7);
-  z-index:999;align-items:center;justify-content:center;
-  flex-direction:column;gap:20px;
-  backdrop-filter:blur(4px);
-}
+/* SPINNER */
+.spinner-overlay{display:none;position:fixed;inset:0;background:rgba(26,29,35,.7);z-index:999;align-items:center;justify-content:center;flex-direction:column;gap:20px;backdrop-filter:blur(4px);}
 .spinner-overlay.show{display:flex;}
-.spinner-ring{width:64px;height:64px;border:6px solid rgba(255,255,255,.2);border-top:6px solid var(--acma-blue);border-radius:50%;animation:spin .8s linear infinite;}
-@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.spinner-text{color:#fff;font-size:15px;font-weight:700;letter-spacing:.5px;}
-.spinner-bar{
-  width:160px;height:3px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;
-}
-.spinner-bar-fill{
-  height:100%;background:var(--acma-blue);border-radius:99px;
-  animation:progress .6s ease-out forwards;
-}
+.spinner-ring{width:56px;height:56px;border:5px solid rgba(255,255,255,.2);border-top:5px solid var(--blue);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner-text{color:#fff;font-size:14px;font-weight:700;}
+.spinner-bar{width:140px;height:3px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;}
+.spinner-bar-fill{height:100%;background:var(--blue);border-radius:99px;animation:progress .6s ease-out forwards;}
 @keyframes progress{from{width:0%}to{width:100%}}
 
-/* ===== MODAL ===== */
-.mov{
-  display:none;position:fixed;inset:0;
-  background:rgba(26,29,35,.6);z-index:200;
-  align-items:center;justify-content:center;padding:16px;
-  backdrop-filter:blur(3px);
-}
+/* MODAL */
+.mov{display:none;position:fixed;inset:0;background:rgba(26,29,35,.6);z-index:200;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(3px);}
 .mov.open{display:flex;}
-.modal{
-  background:var(--sf);border-radius:20px;padding:28px;
-  width:100%;max-width:560px;max-height:92vh;overflow-y:auto;
-  box-shadow:0 24px 60px rgba(0,0,0,.3);
-  animation:modal-in .2s cubic-bezier(.34,1.56,.64,1);
-}
-@keyframes modal-in{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
-.mhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
-.mt2{font-size:18px;font-weight:900;letter-spacing:-.3px;}
-.mc3{
-  background:var(--sf2);border:none;width:32px;height:32px;border-radius:50%;
-  font-size:18px;cursor:pointer;color:var(--tx2);display:flex;align-items:center;
-  justify-content:center;transition:all .15s;line-height:1;
-}
+.modal{background:var(--sf);border-radius:18px;padding:24px;width:100%;max-width:540px;max-height:94vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:modal-in .2s cubic-bezier(.34,1.56,.64,1);}
+@keyframes modal-in{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+.mhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.mt2{font-size:17px;font-weight:900;letter-spacing:-.3px;}
+.mc3{background:var(--sf2);border:none;width:30px;height:30px;border-radius:50%;font-size:17px;cursor:pointer;color:var(--tx2);display:flex;align-items:center;justify-content:center;transition:all .15s;}
 .mc3:hover{background:var(--bd2);color:var(--tx);}
-.modal-note{
-  font-size:12px;color:var(--tx2);
-  background:linear-gradient(135deg,#e3f2fd,#e8f5ee);
-  border:1px solid rgba(33,150,200,.2);
-  border-radius:10px;padding:10px 14px;margin-bottom:16px;
-  line-height:1.6;
-}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.ff{display:flex;flex-direction:column;gap:6px;}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ff{display:flex;flex-direction:column;gap:5px;}
 .ff.full{grid-column:1/-1;}
-.ff label{font-size:12px;font-weight:700;color:var(--tx2);letter-spacing:.3px;}
-.ff input,.ff select,.ff textarea{
-  font-size:14px;padding:10px 13px;
-  border:1.5px solid var(--bd2);border-radius:10px;
-  background:var(--sf);color:var(--tx);outline:none;
-  font-family:inherit;transition:border-color .15s, box-shadow .15s;
-}
-.ff input:focus,.ff select:focus,.ff textarea:focus{
-  border-color:var(--acma-blue);
-  box-shadow:0 0 0 3px rgba(33,150,200,.12);
-}
-.ff textarea{resize:vertical;min-height:56px;}
-.mbr{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;}
-
-/* ===== BAR CHART ===== */
-.brow{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-.blbl{font-size:12px;color:var(--tx2);width:46px;text-align:right;flex-shrink:0;font-weight:600;}
-.bbg{flex:1;background:var(--sf2);border-radius:6px;height:16px;overflow:hidden;}
-.bfill{height:100%;border-radius:6px;transition:width .6s cubic-bezier(.4,0,.2,1);}
-.bval{font-size:12px;color:var(--tx2);width:76px;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums;font-weight:600;}
-
-/* ===== FIXED COST ITEMS ===== */
-.fixed-total-bar{
-  display:flex;align-items:center;justify-content:space-between;
-  background:linear-gradient(135deg,#fdecea,#fff3e0);
-  border:1.5px solid #e57373;border-radius:var(--r);
-  padding:14px 18px;margin-bottom:16px;
-}
-.fixed-total-label{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.3px;}
-.fixed-total-amt{font-size:20px;font-weight:900;color:var(--red);letter-spacing:-.5px;}
-.fixed-item{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 16px;border:1px solid var(--bd);border-radius:12px;
-  background:var(--sf);margin-bottom:8px;
-  transition:box-shadow .15s;
-}
-.fixed-item:hover{box-shadow:var(--shadow);}
-.fixed-item-info{flex:1;}
-.fixed-item-name{font-size:14px;font-weight:700;}
-.fixed-item-amt{font-size:18px;font-weight:900;color:var(--red);margin-top:2px;letter-spacing:-.5px;}
-.fixed-item-desc{font-size:11px;color:var(--tx3);margin-top:2px;}
-.fixed-item-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
-
-/* ===== SETTINGS ===== */
-.setting-block{
-  background:var(--sf);border-radius:var(--rl);
-  padding:22px 24px;margin-bottom:16px;
-  box-shadow:var(--shadow);border:1px solid var(--bd);
-}
-.setting-block-t{
-  font-size:15px;font-weight:800;margin-bottom:16px;
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-}
-.setting-block-t-sub{font-size:11px;font-weight:500;color:var(--tx2);}
-.stags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;min-height:30px;}
-.stag{
-  display:flex;align-items:center;gap:6px;
-  padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;
-  background:var(--sf2);border:1px solid var(--bd);
-  transition:all .15s;
-}
-.stag:hover{border-color:var(--acma-blue);}
-.sdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
-.stag-del{cursor:pointer;color:var(--tx3);font-size:15px;line-height:1;transition:color .12s;}
-.stag-del:hover{color:var(--red);}
-.sadd{display:flex;gap:8px;}
-.sadd input{
-  flex:1;font-size:13px;padding:10px 13px;
-  border:1.5px solid var(--bd2);border-radius:10px;
-  background:var(--sf);color:var(--tx);outline:none;font-family:inherit;
-}
-.sadd input:focus{border-color:var(--acma-blue);}
-
-/* ===== CONFIRMATION AREA ===== */
-.ar{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px;}
-.ar:last-child{border-bottom:none;}
-.ar.tot{font-weight:900;font-size:16px;padding-top:14px;border-top:2px solid var(--tx);border-bottom:none;}
-.ar.ind{padding-left:20px;color:var(--tx2);font-size:12px;}
-.ar.shd{font-weight:800;font-size:12px;padding-top:16px;letter-spacing:.6px;color:var(--acma-blue);text-transform:uppercase;}
-.hint{
-  font-size:11px;color:var(--tx2);
-  background:var(--sf2);border-radius:10px;
-  padding:12px 14px;margin-top:12px;line-height:1.7;
-  border-left:3px solid var(--acma-blue);
-}
-
-/* ===== FLOATING ADD BTNS (mobile) ===== */
+.ff label{font-size:11px;font-weight:700;color:var(--tx2);letter-spacing:.3px;}
+.ff input,.ff select,.ff textarea{font-size:13px;padding:9px 11px;border:1.5px solid var(--bd2);border-radius:9px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;transition:border-color .15s,box-shadow .15s;}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(33,150,200,.1);}
+.ff textarea{resize:vertical;min-height:52px;}
+.mbr{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;}
 @media(max-width:640px){
-  .float-btns{
-    display:flex;position:fixed;bottom:20px;right:16px;
-    flex-direction:column;gap:10px;z-index:90;
-  }
-  .float-btn{
-    padding:14px 20px;border-radius:14px;font-size:14px;font-weight:800;
-    cursor:pointer;border:none;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3);
-    font-family:inherit;
-  }
+  .modal{padding:18px;border-radius:14px;max-height:96vh;}
+  .fg{grid-template-columns:1fr;}
+  .mbr{flex-direction:column-reverse;}
+  .mbr .btn{width:100%;text-align:center;}
 }
-@media(min-width:641px){.float-btns{display:none;}}
+
+/* BAR CHART */
+.brow{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.blbl{font-size:11px;color:var(--tx2);width:42px;text-align:right;flex-shrink:0;font-weight:600;}
+.bbg{flex:1;background:var(--sf2);border-radius:5px;height:14px;overflow:hidden;}
+.bfill{height:100%;border-radius:5px;transition:width .6s cubic-bezier(.4,0,.2,1);}
+.bval{font-size:11px;color:var(--tx2);width:68px;text-align:right;flex-shrink:0;font-weight:600;}
+
+/* FIXED COST */
+.fixed-total-bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#fdecea,#fff3e0);border:1.5px solid #e57373;border-radius:var(--r);padding:12px 16px;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.fixed-total-label{font-size:11px;font-weight:800;color:var(--red);}
+.fixed-total-amt{font-size:18px;font-weight:900;color:var(--red);letter-spacing:-.5px;}
+.fixed-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--bd);border-radius:11px;background:var(--sf);margin-bottom:8px;flex-wrap:wrap;gap:8px;}
+.fixed-item:hover{box-shadow:var(--shadow);}
+.fixed-item-info{flex:1;min-width:180px;}
+.fixed-item-name{font-size:13px;font-weight:700;}
+.fixed-item-amt{font-size:16px;font-weight:900;color:var(--red);margin-top:2px;letter-spacing:-.5px;}
+.fixed-item-desc{font-size:10px;color:var(--tx3);margin-top:2px;}
+.fixed-item-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+
+/* SETTINGS */
+.setting-block{background:var(--sf);border-radius:var(--rl);padding:20px 18px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid var(--bd);}
+.setting-block-t{font-size:14px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.setting-block-t-sub{font-size:11px;font-weight:500;color:var(--tx2);}
+.stags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;min-height:28px;}
+.stag{display:flex;align-items:center;gap:5px;padding:4px 11px;border-radius:99px;font-size:11px;font-weight:700;background:var(--sf2);border:1px solid var(--bd);}
+.sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.stag-del{cursor:pointer;color:var(--tx3);font-size:14px;line-height:1;transition:color .12s;}
+.stag-del:hover{color:var(--red);}
+.sadd{display:flex;gap:7px;flex-wrap:wrap;}
+.sadd input{flex:1;min-width:160px;font-size:12px;padding:9px 11px;border:1.5px solid var(--bd2);border-radius:9px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;}
+.sadd input:focus{border-color:var(--blue);}
+
+/* 設定:振込先グリッド */
+.bank-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:640px){.bank-grid{grid-template-columns:1fr;}}
+.bank-sub{font-size:10px;color:var(--tx3);margin-bottom:3px;}
+.bank-row{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;}
+.bank-input{font-size:12px;padding:7px 9px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;width:100%;outline:none;}
+.bank-input:focus{border-color:var(--blue);}
+.bank-code{display:flex;align-items:center;gap:4px;white-space:nowrap;}
+.bank-code span{font-size:10px;color:var(--tx2);}
+
+/* 設定 事業者情報 */
+.profile-fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:640px){.profile-fg{grid-template-columns:1fr;}}
+
+/* 書類3カード */
+.invoice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;}
+@media(max-width:640px){.invoice-grid{grid-template-columns:1fr;}}
+
+/* FLOAT BTNS */
+.float-btns{display:none;position:fixed;bottom:18px;right:14px;flex-direction:column;gap:9px;z-index:90;}
+.float-btn{padding:13px 18px;border-radius:13px;font-size:13px;font-weight:800;cursor:pointer;border:none;color:#fff;box-shadow:0 5px 18px rgba(0,0,0,.28);font-family:inherit;}
+@media(max-width:640px){.float-btns{display:flex;}}
+
+/* TOPの年月フィルタ行 */
+.top-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+.top-selects{display:flex;gap:8px;flex-shrink:0;}
+@media(max-width:640px){.top-header{flex-direction:column;align-items:flex-start;}.top-selects{width:100%;}.top-selects select{flex:1;min-width:0;}}
+
+/* 月別グラフ・経費 2カラム */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:640px){.chart-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
 
-<!-- ローディングスピナー -->
 <div class="spinner-overlay" id="spinner">
   <div class="spinner-ring"></div>
   <div class="spinner-text">保存しています...</div>
   <div class="spinner-bar"><div class="spinner-bar-fill"></div></div>
 </div>
 
-<!-- ヘッダー -->
 <div class="app-header">
-  <div class="h-brand">
-    
-    <div class="h-tagline">個人事業主 お金の管理アプリ</div>
-  </div>
+  <div class="h-tagline">個人事業主 お金の管理アプリ</div>
   <div class="h-actions">
     <button class="btn-hdr exp" onclick="openExpModal(null)">＋ 経費を入れる</button>
     <button class="btn-hdr sales" onclick="openSalesModal(null)">＋ 売上を入れる</button>
   </div>
 </div>
 
-<!-- ナビ -->
 <div class="app-nav">
-  <button class="nb active" id="nb-top" onclick="goTab('top')">　トップ　</button>
-  <button class="nb" id="nb-sales" onclick="goTab('sales')">　売上リスト　</button>
-  <button class="nb" id="nb-exp" onclick="goTab('exp')">　経費リスト　</button>
-  <button class="nb" id="nb-fixed" onclick="goTab('fixed')">　固定費　</button>
-  <button class="nb" id="nb-invoice" onclick="goTab('invoice')">　各種請求書　</button>
-  <button class="nb" id="nb-setting" onclick="goTab('setting')">　設定　</button>
+  <button class="nb active" id="nb-top" onclick="goTab('top')">トップ</button>
+  <button class="nb" id="nb-sales" onclick="goTab('sales')">売上リスト</button>
+  <button class="nb" id="nb-exp" onclick="goTab('exp')">経費リスト</button>
+  <button class="nb" id="nb-fixed" onclick="goTab('fixed')">固定費</button>
+  <button class="nb" id="nb-invoice" onclick="goTab('invoice')">各種請求書</button>
+  <button class="nb" id="nb-setting" onclick="goTab('setting')">設定</button>
 </div>
 
 <div class="wrap">
 
-<!-- ===== トップ ===== -->
+<!-- トップ -->
 <div class="sec active" id="sec-top">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+  <div class="top-header">
     <div>
-      <div class="sec-title" style="margin-bottom:4px;">今の状況</div>
-      <div id="top-greeting" style="font-size:13px;color:var(--tx2);"></div>
+      <div class="sec-title" style="margin-bottom:3px;">今の状況</div>
+      <div id="top-greeting" style="font-size:12px;color:var(--tx2);"></div>
     </div>
-    <div style="display:flex;gap:8px;">
-      <select id="d-yr" style="font-size:13px;padding:8px 12px;border:1.5px solid var(--bd2);border-radius:10px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;"></select>
-      <select id="d-mo" style="font-size:13px;padding:8px 12px;border:1.5px solid var(--bd2);border-radius:10px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;">
+    <div class="top-selects">
+      <select id="d-yr" style="font-size:12px;padding:8px 10px;border:1.5px solid var(--bd2);border-radius:9px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;"></select>
+      <select id="d-mo" style="font-size:12px;padding:8px 10px;border:1.5px solid var(--bd2);border-radius:9px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;">
         <option value="">全部の月</option>
         <option value="01">1月</option><option value="02">2月</option><option value="03">3月</option>
         <option value="04">4月</option><option value="05">5月</option><option value="06">6月</option>
@@ -445,144 +240,99 @@ tr:hover td{background:#f8f9fb;}
       </select>
     </div>
   </div>
-
   <div class="mg4" id="top-met"></div>
   <div id="top-fixed-bar" style="display:none;" class="fixed-total-bar">
     <div class="fixed-total-label">毎月の固定費（自動計上中）</div>
     <div class="fixed-total-amt" id="top-fixed-amt">¥0 / 月</div>
   </div>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
-    <div class="card">
-      <div class="card-t">毎月の売上</div>
-      <div id="top-sbars"></div>
-    </div>
-    <div class="card">
-      <div class="card-t">毎月の経費</div>
-      <div id="top-ebars"></div>
-    </div>
+  <div class="chart-grid">
+    <div class="card"><div class="card-t">毎月の売上</div><div id="top-sbars"></div></div>
+    <div class="card"><div class="card-t">毎月の経費</div><div id="top-ebars"></div></div>
   </div>
-
   <div class="card">
-    <div class="card-t">最近の売上 <span style="font-size:12px;font-weight:500;color:var(--tx2);">直近10件</span></div>
+    <div class="card-t">最近の売上 <span style="font-size:11px;font-weight:500;color:var(--tx2);">直近10件</span></div>
     <div class="tc" style="margin:0;border-radius:10px;">
-      <table>
-        <thead><tr><th>日付</th><th>現場・内容</th><th style="text-align:right">売上（税込）</th><th>入金</th></tr></thead>
-        <tbody id="top-recent"></tbody>
-      </table>
+      <table><thead><tr><th>日付</th><th>現場・内容</th><th style="text-align:right">売上（税込）</th><th>入金</th></tr></thead>
+      <tbody id="top-recent"></tbody></table>
     </div>
   </div>
 </div>
 
-<!-- ===== 売上リスト ===== -->
+<!-- 売上リスト -->
 <div class="sec" id="sec-sales">
   <div class="sec-title">売上リスト</div>
   <div class="mg3" id="s-met"></div>
   <div class="fr">
-    <input type="month" id="s-fm" style="width:148px;"/>
-    <select id="s-fst" style="width:140px;">
-      <option value="">全部</option>
-      <option value="paid">入金済み</option>
-      <option value="unpaid">まだもらってない（未収入金）</option>
-    </select>
-    <select id="s-fkind" style="width:130px;">
-      <option value="">全部の種類</option>
-      <option value="job">工事</option>
-      <option value="other">工事以外の売上</option>
-    </select>
-    <input type="text" id="s-fk" placeholder="現場名・メモで探す" style="flex:1;min-width:100px;"/>
+    <input type="month" id="s-fm" style="width:140px;"/>
+    <select id="s-fst" style="width:130px;"><option value="">全部</option><option value="paid">入金済み</option><option value="unpaid">未収入金</option></select>
+    <select id="s-fkind" style="width:120px;"><option value="">全種類</option><option value="job">工事</option><option value="other">工事以外</option></select>
+    <input type="text" id="s-fk" placeholder="現場名・メモで探す" style="flex:1;min-width:80px;"/>
   </div>
-  <div class="er">
-    <button class="btn" onclick="exportSalesCSV()">エクセルで書き出す</button>
-  </div>
+  <div class="er"><button class="btn" onclick="exportSalesCSV()">エクセルで書き出す</button></div>
   <div class="tc">
-    <table>
-      <thead><tr>
-        <th>日付</th><th>現場名 / 内容</th><th>種類</th><th>台数</th>
-        <th style="text-align:right">売上（税込）</th>
-        <th style="text-align:right">税抜き</th>
-        <th style="text-align:right">応援代</th>
-        <th>入金</th><th></th>
-      </tr></thead>
-      <tbody id="s-tbody"></tbody>
-    </table>
+    <table><thead><tr>
+      <th>日付</th><th>現場名 / 内容</th><th>種類</th><th>台数</th>
+      <th style="text-align:right">売上（税込）</th><th style="text-align:right">税抜</th>
+      <th style="text-align:right">応援代</th><th>入金</th><th></th>
+    </tr></thead><tbody id="s-tbody"></tbody></table>
     <div class="empty" id="s-empty" style="display:none;">売上がまだ入力されていません</div>
   </div>
 </div>
 
-<!-- ===== 経費リスト ===== -->
+<!-- 経費リスト -->
 <div class="sec" id="sec-exp">
   <div class="sec-title">経費リスト</div>
   <div class="mg3" id="e-met"></div>
   <div class="fr">
-    <input type="month" id="e-fm" style="width:148px;"/>
-    <select id="e-fcat" style="width:150px;"></select>
-    <select id="e-fpt" style="width:170px;">
-      <option value="">全ての支払い方法</option>
-      <option value="cash">現金のみ</option>
-      <option value="card">カードのみ</option>
-      <option value="transfer">口座引き落としのみ</option>
-    </select>
-    <input type="text" id="e-fk" placeholder="内容で探す" style="flex:1;min-width:100px;"/>
+    <input type="month" id="e-fm" style="width:140px;"/>
+    <select id="e-fcat" style="width:140px;"></select>
+    <select id="e-fpt" style="width:150px;"><option value="">全支払い方法</option><option value="cash">現金のみ</option><option value="card">カードのみ</option><option value="transfer">口座引落のみ</option></select>
+    <input type="text" id="e-fk" placeholder="内容で探す" style="flex:1;min-width:80px;"/>
   </div>
-  <div class="er">
-    <button class="btn" onclick="exportExpCSV()">エクセルで書き出す</button>
-  </div>
+  <div class="er"><button class="btn" onclick="exportExpCSV()">エクセルで書き出す</button></div>
   <div class="tc">
-    <table>
-      <thead><tr>
-        <th>日付</th><th>何に使ったか</th><th>種類</th><th>支払い方法</th>
-        <th style="text-align:right">金額（税込）</th>
-        <th style="text-align:right">消費税</th>
-        <th></th>
-      </tr></thead>
-      <tbody id="e-tbody"></tbody>
-    </table>
+    <table><thead><tr>
+      <th>日付</th><th>何に使ったか</th><th>種類</th><th>支払い方法</th>
+      <th style="text-align:right">金額（税込）</th><th style="text-align:right">消費税</th><th></th>
+    </tr></thead><tbody id="e-tbody"></tbody></table>
     <div class="empty" id="e-empty" style="display:none;">経費がまだ入力されていません</div>
   </div>
 </div>
 
-<!-- ===== 固定費 ===== -->
+<!-- 固定費 -->
 <div class="sec" id="sec-fixed">
   <div class="sec-title">固定費</div>
-
-  <div class="card" style="border-left:4px solid var(--acma-blue);background:#f0f7fd;">
-    <div style="font-size:13px;color:var(--acma-blue);line-height:1.8;">
-      <strong>固定費について</strong><br>
-      ・毎月決まった金額を登録すると、発生年月から今日まで自動で集計します。<br>
-      ・日割り分や月の途中で変わった費用は、<strong>「経費リスト」</strong>から通常の経費として入力してください。<br>
-      ・固定費の開始年月は各項目で設定できます。
-    </div>
+  <div class="card" style="border-left:4px solid var(--blue);background:#f0f7fd;padding:14px 16px;font-size:12px;color:var(--blue);line-height:1.8;">
+    <strong>固定費について</strong><br>
+    ・毎月決まった金額を登録すると、発生年月から今日まで自動で集計します。<br>
+    ・日割り分や月の途中で変わった費用は<strong>「経費リスト」</strong>から入力してください。
   </div>
-
   <div class="mg3" id="fixed-summary-met"></div>
-
   <div id="fixed-items-list"></div>
-
-  <button class="btn btn-p" onclick="openFixedModal(null)" style="width:100%;padding:14px;font-size:15px;margin-top:4px;">＋ 固定費を追加する</button>
+  <button class="btn btn-p" onclick="openFixedModal(null)" style="width:100%;padding:13px;font-size:14px;margin-top:4px;">＋ 固定費を追加する</button>
 </div>
 
-<!-- ===== 各種請求書 ===== -->
+<!-- 各種請求書 -->
 <div class="sec" id="sec-invoice">
   <div class="sec-title">各種請求書</div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;">
-    <div class="card" style="border-top:4px solid var(--acma-blue);cursor:pointer;transition:box-shadow .15s;" onclick="openDocModal('estimate')" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,.15)'" onmouseout="this.style.boxShadow=''">
-      <div style="font-size:28px;margin-bottom:8px;">📝</div>
-      <div style="font-size:15px;font-weight:800;margin-bottom:4px;">見積書</div>
-      <div style="font-size:12px;color:var(--tx2);">工事費用を事前にお伝えする書類</div>
-      <button class="btn btn-p" style="margin-top:12px;width:100%;">作成する</button>
+  <div class="invoice-grid">
+    <div class="card" style="border-top:4px solid var(--blue);cursor:pointer;" onclick="openDocModal('estimate')">
+      <div style="font-size:26px;margin-bottom:7px;">📝</div>
+      <div style="font-size:14px;font-weight:800;margin-bottom:4px;">見積書</div>
+      <div style="font-size:11px;color:var(--tx2);">工事費用を事前にお伝えする書類</div>
+      <button class="btn btn-p" style="margin-top:11px;width:100%;">作成する</button>
     </div>
-    <div class="card" style="border-top:4px solid var(--profit);cursor:pointer;transition:box-shadow .15s;" onclick="openDocModal('invoice')" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,.15)'" onmouseout="this.style.boxShadow=''">
-      <div style="font-size:28px;margin-bottom:8px;">🧾</div>
-      <div style="font-size:15px;font-weight:800;margin-bottom:4px;">請求書</div>
-      <div style="font-size:12px;color:var(--tx2);">工事完了後に代金を請求する書類</div>
-      <button class="btn btn-p" style="margin-top:12px;width:100%;background:var(--profit);">作成する</button>
+    <div class="card" style="border-top:4px solid var(--profit);cursor:pointer;" onclick="openDocModal('invoice')">
+      <div style="font-size:26px;margin-bottom:7px;">🧾</div>
+      <div style="font-size:14px;font-weight:800;margin-bottom:4px;">請求書</div>
+      <div style="font-size:11px;color:var(--tx2);">工事完了後に代金を請求する書類</div>
+      <button class="btn btn-p" style="margin-top:11px;width:100%;background:var(--profit);">作成する</button>
     </div>
-    <div class="card" style="border-top:4px solid var(--warn);cursor:pointer;transition:box-shadow .15s;" onclick="openDocModal('receipt')" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,.15)'" onmouseout="this.style.boxShadow=''">
-      <div style="font-size:28px;margin-bottom:8px;">✅</div>
-      <div style="font-size:15px;font-weight:800;margin-bottom:4px;">領収書</div>
-      <div style="font-size:12px;color:var(--tx2);">お金を受け取ったことを証明する書類</div>
-      <button class="btn btn-p" style="margin-top:12px;width:100%;background:var(--warn);">作成する</button>
+    <div class="card" style="border-top:4px solid var(--warn);cursor:pointer;" onclick="openDocModal('receipt')">
+      <div style="font-size:26px;margin-bottom:7px;">✅</div>
+      <div style="font-size:14px;font-weight:800;margin-bottom:4px;">領収書</div>
+      <div style="font-size:11px;color:var(--tx2);">お金を受け取ったことを証明する書類</div>
+      <button class="btn btn-p" style="margin-top:11px;width:100%;background:var(--warn);">作成する</button>
     </div>
   </div>
   <div class="card">
@@ -591,83 +341,98 @@ tr:hover td{background:#f8f9fb;}
   </div>
 </div>
 
-<!-- ===== 設定 ===== -->
+<!-- 設定 -->
 <div class="sec" id="sec-setting">
   <div class="sec-title">設定</div>
+
+  <!-- 事業者情報 -->
   <div class="setting-block">
     <div class="setting-block-t">事業者情報の登録<span class="setting-block-t-sub">アプリを使うために最初に入力してください</span></div>
-    <div class="fg">
-      <div class="ff"><label style="color:var(--acma-blue);">氏名 <span style="font-weight:900;">必須</span></label><input type="text" id="p-name" placeholder="例：佐藤 太郎" style="border-color:var(--acma-blue);background:#f0f7fd;"/></div>
+    <div class="profile-fg">
+      <div class="ff"><label style="color:var(--blue);">氏名 <span style="font-weight:900;">必須</span></label><input type="text" id="p-name" placeholder="例：佐藤 太郎" style="border-color:var(--blue);background:#f0f7fd;"/></div>
       <div class="ff"><label>屋号（なければ氏名でOK）</label><input type="text" id="p-biz" placeholder="例：佐藤エアコンサービス"/></div>
-      <div class="ff"><label style="color:var(--acma-blue);">電話番号 <span style="font-weight:900;">必須</span></label><input type="tel" id="p-tel" placeholder="例：072-123-4567" style="border-color:var(--acma-blue);background:#f0f7fd;"/></div>
+      <div class="ff"><label style="color:var(--blue);">電話番号 <span style="font-weight:900;">必須</span></label><input type="tel" id="p-tel" placeholder="例：072-123-4567" style="border-color:var(--blue);background:#f0f7fd;"/></div>
       <div class="ff"><label>メールアドレス</label><input type="email" id="p-email" placeholder="例：taro@example.com"/></div>
-      <div class="ff full"><label>住所</label><input type="text" id="p-addr" placeholder="例：大阪府大阪市北区〇〇1-2-3"/></div>
+      <div class="ff" style="grid-column:1/-1;"><label>住所</label><input type="text" id="p-addr" placeholder="例：大阪府大阪市北区〇〇1-2-3"/></div>
       <div class="ff"><label>開業年月日</label><input type="date" id="p-start"/></div>
       <div class="ff"><label>事業の内容</label><input type="text" id="p-biz-type" placeholder="例：エアコン取付・修理"/></div>
-      <div class="ff full"><label>インボイス登録番号（T番号・任意）</label><input type="text" id="p-tnum" placeholder="例：T1234567890123"/></div>
+      <div class="ff" style="grid-column:1/-1;"><label>インボイス登録番号（T番号・任意）</label><input type="text" id="p-tnum" placeholder="例：T1234567890123"/></div>
     </div>
-    <div style="margin-top:14px;"><button class="btn btn-p" onclick="saveProfile()" style="padding:11px 28px;">登録・更新する</button></div>
+    <div style="margin-top:12px;"><button class="btn btn-p" onclick="saveProfile()" style="padding:10px 24px;">登録・更新する</button></div>
   </div>
+
+  <!-- 振込先口座 -->
   <div class="setting-block">
     <div class="setting-block-t">振込先口座情報<span class="setting-block-t-sub">請求書・見積書に自動表示されます</span></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
-      <div style="background:var(--sf2);border-radius:var(--r);padding:16px 18px;">
-        <div style="font-size:11px;font-weight:700;color:var(--tx2);margin-bottom:12px;">口座情報</div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div><div style="font-size:11px;color:var(--tx3);margin-bottom:3px;">銀行名</div>
-            <div style="display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;">
-              <input type="text" id="p-bank" placeholder="〇〇銀行" style="font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;"/>
-              <div style="display:flex;align-items:center;gap:4px;white-space:nowrap;"><span style="font-size:11px;color:var(--tx2);">コード</span><input type="text" id="p-bank-code" placeholder="0000" maxlength="4" style="width:54px;font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;text-align:center;"/></div>
+    <div class="bank-grid">
+      <div style="background:var(--sf2);border-radius:var(--r);padding:14px;">
+        <div style="font-size:10px;font-weight:700;color:var(--tx2);margin-bottom:10px;">口座情報</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <div>
+            <div class="bank-sub">銀行名</div>
+            <div class="bank-row">
+              <input type="text" class="bank-input" id="p-bank" placeholder="〇〇銀行"/>
+              <div class="bank-code"><span>コード</span><input type="text" class="bank-input" id="p-bank-code" placeholder="0000" maxlength="4" style="width:50px;text-align:center;"/></div>
             </div>
           </div>
-          <div><div style="font-size:11px;color:var(--tx3);margin-bottom:3px;">支店名</div>
-            <div style="display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;">
-              <input type="text" id="p-branch" placeholder="〇〇支店" style="font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;"/>
-              <div style="display:flex;align-items:center;gap:4px;white-space:nowrap;"><span style="font-size:11px;color:var(--tx2);">コード</span><input type="text" id="p-branch-code" placeholder="000" maxlength="3" style="width:48px;font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;text-align:center;"/></div>
+          <div>
+            <div class="bank-sub">支店名</div>
+            <div class="bank-row">
+              <input type="text" class="bank-input" id="p-branch" placeholder="〇〇支店"/>
+              <div class="bank-code"><span>コード</span><input type="text" class="bank-input" id="p-branch-code" placeholder="000" maxlength="3" style="width:44px;text-align:center;"/></div>
             </div>
           </div>
-          <div><div style="font-size:11px;color:var(--tx3);margin-bottom:3px;">口座種別</div>
-            <select id="p-actype" style="width:100%;font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;"><option value="普通">普通預金</option><option value="当座">当座預金</option></select>
+          <div>
+            <div class="bank-sub">口座種別</div>
+            <select id="p-actype" class="bank-input" style="width:100%;"><option value="普通">普通預金</option><option value="当座">当座預金</option></select>
           </div>
-          <div><div style="font-size:11px;color:var(--tx3);margin-bottom:3px;">口座番号</div>
-            <input type="text" id="p-acnum" placeholder="1234567" style="width:100%;font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;"/>
+          <div>
+            <div class="bank-sub">口座番号</div>
+            <input type="text" class="bank-input" id="p-acnum" placeholder="1234567" style="width:100%;"/>
           </div>
-          <div><div style="font-size:11px;color:var(--tx3);margin-bottom:3px;">口座名義（カタカナ）</div>
-            <input type="text" id="p-acname" placeholder="サトウ タロウ" style="width:100%;font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;"/>
+          <div>
+            <div class="bank-sub">口座名義（カタカナ）</div>
+            <input type="text" class="bank-input" id="p-acname" placeholder="サトウ タロウ" style="width:100%;"/>
           </div>
         </div>
-        <button class="btn btn-p" onclick="saveBankInfo()" style="width:100%;margin-top:14px;padding:10px;">口座情報を保存する</button>
+        <button class="btn btn-p" onclick="saveBankInfo()" style="width:100%;margin-top:12px;padding:9px;font-size:12px;">口座情報を保存する</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <div style="background:var(--bl-bg);border-radius:var(--r);padding:14px 16px;">
-          <div style="font-size:11px;font-weight:700;color:var(--acma-blue);margin-bottom:8px;">請求書への表示プレビュー</div>
-          <div id="bank-preview" style="font-size:12px;color:var(--tx2);line-height:2.2;background:var(--sf);border-radius:8px;padding:10px 12px;border:1px dashed var(--bd2);">口座情報を入力するとここにプレビューが表示されます</div>
+        <div style="background:var(--sf2);border-radius:var(--r);padding:12px;">
+          <div style="font-size:10px;font-weight:700;color:var(--blue);margin-bottom:7px;">請求書への表示プレビュー</div>
+          <div id="bank-preview" style="font-size:11px;color:var(--tx2);line-height:2;background:var(--sf);border-radius:7px;padding:9px;border:1px dashed var(--bd2);word-break:break-word;">口座情報を入力するとここにプレビューが表示されます</div>
         </div>
-        <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
-          <div style="font-size:11px;font-weight:700;color:var(--tx2);">請求書の備考・注意書き（自由記載）</div>
-          <textarea id="p-invoice-note" placeholder="例：・お振込み手数料はご負担ください&#10;・工事後7日以内にお振込みください" style="flex:1;min-height:120px;font-size:13px;padding:10px 12px;border:1.5px solid #f9a825;border-radius:10px;background:#fffde7;color:var(--tx);font-family:inherit;resize:vertical;line-height:1.7;"></textarea>
-          <div style="font-size:11px;color:var(--tx3);">入力した内容は全ての書類の備考欄に自動表示されます</div>
-          <button class="btn btn-p" onclick="saveInvoiceNote()" style="padding:9px;">備考を保存する</button>
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px;">
+          <div style="font-size:10px;font-weight:700;color:var(--tx2);">請求書の備考・注意書き（自由記載）</div>
+          <textarea id="p-invoice-note" placeholder="例：・お振込み手数料はご負担ください&#10;・工事後7日以内にお振込みください" style="flex:1;min-height:80px;font-size:12px;padding:9px;border:1.5px solid #f9a825;border-radius:9px;background:#fffde7;color:var(--tx);font-family:inherit;resize:vertical;line-height:1.6;"></textarea>
+          <div style="font-size:10px;color:var(--tx3);">入力した内容は全ての書類の備考欄に自動表示されます</div>
+          <button class="btn btn-p" onclick="saveInvoiceNote()" style="padding:8px;font-size:12px;">備考を保存する</button>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- 経費の種類 -->
   <div class="setting-block">
     <div class="setting-block-t">経費の種類</div>
     <div class="stags" id="m-cats"></div>
-    <div class="sadd"><input type="text" id="m-new-cat" placeholder="種類の名前（例：会食・飲み代）"/><button class="btn btn-p" onclick="addCat()">追加</button></div>
+    <div class="sadd"><input type="text" id="m-new-cat" placeholder="種類の名前（例：会食・飲み代）"/><button class="btn btn-p" onclick="addCat()" style="white-space:nowrap;">追加</button></div>
   </div>
+
+  <!-- 工事の種類 -->
   <div class="setting-block">
     <div class="setting-block-t">工事の種類</div>
     <div class="stags" id="m-wtypes"></div>
-    <div class="sadd"><input type="text" id="m-new-wt" placeholder="種類の名前（例：新規取付）"/><button class="btn btn-p" onclick="addWtype()">追加</button></div>
+    <div class="sadd"><input type="text" id="m-new-wt" placeholder="種類の名前（例：新規取付）"/><button class="btn btn-p" onclick="addWtype()" style="white-space:nowrap;">追加</button></div>
   </div>
+
+  <!-- データ削除 -->
   <div class="setting-block" style="border-left:4px solid var(--red);background:#fdf0ed;">
     <div class="setting-block-t" style="color:var(--red);">⚠️ データを全部消す（取り消しできません）</div>
-    <p style="font-size:13px;color:var(--tx2);margin-bottom:10px;">売上・経費・固定費・個人情報をすべて削除します。確認コードを入力してください。</p>
-    <div style="background:var(--sf);border:1.5px solid var(--red);border-radius:10px;padding:14px;margin-bottom:12px;">
-      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">確認コードを入力：<span style="color:var(--red);letter-spacing:3px;font-size:16px;">DELETE</span></div>
-      <input type="text" id="delete-confirm-input" placeholder="DELETE と入力してください" style="width:100%;font-size:14px;padding:10px;border:1.5px solid var(--bd2);border-radius:8px;font-family:monospace;background:var(--sf);color:var(--tx);"/>
+    <p style="font-size:12px;color:var(--tx2);margin-bottom:10px;">売上・経費・固定費・個人情報をすべて削除します。確認コードを入力してください。</p>
+    <div style="background:var(--sf);border:1.5px solid var(--red);border-radius:9px;padding:12px;margin-bottom:10px;">
+      <div style="font-size:12px;font-weight:700;margin-bottom:7px;">確認コード：<span style="color:var(--red);letter-spacing:3px;font-size:15px;">DELETE</span></div>
+      <input type="text" id="delete-confirm-input" placeholder="DELETE と入力してください" style="width:100%;font-size:13px;padding:9px;border:1.5px solid var(--bd2);border-radius:8px;font-family:monospace;background:var(--sf);color:var(--tx);"/>
     </div>
     <button class="btn btn-d" onclick="resetDataStrict()" style="width:100%;">全部消す</button>
   </div>
@@ -678,154 +443,113 @@ tr:hover td{background:#f8f9fb;}
 <!-- モバイル用フローティングボタン -->
 <div class="float-btns">
   <button class="float-btn" style="background:var(--red);" onclick="openExpModal(null)">＋ 経費</button>
-  <button class="float-btn" style="background:var(--acma-blue);" onclick="openSalesModal(null)">＋ 売上</button>
+  <button class="float-btn" style="background:var(--blue);" onclick="openSalesModal(null)">＋ 売上</button>
 </div>
 
 <!-- 売上モーダル -->
 <div class="mov" id="s-mov">
   <div class="modal">
-    <div class="mhdr">
-      <div class="mt2" id="s-mt">売上を入れる</div>
-      <button class="mc3" onclick="closeSales()">×</button>
-    </div>
+    <div class="mhdr"><div class="mt2" id="s-mt">売上を入れる</div><button class="mc3" onclick="closeSales()">×</button></div>
     <div class="fg">
-      <div class="ff"><label style="color:var(--acma-blue);">工事の日付 <span style="font-weight:900;">必須</span></label><input type="date" id="sf-date" style="border-color:var(--acma-blue);background:#fff8f8;"/></div>
-      <div class="ff"><label style="color:var(--acma-blue);">売上金額（税込・円） <span style="font-weight:900;">必須</span></label><input type="number" id="sf-amt" min="0" placeholder="例：55000" style="border-color:var(--acma-blue);background:#fff8f8;"/></div>
-      <div class="ff"><label>売上の種類</label>
-        <select id="sf-kind" onchange="toggleSalesKind()">
-          <option value="job">工事</option>
-          <option value="other">工事以外の売上</option>
-        </select>
-      </div>
+      <div class="ff"><label style="color:var(--blue);">工事の日付 必須</label><input type="date" id="sf-date" style="border-color:var(--blue);background:#f0f7fd;"/></div>
+      <div class="ff"><label style="color:var(--blue);">売上金額（税込・円） 必須</label><input type="number" id="sf-amt" min="0" placeholder="例：55000" style="border-color:var(--blue);background:#f0f7fd;"/></div>
+      <div class="ff"><label>売上の種類</label><select id="sf-kind" onchange="toggleSalesKind()"><option value="job">工事</option><option value="other">工事以外の売上</option></select></div>
       <div class="ff" id="sf-cnt-wrap"><label>台数</label><input type="number" id="sf-cnt" min="1" value="1"/></div>
-      <div class="ff full" id="sf-site-wrap"><label style="color:var(--acma-blue);">現場の名前 <span style="font-weight:900;">必須</span></label><input type="text" id="sf-site" placeholder="例：大阪府〇〇市〇〇１－１－１ー１０１ 〇〇様宅" style="border-color:var(--acma-blue);background:#fff8f8;"/></div>
-      <div class="ff full" id="sf-other-wrap" style="display:none;"><label style="color:var(--acma-blue);">内容 <span style="font-weight:900;">必須</span></label><input type="text" id="sf-other-desc" placeholder="例：工具アフィリエイト収入"/><div style="font-size:11px;color:#e67e00;background:#fffde7;border:1px solid #f9a825;border-radius:8px;padding:8px 10px;margin-top:4px;">📷 <strong>証跡はメモ欄に記録してください</strong>（スクリーンショットの内容・振込元など）</div></div>
+      <div class="ff full" id="sf-site-wrap"><label style="color:var(--blue);">現場の名前 必須</label><input type="text" id="sf-site" placeholder="例：大阪府〇〇市〇〇 〇〇様宅" style="border-color:var(--blue);background:#f0f7fd;"/></div>
+      <div class="ff full" id="sf-other-wrap" style="display:none;"><label style="color:var(--blue);">内容 必須</label><input type="text" id="sf-other-desc" placeholder="例：工具アフィリエイト収入"/></div>
       <div class="ff" id="sf-wt-wrap"><label>工事の種類</label><select id="sf-wt"></select></div>
       <div class="ff"><label>応援に払ったお金（円）</label><input type="number" id="sf-out" min="0" placeholder="0"/></div>
-      <div class="ff"><label>入金の状況</label>
-        <select id="sf-st">
-          <option value="unpaid">まだもらってない（未収入金）</option>
-          <option value="paid">入金済み ✓</option>
-        </select>
-      </div>
+      <div class="ff"><label>入金の状況</label><select id="sf-st"><option value="unpaid">まだもらってない（未収入金）</option><option value="paid">入金済み ✓</option></select></div>
       <div class="ff"><label>入金した日</label><input type="date" id="sf-pd"/></div>
-      <div class="ff full"><label>メモ・証跡（写真の内容などを記録）</label><textarea id="sf-note" placeholder="例：〇〇にて購入、レシートあり" style="background:#fffde7;border-color:#f9a825;"></textarea></div>
+      <div class="ff full"><label>メモ・証跡</label><textarea id="sf-note" placeholder="例：〇〇にて購入、レシートあり" style="background:#fffde7;border-color:#f9a825;"></textarea></div>
     </div>
-    <div class="mbr">
-      <button class="btn" onclick="closeSales()">キャンセル</button>
-      <button class="btn btn-p" onclick="saveSales()" style="padding:10px 28px;">保存する</button>
-    </div>
+    <div class="mbr"><button class="btn" onclick="closeSales()">キャンセル</button><button class="btn btn-p" onclick="saveSales()" style="padding:9px 24px;">保存する</button></div>
   </div>
 </div>
 
 <!-- 経費モーダル -->
 <div class="mov" id="e-mov">
   <div class="modal">
-    <div class="mhdr">
-      <div class="mt2" id="e-mt">経費を入れる</div>
-      <button class="mc3" onclick="closeExp()">×</button>
-    </div>
+    <div class="mhdr"><div class="mt2" id="e-mt">経費を入れる</div><button class="mc3" onclick="closeExp()">×</button></div>
     <div class="fg">
-      <div class="ff"><label style="color:var(--acma-blue);">日付 <span style="font-weight:900;">必須</span></label><input type="date" id="ef-date" style="border-color:var(--acma-blue);background:#fff8f8;"/></div>
-      <div class="ff"><label style="color:var(--acma-blue);">金額（税込・円） <span style="font-weight:900;">必須</span></label><input type="number" id="ef-amt" min="0" placeholder="例：3300" style="border-color:var(--acma-blue);background:#fff8f8;"/></div>
-      <div class="ff full"><label style="color:var(--acma-blue);">何に使ったか <span style="font-weight:900;">必須</span></label><input type="text" id="ef-desc" placeholder="例：配管カバー購入（コーナン）" style="border-color:var(--acma-blue);background:#fff8f8;"/></div>
+      <div class="ff"><label style="color:var(--blue);">日付 必須</label><input type="date" id="ef-date" style="border-color:var(--blue);background:#f0f7fd;"/></div>
+      <div class="ff"><label style="color:var(--blue);">金額（税込・円） 必須</label><input type="number" id="ef-amt" min="0" placeholder="例：3300" style="border-color:var(--blue);background:#f0f7fd;"/></div>
+      <div class="ff full"><label style="color:var(--blue);">何に使ったか 必須</label><input type="text" id="ef-desc" placeholder="例：配管カバー購入（コーナン）" style="border-color:var(--blue);background:#f0f7fd;"/></div>
       <div class="ff"><label>種類</label><select id="ef-cat"></select></div>
-      <div class="ff"><label>支払い方法</label>
-        <select id="ef-pt">
-          <option value="cash">現金</option>
-          <option value="card">カード</option>
-        </select>
-      </div>
-      <div class="ff full"><label>メモ・証跡（写真の内容などを記録）</label><textarea id="ef-note" placeholder="例：〇〇にて購入、レシートあり" style="background:#fffde7;border-color:#f9a825;"></textarea></div>
+      <div class="ff"><label>支払い方法</label><select id="ef-pt"><option value="cash">現金</option><option value="card">カード</option></select></div>
+      <div class="ff full"><label>メモ・証跡</label><textarea id="ef-note" placeholder="例：〇〇にて購入、レシートあり" style="background:#fffde7;border-color:#f9a825;"></textarea></div>
     </div>
-    <div class="mbr">
-      <button class="btn" onclick="closeExp()">キャンセル</button>
-      <button class="btn btn-p" onclick="saveExp()" style="padding:10px 28px;">保存する</button>
-    </div>
+    <div class="mbr"><button class="btn" onclick="closeExp()">キャンセル</button><button class="btn btn-p" onclick="saveExp()" style="padding:9px 24px;">保存する</button></div>
   </div>
 </div>
 
-<!-- 書類作成モーダル -->
+<!-- 書類モーダル -->
 <div class="mov" id="d-mov">
-  <div class="modal" style="max-width:640px;">
+  <div class="modal" style="max-width:600px;">
     <div class="mhdr"><div class="mt2" id="doc-mt">書類を作成</div><button class="mc3" onclick="closeDoc()">×</button></div>
-    <div style="display:inline-block;padding:4px 14px;border-radius:99px;font-size:12px;font-weight:700;background:var(--bl-bg);color:var(--acma-blue);margin-bottom:14px;" id="doc-type-label">見積書</div>
+    <div style="display:inline-block;padding:3px 12px;border-radius:99px;font-size:11px;font-weight:700;background:var(--sf2);color:var(--blue);margin-bottom:12px;" id="doc-type-label">見積書</div>
     <div class="fg">
-      <div class="ff"><label style="color:var(--acma-blue);">宛先（お客様名） <span style="font-weight:900;">必須</span></label><input type="text" id="doc-client-name" placeholder="例：〇〇様 / 〇〇株式会社" style="border-color:var(--acma-blue);background:#f0f7fd;"/></div>
+      <div class="ff"><label style="color:var(--blue);">宛先（お客様名） 必須</label><input type="text" id="doc-client-name" placeholder="例：〇〇様" style="border-color:var(--blue);background:#f0f7fd;"/></div>
       <div class="ff"><label>宛先住所（任意）</label><input type="text" id="doc-client-addr" placeholder="例：大阪府大阪市〇〇"/></div>
       <div class="ff"><label>作成日</label><input type="date" id="doc-date"/></div>
-      <div class="ff" id="doc-due-row"><label>支払期限（任意）</label><input type="date" id="doc-due-date"/></div>
-      <div class="ff full"><label>現場住所（任意）</label><input type="text" id="doc-site" placeholder="例：大阪府〇〇市〇〇１－１－１ー１０１ 〇〇様宅"/></div>
+      <div class="ff"><label>支払期限（任意）</label><input type="date" id="doc-due-date"/></div>
+      <div class="ff full"><label>現場住所（任意）</label><input type="text" id="doc-site" placeholder="例：大阪府〇〇市〇〇 〇〇様宅"/></div>
     </div>
-    <div style="margin:14px 0 8px;font-size:13px;font-weight:700;">明細</div>
-    <div id="doc-items" style="display:flex;flex-direction:column;gap:8px;"></div>
-    <button class="btn" onclick="addDocItem()" style="margin-top:10px;width:100%;">＋ 明細を追加</button>
-    <div style="margin-top:14px;">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-        <label style="font-size:12px;font-weight:700;color:var(--tx2);">消費税率：</label>
-        <select id="doc-tax-rate" onchange="calcDocTotal()" style="font-size:13px;padding:7px 12px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;">
+    <div style="margin:12px 0 7px;font-size:12px;font-weight:700;">明細</div>
+    <div id="doc-items" style="display:flex;flex-direction:column;gap:7px;"></div>
+    <button class="btn" onclick="addDocItem()" style="margin-top:9px;width:100%;font-size:12px;">＋ 明細を追加</button>
+    <div style="margin-top:12px;">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:9px;">
+        <label style="font-size:11px;font-weight:700;color:var(--tx2);">消費税率：</label>
+        <select id="doc-tax-rate" onchange="calcDocTotal()" style="font-size:12px;padding:6px 10px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;">
           <option value="10">10%</option><option value="8">8%（軽減）</option><option value="0">非課税</option>
         </select>
       </div>
-      <div style="text-align:right;border-top:1px solid var(--bd);padding-top:12px;">
-        <div style="font-size:13px;color:var(--tx2);margin-bottom:4px;">小計：<span id="doc-subtotal">¥0</span></div>
-        <div style="font-size:13px;color:var(--tx2);margin-bottom:4px;">消費税：<span id="doc-tax-amt">¥0</span></div>
-        <div style="font-size:20px;font-weight:900;color:var(--acma-blue);">合計：<span id="doc-total">¥0</span></div>
+      <div style="text-align:right;border-top:1px solid var(--bd);padding-top:10px;">
+        <div style="font-size:12px;color:var(--tx2);margin-bottom:3px;">小計：<span id="doc-subtotal">¥0</span></div>
+        <div style="font-size:12px;color:var(--tx2);margin-bottom:3px;">消費税：<span id="doc-tax-amt">¥0</span></div>
+        <div style="font-size:18px;font-weight:900;color:var(--blue);">合計：<span id="doc-total">¥0</span></div>
       </div>
     </div>
-    <div class="mbr"><button class="btn" onclick="closeDoc()">キャンセル</button><button class="btn btn-p" onclick="saveDoc()" style="padding:10px 28px;">保存して印刷・PDF</button></div>
+    <div class="mbr"><button class="btn" onclick="closeDoc()">キャンセル</button><button class="btn btn-p" onclick="saveDoc()" style="padding:9px 24px;">保存して印刷・PDF</button></div>
   </div>
 </div>
 
 <!-- 固定費モーダル -->
 <div class="mov" id="f-mov">
   <div class="modal">
-    <div class="mhdr">
-      <div class="mt2" id="f-mt">固定費を登録する</div>
-      <button class="mc3" onclick="closeFixed()">×</button>
-    </div>
+    <div class="mhdr"><div class="mt2" id="f-mt">固定費を登録する</div><button class="mc3" onclick="closeFixed()">×</button></div>
     <div class="fg">
-      <div class="ff full"><label style="color:var(--acma-blue);">名前 <span style="font-weight:900;">必須</span></label><input type="text" id="ff-name" placeholder="例：事務所 家賃" style="border-color:var(--acma-blue);background:#f0f7fd;"/></div>
-      <div class="ff full"><label style="color:var(--acma-blue);">固定費の発生年月 <span style="font-weight:900;">必須</span></label><select id="ff-startYM" style="border-color:var(--acma-blue);background:#f0f7fd;"></select><div style="font-size:11px;color:var(--acma-blue);background:#e8f0fb;border-radius:7px;padding:7px 10px;margin-top:4px;">📅 月の途中から始まった場合や日割り分は、「🧾 経費リスト」から通常経費として入力してください</div></div>
-      <div class="ff"><label>月額（円） ＊</label><input type="number" id="ff-amt" min="0" placeholder="例：50000"/></div>
-      <div class="ff"><label>支払い方法</label>
-        <select id="ff-pt">
-          <option value="transfer">口座引き落とし</option>
-          <option value="card">カード</option>
-          <option value="cash">現金</option>
-        </select>
+      <div class="ff full"><label style="color:var(--blue);">名前 必須</label><input type="text" id="ff-name" placeholder="例：事務所 家賃" style="border-color:var(--blue);background:#f0f7fd;"/></div>
+      <div class="ff full">
+        <label style="color:var(--blue);">固定費の発生年月 必須</label>
+        <select id="ff-startYM" style="border-color:var(--blue);background:#f0f7fd;"></select>
+        <div style="font-size:10px;color:var(--blue);background:#e8f0fb;border-radius:7px;padding:6px 9px;margin-top:4px;">📅 月の途中から始まった場合や日割り分は「経費リスト」から通常経費として入力してください</div>
       </div>
+      <div class="ff"><label>月額（円）</label><input type="number" id="ff-amt" min="0" placeholder="例：50000"/></div>
+      <div class="ff"><label>支払い方法</label><select id="ff-pt"><option value="transfer">口座引き落とし</option><option value="card">カード</option><option value="cash">現金</option></select></div>
       <div class="ff"><label>引落日（任意）</label>
         <select id="ff-day">
           <option value="">未設定（月末に反映）</option>
-          <option value="1">毎月1日</option><option value="5">毎月5日</option>
-          <option value="10">毎月10日</option><option value="15">毎月15日</option>
-          <option value="20">毎月20日</option><option value="25">毎月25日</option>
-          <option value="27">毎月27日</option><option value="28">毎月28日</option>
-          <option value="last">毎月末日</option>
+          <option value="1">毎月1日</option><option value="5">毎月5日</option><option value="10">毎月10日</option>
+          <option value="15">毎月15日</option><option value="20">毎月20日</option><option value="25">毎月25日</option>
+          <option value="27">毎月27日</option><option value="28">毎月28日</option><option value="last">毎月末日</option>
         </select>
       </div>
-      <div style="grid-column:1/-1;font-size:11px;color:var(--acma-blue);background:#e8f0fb;border-radius:8px;padding:8px 12px;">
-        　 引落日未設定の場合は月末に経費リストへ自動反映。日割り分は経費リストから手動入力してください。
-      </div>
       <div class="ff full"><label>メモ</label><textarea id="ff-note" placeholder="例：〇〇不動産、毎月27日引落" style="background:#fffde7;border-color:#f9a825;"></textarea></div>
-      <div class="ff full" style="flex-direction:row;align-items:center;gap:12px;background:var(--sf2);padding:12px 14px;border-radius:10px;">
-        <input type="checkbox" id="ff-active" checked style="width:20px;height:20px;cursor:pointer;accent-color:var(--acma-green);"/>
-        <label for="ff-active" style="font-size:14px;font-weight:700;cursor:pointer;">いまも払っている（自動計上をONにする）</label>
+      <div class="ff full" style="flex-direction:row;align-items:center;gap:10px;background:var(--sf2);padding:11px 13px;border-radius:9px;">
+        <input type="checkbox" id="ff-active" checked style="width:18px;height:18px;cursor:pointer;accent-color:var(--green);"/>
+        <label for="ff-active" style="font-size:13px;font-weight:700;cursor:pointer;">いまも払っている（自動計上をONにする）</label>
       </div>
     </div>
-    <div class="mbr">
-      <button class="btn" onclick="closeFixed()">キャンセル</button>
-      <button class="btn btn-p" onclick="saveFixed()" style="padding:10px 28px;">保存する</button>
-    </div>
+    <div class="mbr"><button class="btn" onclick="closeFixed()">キャンセル</button><button class="btn btn-p" onclick="saveFixed()" style="padding:9px 24px;">保存する</button></div>
   </div>
 </div>
 
 <script>
-
-const DEF_CATS=['工具・部材費','交通費・ガソリン代','応援代（外注費）','消耗品','通信費','会食・飲み代','固定費','その他の経費'];
-const DEF_WTS=['新規取付','移設','取替','洗浄・クリーニング','修理'];
-const DEF_FIXED=[
+var DEF_CATS=['工具・部材費','交通費・ガソリン代','応援代（外注費）','消耗品','通信費','会食・飲み代','固定費','その他の経費'];
+var DEF_WTS=['新規取付','移設','取替','洗浄・クリーニング','修理'];
+var DEF_FIXED=[
   {id:'f1',name:'事務所・駐車場の家賃',amt:0,pt:'transfer',day:'',note:'',active:false,startYM:''},
   {id:'f2',name:'車のローン・リース代',amt:0,pt:'transfer',day:'',note:'',active:false,startYM:''},
   {id:'f3',name:'自動車保険',amt:0,pt:'transfer',day:'',note:'',active:false,startYM:''},
@@ -835,15 +559,18 @@ const DEF_FIXED=[
   {id:'f7',name:'労災保険',amt:0,pt:'transfer',day:'',note:'',active:false,startYM:''},
   {id:'f8',name:'組合費・協会費',amt:0,pt:'transfer',day:'',note:'',active:false,startYM:''},
 ];
-const CCOLS=['#2196c8','#1e8a4a','#c0392b','#7d3c98','#e67e00','#c97d10','#117a65','#935116'];
+var CCOLS=['#2196c8','#1e8a4a','#c0392b','#7d3c98','#e67e00','#c97d10','#117a65','#935116'];
 
-let sales  = JSON.parse(localStorage.getItem('kj5_sales') ||'[]');
-let exps   = JSON.parse(localStorage.getItem('kj5_exps')  ||'[]');
-let cats   = JSON.parse(localStorage.getItem('kj5_cats')  ||'null') ||[...DEF_CATS];
-let wtypes = JSON.parse(localStorage.getItem('kj5_wtypes')||'null') ||[...DEF_WTS];
-let fixed  = JSON.parse(localStorage.getItem('kj5_fixed') ||'null') ||DEF_FIXED.map(function(f){return Object.assign({},f);});
-let profile= JSON.parse(localStorage.getItem('kj5_profile')||'null')||{name:'',biz:'',tel:'',email:'',addr:'',start:'',bizType:''};
-let sEditId=null,eEditId=null,fEditId=null;
+var sales  = JSON.parse(localStorage.getItem('kj5_sales') ||'[]');
+var exps   = JSON.parse(localStorage.getItem('kj5_exps')  ||'[]');
+var cats   = JSON.parse(localStorage.getItem('kj5_cats')  ||'null') ||DEF_CATS.slice();
+var wtypes = JSON.parse(localStorage.getItem('kj5_wtypes')||'null') ||DEF_WTS.slice();
+var fixed  = JSON.parse(localStorage.getItem('kj5_fixed') ||'null') ||DEF_FIXED.map(function(f){return Object.assign({},f);});
+var profile= JSON.parse(localStorage.getItem('kj5_profile')||'null')||{name:'',biz:'',tel:'',email:'',addr:'',start:'',bizType:''};
+var docs   = JSON.parse(localStorage.getItem('kj5_docs')  ||'[]');
+var sEditId=null,eEditId=null,fEditId=null;
+var DOC_TYPES={estimate:'見積書',invoice:'請求書',receipt:'領収書'};
+var curDocType='estimate',dEditId=null;
 
 function persist(){
   localStorage.setItem('kj5_sales',   JSON.stringify(sales));
@@ -858,12 +585,12 @@ function fmt(n){return Number(n||0).toLocaleString('ja-JP');}
 function fmtM(n){return (Number(n||0)/10000).toFixed(1);}
 function ccol(c){return CCOLS[cats.indexOf(c)%CCOLS.length]||'#888';}
 function today(){return new Date().toISOString().slice(0,10);}
-function todayYM(){return new Date().toISOString().slice(0,7);}
 function exTax(n){return Math.round(Number(n||0)/1.1);}
 function taxAmt(n){return Number(n||0)-exTax(n);}
 function ptLabel(pt){return pt==='card'?'カード払い':pt==='cash'?'現金払い':'口座引き落とし';}
+function showSpinner(){document.getElementById('spinner').classList.add('show');}
+function hideSpinner(){document.getElementById('spinner').classList.remove('show');}
 
-// 固定費：発生年月〜今日までの月数を計算して合計
 function fixedAccumulated(){
   var now=new Date(),nowY=now.getFullYear(),nowM=now.getMonth()+1;
   return fixed.filter(function(f){return f.active&&f.amt>0&&f.startYM;}).reduce(function(s,f){
@@ -872,8 +599,9 @@ function fixedAccumulated(){
     return months>0?s+Number(f.amt)*months:s;
   },0);
 }
-
-// 固定費を当月経費に自動反映（引落日チェック）
+function fixedMonthly(){
+  return fixed.filter(function(f){return f.active&&f.amt>0;}).reduce(function(s,f){return s+Number(f.amt);},0);
+}
 function applyFixedExpenses(){
   var now=new Date(),todayD=now.getDate(),todayY=now.getFullYear(),todayM=now.getMonth()+1;
   var ym=todayY+'-'+(todayM<10?'0':'')+todayM;
@@ -890,29 +618,20 @@ function applyFixedExpenses(){
   });
   persist();
 }
-// 固定費月額合計（ONのもの）
-function fixedMonthly(){
-  return fixed.filter(function(f){return f.active&&f.amt>0;}).reduce(function(s,f){return s+Number(f.amt);},0);
-}
 
-function showSpinner(){document.getElementById('spinner').classList.add('show');}
-function hideSpinner(){document.getElementById('spinner').classList.remove('show');}
-
-// ===== タブ =====
-function goTab(name){
-  ['top','sales','exp','fixed','invoice','setting'].forEach(function(t){
-    document.getElementById('sec-'+t).classList.toggle('active',t===name);
-    document.getElementById('nb-'+t).classList.toggle('active',t===name);
+function goTab(t){
+  ['top','sales','exp','fixed','invoice','setting'].forEach(function(n){
+    document.getElementById('sec-'+n).classList.toggle('active',n===t);
+    document.getElementById('nb-'+n).classList.toggle('active',n===t);
   });
-  if(name==='top')renderTop();
-  if(name==='sales')renderSales();
-  if(name==='exp')renderExp();
-  if(name==='fixed')renderFixed();
-  if(name==='invoice')renderInvoiceList();
-  if(name==='setting')renderSetting();
+  if(t==='top')renderTop();
+  if(t==='sales')renderSales();
+  if(t==='exp')renderExp();
+  if(t==='fixed')renderFixed();
+  if(t==='invoice')renderInvoiceList();
+  if(t==='setting')renderSetting();
 }
 
-// ===== セレクト同期 =====
 function syncSel(){
   var ec=document.getElementById('ef-cat');
   if(ec){var v=ec.value;ec.innerHTML=cats.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');if(v)ec.value=v;}
@@ -922,183 +641,7 @@ function syncSel(){
   if(sw){var v3=sw.value;sw.innerHTML=wtypes.map(function(w){return '<option value="'+w+'">'+w+'</option>';}).join('');if(v3)sw.value=v3;}
 }
 
-// ===== 設定 =====
-function updateBankPreview(){
-  var p=profile,el=document.getElementById('bank-preview');if(!el)return;
-  if(!p.bank&&!p.acnum){el.innerHTML='口座情報を入力するとここにプレビューが表示されます';return;}
-  el.innerHTML='<strong>【振込先口座】</strong><br>'
-    +'銀行名　　'+(p.bank||'—')+(p.bankCode?' （銀行コード：'+p.bankCode+'）':'')+'<br>'
-    +'支店名　　'+(p.branch||'—')+(p.branchCode?' （支店コード：'+p.branchCode+'）':'')+'<br>'
-    +'口座種別　'+(p.actype||'普通')+'預金<br>'
-    +'口座番号　'+(p.acnum||'—')+'<br>'
-    +'口座名義　'+(p.acname||'—');
-}
-function renderSetting(){
-  var p=profile;
-  var ids={'p-name':p.name,'p-biz':p.biz,'p-tel':p.tel,'p-email':p.email,'p-addr':p.addr,'p-start':p.start,'p-biz-type':p.bizType,'p-tnum':p.tnum,'p-bank':p.bank,'p-bank-code':p.bankCode,'p-branch':p.branch,'p-branch-code':p.branchCode,'p-acnum':p.acnum,'p-acname':p.acname,'p-invoice-note':p.invoiceNote};
-  Object.keys(ids).forEach(function(id){var el=document.getElementById(id);if(el)el.value=ids[id]||'';});
-  var at=document.getElementById('p-actype');if(at)at.value=p.actype||'普通';
-  updateBankPreview();
-  // 個人情報反映（後方互換）
-  document.getElementById('p-name').value    =profile.name||'';
-  document.getElementById('p-biz').value     =profile.biz||'';
-  document.getElementById('p-tel').value     =profile.tel||'';
-  document.getElementById('p-email').value   =profile.email||'';
-  document.getElementById('p-addr').value    =profile.addr||'';
-  document.getElementById('p-start').value   =profile.start||'';
-  document.getElementById('p-biz-type').value=profile.bizType||'';
-  // 経費の種類
-  document.getElementById('m-cats').innerHTML=cats.map(function(c){
-    return '<div class="stag"><span class="sdot" style="background:'+ccol(c)+'"></span><span>'+c+'</span><span class="stag-del" onclick="delCat(\''+c+'\')">×</span></div>';
-  }).join('')||'<span style="font-size:12px;color:var(--tx3)">まだ登録されていません</span>';
-  // 工事の種類
-  document.getElementById('m-wtypes').innerHTML=wtypes.map(function(w){
-    return '<div class="stag"><span class="sdot" style="background:var(--acma-blue)"></span><span>'+w+'</span><span class="stag-del" onclick="delWt(\''+w+'\')">×</span></div>';
-  }).join('')||'<span style="font-size:12px;color:var(--tx3)">まだ登録されていません</span>';
-  syncSel();
-}
-function saveProfile(){
-  profile.name    =document.getElementById('p-name').value.trim();
-  profile.biz     =document.getElementById('p-biz').value.trim();
-  profile.tel     =document.getElementById('p-tel').value.trim();
-  profile.email   =document.getElementById('p-email').value.trim();
-  profile.addr    =document.getElementById('p-addr').value.trim();
-  profile.start   =document.getElementById('p-start').value;
-  profile.bizType =document.getElementById('p-biz-type').value.trim();
-  if(!profile.name||!profile.tel){alert('氏名と電話番号は必須です');return;}
-  persist();
-  alert('登録しました！');
-}
-function addCat(){var v=document.getElementById('m-new-cat').value.trim();if(!v||cats.includes(v)){alert('入力してください（重複は追加できません）');return;}cats.push(v);persist();renderSetting();document.getElementById('m-new-cat').value='';}
-function delCat(c){if(exps.some(function(e){return e.cat===c;})){alert('「'+c+'」は使用中のため削除できません');return;}if(!confirm('「'+c+'」を削除しますか？'))return;cats=cats.filter(function(x){return x!==c;});persist();renderSetting();}
-function addWtype(){var v=document.getElementById('m-new-wt').value.trim();if(!v||wtypes.includes(v)){alert('入力してください（重複は追加できません）');return;}wtypes.push(v);persist();renderSetting();document.getElementById('m-new-wt').value='';}
-function delWt(w){if(sales.some(function(s){return s.wtype===w;})){alert('「'+w+'」は使用中のため削除できません');return;}if(!confirm('「'+w+'」を削除しますか？'))return;wtypes=wtypes.filter(function(x){return x!==w;});persist();renderSetting();}
-
-function saveBankInfo(){
-  profile.bank      =(document.getElementById('p-bank')||{value:''}).value.trim();
-  profile.bankCode  =(document.getElementById('p-bank-code')||{value:''}).value.trim();
-  profile.branch    =(document.getElementById('p-branch')||{value:''}).value.trim();
-  profile.branchCode=(document.getElementById('p-branch-code')||{value:''}).value.trim();
-  profile.actype    =(document.getElementById('p-actype')||{value:'普通'}).value;
-  profile.acnum     =(document.getElementById('p-acnum')||{value:''}).value.trim();
-  profile.acname    =(document.getElementById('p-acname')||{value:''}).value.trim();
-  persist();updateBankPreview();alert('口座情報を保存しました！');
-}
-function saveInvoiceNote(){
-  profile.invoiceNote=(document.getElementById('p-invoice-note')||{value:''}).value.trim();
-  persist();alert('備考を保存しました！');
-}
-function resetDataStrict(){
-  var input=document.getElementById('delete-confirm-input').value.trim();
-  if(input!=='DELETE'){alert('確認コードが違います。「DELETE」と正確に入力してください。');return;}
-  if(!confirm('売上・経費・固定費・個人情報をすべて削除します。本当によろしいですか？'))return;
-  if(!confirm('最終確認：この操作は取り消せません。削除しますか？'))return;
-  sales=[];exps=[];fixed=DEF_FIXED.map(function(f){return Object.assign({},f);});docs=[];
-  profile={name:'',biz:'',tel:'',email:'',addr:'',start:'',bizType:'',tnum:'',bank:'',bankCode:'',branch:'',branchCode:'',actype:'普通',acnum:'',acname:'',invoiceNote:''};
-  persist();
-  document.getElementById('delete-confirm-input').value='';
-  alert('削除しました');goTab('top');
-}
-
-// ===== 固定費タブ =====
-function renderFixed(){
-  var accumulated=fixedAccumulated();
-  var monthly=fixedMonthly();
-  var activeCount=fixed.filter(function(f){return f.active&&f.amt>0;}).length;
-  document.getElementById('fixed-summary-met').innerHTML=
-    '<div class="mc"><div class="mc-accent" style="background:var(--acma-blue)"></div><div class="mc-l">今年度の累計（発生月〜今日）</div><div class="mc-v" style="color:var(--acma-blue)">¥'+fmt(accumulated)+'</div></div>'
-    +'<div class="mc"><div class="mc-accent" style="background:var(--red)"></div><div class="mc-l">月額合計（ON中）</div><div class="mc-v" style="color:var(--red)">¥'+fmt(monthly)+'</div></div>'
-    +'<div class="mc"><div class="mc-accent" style="background:var(--acma-green)"></div><div class="mc-l">自動計上中の項目</div><div class="mc-v">'+activeCount+'件</div></div>';
-
-  var el=document.getElementById('fixed-items-list');
-  if(fixed.length===0){
-    el.innerHTML='<div style="color:var(--tx3);font-size:13px;padding:20px;text-align:center;">まだ固定費が登録されていません</div>';
-    return;
-  }
-  el.innerHTML=fixed.map(function(f){
-    var now=new Date();
-    var nowY=now.getFullYear(),nowM=now.getMonth()+1;
-    var months=0,accAmt=0;
-    if(f.startYM&&f.active&&f.amt>0){
-      var parts=f.startYM.split('-');
-      var sY=parseInt(parts[0]),sM=parseInt(parts[1]);
-      months=(nowY-sY)*12+(nowM-sM)+1;
-      if(months>0)accAmt=Number(f.amt)*months;
-    }
-    var onColor=f.active&&f.amt>0?'#1e8a4a':'var(--tx2)';
-    var onBg=f.active&&f.amt>0?'#e8f5ee':'var(--sf2)';
-    var label=f.active&&f.amt>0?'✓ 自動計上中':'OFF';
-    var amtText=f.amt>0?'¥'+fmt(f.amt)+' / 月':'金額未設定';
-    var startText=f.startYM?f.startYM.replace('-','年')+'月〜':'開始月未設定';
-    var accText=accAmt>0?'累計：¥'+fmt(accAmt)+'（'+months+'ヶ月分）':'';
-    return '<div class="fixed-item">'
-      +'<div class="fixed-item-info">'
-      +'<div class="fixed-item-name">'+f.name+'</div>'
-      +'<div class="fixed-item-amt">'+amtText+'</div>'
-      +'<div class="fixed-item-desc">'+startText+'　'+ptLabel(f.pt)+(f.note?' ／ '+f.note:'')+'</div>'
-      +(accText?'<div style="font-size:11px;color:var(--acma-blue);font-weight:700;margin-top:2px;">'+accText+'</div>':'')
-      +'</div>'
-      +'<div class="fixed-item-actions">'
-      +'<span class="bdg" style="background:'+onBg+';color:'+onColor+';">'+label+'</span>'
-      +' <button class="btn-sm" onclick="openFixedModal(\''+f.id+'\')">編集</button>'
-      +' <button class="btn-sm btn-d" onclick="delFixed(\''+f.id+'\')">削除</button>'
-      +'</div></div>';
-  }).join('');
-}
-
-// ===== 固定費モーダル =====
-function openFixedModal(id){
-  fEditId=id;
-  document.getElementById('f-mov').classList.add('open');
-  // 年月選択肢を生成
-  var ymSel=document.getElementById('ff-startYM');
-  var opts='<option value="">選択してください</option>';
-  var now=new Date();
-  for(var y=now.getFullYear()+1;y>=2000;y--){
-    for(var m=12;m>=1;m--){
-      if(y===now.getFullYear()+1&&m>now.getMonth()+1)continue;
-      var ym=y+'-'+(m<10?'0':'')+m;
-      opts+='<option value="'+ym+'">'+y+'年'+m+'月</option>';
-    }
-  }
-  ymSel.innerHTML=opts;
-
-  if(id){
-    var f=fixed.find(function(x){return x.id===id;});
-    document.getElementById('f-mt').textContent='固定費を編集する';
-    document.getElementById('ff-name').value=f.name;
-    document.getElementById('ff-amt').value=f.amt||'';
-    document.getElementById('ff-pt').value=f.pt||'transfer';
-    document.getElementById('ff-day').value=f.day||'';
-    document.getElementById('ff-note').value=f.note||'';
-    document.getElementById('ff-active').checked=f.active;
-    ymSel.value=f.startYM||'';
-  } else {
-    document.getElementById('f-mt').textContent='固定費を追加する';
-    document.getElementById('ff-name').value='';
-    document.getElementById('ff-amt').value='';
-    document.getElementById('ff-pt').value='transfer';
-    document.getElementById('ff-day').value='';
-    document.getElementById('ff-note').value='';
-    document.getElementById('ff-active').checked=true;
-    ymSel.value='';
-  }
-}
-function closeFixed(){document.getElementById('f-mov').classList.remove('open');fEditId=null;}
-function saveFixed(){
-  var name=document.getElementById('ff-name').value.trim();
-  var amt=parseFloat(document.getElementById('ff-amt').value)||0;
-  var startYM=document.getElementById('ff-startYM').value;
-  if(!name){alert('名前を入力してください');return;}
-  if(!startYM){alert('固定費の発生年月を選択してください');return;}
-  var rec={name:name,amt:amt,pt:document.getElementById('ff-pt').value,day:document.getElementById('ff-day').value,note:document.getElementById('ff-note').value.trim(),active:document.getElementById('ff-active').checked,startYM:startYM};
-  if(fEditId){var i=fixed.findIndex(function(f){return f.id===fEditId;});if(i>=0)fixed[i]=Object.assign({},fixed[i],rec);}
-  else fixed.push(Object.assign({id:'f'+Date.now()},rec));
-  persist();closeFixed();applyFixedExpenses();renderFixed();
-}
-function delFixed(id){if(!confirm('この固定費を削除しますか？'))return;fixed=fixed.filter(function(f){return f.id!==id;});persist();renderFixed();}
-
-// ===== トップ =====
+/* ---- TOP ---- */
 function renderTop(){
   var yr=document.getElementById('d-yr').value;
   var mo=document.getElementById('d-mo').value;
@@ -1107,62 +650,47 @@ function renderTop(){
   var sTaxInc=sRows.reduce(function(s,r){return s+Number(r.amt);},0);
   var sEx=sRows.reduce(function(s,r){return s+exTax(r.amt);},0);
   var eTotal=eRows.reduce(function(s,r){return s+Number(r.amt);},0);
-  var fAccum=fixedAccumulated(); // 累計
+  var fAccum=fixedAccumulated();
   var totalExp=eTotal+fAccum;
   var profit=sEx-totalExp;
   var unpaid=sRows.filter(function(r){return r.status==='unpaid';}).reduce(function(s,r){return s+Number(r.amt);},0);
-
-  // 事業者名表示
   var bizName=profile.biz||profile.name||'';
   var greetEl=document.getElementById('top-greeting');
-  if(greetEl&&bizName)greetEl.textContent=''+bizName+' さんの経営状況';
-
-  var profitColor=profit>=0?'var(--profit)':'var(--red)';
-  var profitAccent=profit>=0?'var(--acma-green)':'var(--red)';
+  if(greetEl&&bizName)greetEl.textContent=bizName+' さんの経営状況';
+  var pc=profit>=0?'var(--profit)':'var(--red)';
+  var pa=profit>=0?'var(--green)':'var(--red)';
   document.getElementById('top-met').innerHTML=
-    '<div class="mc"><div class="mc-accent" style="background:var(--acma-blue)"></div><div class="mc-l">売上（税込）</div><div class="mc-v" style="color:var(--acma-blue)">¥'+fmt(sTaxInc)+'</div><div class="mc-s">'+sRows.length+'件</div></div>'
+    '<div class="mc"><div class="mc-accent" style="background:var(--blue)"></div><div class="mc-l">売上（税込）</div><div class="mc-v" style="color:var(--blue)">¥'+fmt(sTaxInc)+'</div><div class="mc-s">'+sRows.length+'件</div></div>'
     +'<div class="mc"><div class="mc-accent" style="background:var(--warn)"></div><div class="mc-l">まだもらってない（未収入金）</div><div class="mc-v" style="color:var(--warn)">¥'+fmt(unpaid)+'</div></div>'
     +'<div class="mc"><div class="mc-accent" style="background:var(--red)"></div><div class="mc-l">経費合計（固定費含む）</div><div class="mc-v" style="color:var(--red)">¥'+fmt(totalExp)+'</div></div>'
-    +'<div class="mc"><div class="mc-accent" style="background:'+profitAccent+'"></div><div class="mc-l">手元に残る利益（概算）</div><div class="mc-v" style="color:'+profitColor+'">¥'+fmt(profit)+'</div><div class="mc-s">税抜売上 − 全経費</div></div>';
-
-  // 固定費バー
-  var fMonthly=fixedMonthly();
-  var fBar=document.getElementById('top-fixed-bar');
-  if(fBar){
-    if(fMonthly>0){fBar.style.display='flex';document.getElementById('top-fixed-amt').textContent='¥'+fmt(fMonthly)+' / 月　累計：¥'+fmt(fAccum);}
-    else{fBar.style.display='none';}
-  }
-
-  // 月別棒グラフ
+    +'<div class="mc"><div class="mc-accent" style="background:'+pa+'"></div><div class="mc-l">手元に残る利益（概算）</div><div class="mc-v" style="color:'+pc+'">¥'+fmt(profit)+'</div><div class="mc-s">税抜売上 − 全経費</div></div>';
+  var fm=fixedMonthly();
+  var fb=document.getElementById('top-fixed-bar');
+  if(fb){if(fm>0){fb.style.display='flex';document.getElementById('top-fixed-amt').textContent='¥'+fmt(fm)+' / 月　累計：¥'+fmt(fAccum);}else{fb.style.display='none';}}
   var mos=['01','02','03','04','05','06','07','08','09','10','11','12'];
   var mS=mos.map(function(m){return sales.filter(function(r){return r.date.startsWith(yr)&&r.date.slice(5,7)===m;}).reduce(function(s,r){return s+Number(r.amt);},0);});
   var maxS=Math.max.apply(null,mS.concat([1]));
   document.getElementById('top-sbars').innerHTML=mos.map(function(m,i){
-    return '<div class="brow"><div class="blbl">'+parseInt(m)+'月</div><div class="bbg"><div class="bfill" style="width:'+Math.round(mS[i]/maxS*100)+'%;background:var(--acma-blue)"></div></div><div class="bval">'+fmtM(mS[i])+'万</div></div>';
+    return '<div class="brow"><div class="blbl">'+parseInt(m)+'月</div><div class="bbg"><div class="bfill" style="width:'+Math.round(mS[i]/maxS*100)+'%;background:var(--blue)"></div></div><div class="bval">'+fmtM(mS[i])+'万</div></div>';
   }).join('');
-
-  // 経費内訳
-  var cm={};
-  eRows.forEach(function(r){if(!cm[r.cat])cm[r.cat]=0;cm[r.cat]+=Number(r.amt);});
+  var cm={};eRows.forEach(function(r){if(!cm[r.cat])cm[r.cat]=0;cm[r.cat]+=Number(r.amt);});
   var cs=Object.entries(cm).sort(function(a,b){return b[1]-a[1];});
   var maxE=cs.length?cs[0][1]:1;
   document.getElementById('top-ebars').innerHTML=cs.length?cs.map(function(kv){
-    return '<div class="brow"><div class="blbl" style="width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+kv[0]+'</div><div class="bbg"><div class="bfill" style="width:'+Math.round(kv[1]/maxE*100)+'%;background:var(--red)"></div></div><div class="bval">¥'+fmt(kv[1])+'</div></div>';
-  }).join(''):'<div style="color:var(--tx3);font-size:13px;text-align:center;padding:20px;">経費なし</div>';
-
-  // 直近10件
-  var rec=[].concat(sales).sort(function(a,b){return b.date.localeCompare(a.date);}).slice(0,10);
+    return '<div class="brow"><div class="blbl" style="width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;">'+kv[0]+'</div><div class="bbg"><div class="bfill" style="width:'+Math.round(kv[1]/maxE*100)+'%;background:var(--red)"></div></div><div class="bval">¥'+fmt(kv[1])+'</div></div>';
+  }).join(''):'<div style="color:var(--tx3);font-size:12px;text-align:center;padding:16px;">経費なし</div>';
+  var rec=sales.slice().sort(function(a,b){return b.date.localeCompare(a.date);}).slice(0,10);
   document.getElementById('top-recent').innerHTML=rec.map(function(r){
     var name=r.kind==='other'?(r.otherdesc||'工事以外の売上'):r.site;
     var paid=r.status==='paid';
-    return '<tr><td style="white-space:nowrap;color:var(--tx2);font-size:12px;">'+r.date+'</td>'
-      +'<td>'+name+'</td>'
+    return '<tr><td style="white-space:nowrap;color:var(--tx2);font-size:11px;">'+r.date+'</td>'
+      +'<td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+name+'</td>'
       +'<td style="text-align:right;font-weight:700;">¥'+fmt(r.amt)+'</td>'
-      +'<td><span class="bdg '+(paid?'b-paid':'b-unpaid')+'">'+(paid?'✓ 入金済み':'未収入金')+'</span></td></tr>';
+      +'<td><span class="bdg '+(paid?'b-paid':'b-unpaid')+'">'+(paid?'✓ 入金済':'未収入金')+'</span></td></tr>';
   }).join('')||'<tr><td colspan="4" class="empty">データなし</td></tr>';
 }
 
-// ===== 売上 =====
+/* ---- SALES ---- */
 function filteredS(){
   var m=document.getElementById('s-fm').value,st=document.getElementById('s-fst').value,kd=document.getElementById('s-fkind').value,k=document.getElementById('s-fk').value.toLowerCase();
   return sales.filter(function(r){return (!m||r.date.startsWith(m))&&(!st||r.status===st)&&(!kd||r.kind===kd)&&(!k||(r.site||'').toLowerCase().includes(k)||(r.otherdesc||'').toLowerCase().includes(k)||(r.note||'').toLowerCase().includes(k));});
@@ -1173,22 +701,22 @@ function renderSales(){
   var unpaid=rows.filter(function(r){return r.status==='unpaid';}).reduce(function(s,r){return s+Number(r.amt);},0);
   var allTot=sales.reduce(function(s,r){return s+Number(r.amt);},0);
   document.getElementById('s-met').innerHTML=
-    '<div class="mc"><div class="mc-accent" style="background:var(--acma-blue)"></div><div class="mc-l">表示中の売上（税込）</div><div class="mc-v" style="color:var(--acma-blue)">¥'+fmt(tot)+'</div></div>'
-    +'<div class="mc"><div class="mc-accent" style="background:var(--warn)"></div><div class="mc-l">まだもらってない（未収入金）</div><div class="mc-v" style="color:var(--warn)">¥'+fmt(unpaid)+'</div></div>'
+    '<div class="mc"><div class="mc-accent" style="background:var(--blue)"></div><div class="mc-l">表示中の売上（税込）</div><div class="mc-v" style="color:var(--blue)">¥'+fmt(tot)+'</div></div>'
+    +'<div class="mc"><div class="mc-accent" style="background:var(--warn)"></div><div class="mc-l">まだもらってない</div><div class="mc-v" style="color:var(--warn)">¥'+fmt(unpaid)+'</div></div>'
     +'<div class="mc"><div class="mc-accent" style="background:var(--tx)"></div><div class="mc-l">全部の売上（税込）</div><div class="mc-v">¥'+fmt(allTot)+'</div></div>';
   document.getElementById('s-tbody').innerHTML=rows.map(function(r){
     var isOther=r.kind==='other';
     var name=isOther?(r.otherdesc||'工事以外の売上'):r.site;
-    var note=r.note?'<div style="font-size:11px;color:var(--tx3)">'+r.note+'</div>':'';
+    var note=r.note?'<div style="font-size:10px;color:var(--tx3)">'+r.note+'</div>':'';
     var paid=r.status==='paid';
-    return '<tr><td style="white-space:nowrap;color:var(--tx2);font-size:12px;">'+r.date+'</td>'
+    return '<tr><td style="white-space:nowrap;color:var(--tx2);font-size:11px;">'+r.date+'</td>'
       +'<td>'+name+note+'</td>'
-      +'<td><span class="bdg '+(isOther?'b-other':'b-job')+'">'+(isOther?'工事以外の売上':'工事')+'</span></td>'
-      +'<td style="text-align:center;font-size:12px;">'+(isOther?'—':(r.cnt||1)+'台')+'</td>'
+      +'<td><span class="bdg '+(isOther?'b-other':'b-job')+'">'+(isOther?'工事以外':'工事')+'</span></td>'
+      +'<td style="text-align:center;">'+(isOther?'—':(r.cnt||1)+'台')+'</td>'
       +'<td style="text-align:right;font-weight:700;">¥'+fmt(r.amt)+'</td>'
       +'<td style="text-align:right;color:var(--tx2);">¥'+fmt(exTax(r.amt))+'</td>'
       +'<td style="text-align:right;color:var(--tx2);">¥'+fmt(r.out||0)+'</td>'
-      +'<td><span class="bdg '+(paid?'b-paid':'b-unpaid')+'">'+(paid?'✓ 入金済み':'未収入金')+'</span></td>'
+      +'<td><span class="bdg '+(paid?'b-paid':'b-unpaid')+'">'+(paid?'✓ 入金済':'未収入金')+'</span></td>'
       +'<td style="white-space:nowrap;"><button class="btn-sm" onclick="openSalesModal(\''+r.id+'\')">編集</button> <button class="btn-sm btn-d" onclick="delSales(\''+r.id+'\')">削除</button></td></tr>';
   }).join('');
   document.getElementById('s-empty').style.display=rows.length?'none':'block';
@@ -1196,13 +724,11 @@ function renderSales(){
 function toggleSalesKind(){
   var k=document.getElementById('sf-kind').value;
   var isOther=k==='other';
-  document.getElementById('sf-site-wrap').style.display=isOther?'none':'flex';
+  ['sf-site-wrap','sf-wt-wrap','sf-cnt-wrap'].forEach(function(id){document.getElementById(id).style.display=isOther?'none':'flex';});
   document.getElementById('sf-other-wrap').style.display=isOther?'flex':'none';
-  document.getElementById('sf-wt-wrap').style.display=isOther?'none':'flex';
-  document.getElementById('sf-cnt-wrap').style.display=isOther?'none':'flex';
   var outEl=document.getElementById('sf-out');
-  if(isOther){outEl.disabled=true;outEl.value='';outEl.style.background='#f0f2f5';outEl.style.color='#9aa0ac';outEl.closest('.ff').style.opacity='0.4';}
-  else{outEl.disabled=false;outEl.style.background='';outEl.style.color='';outEl.closest('.ff').style.opacity='1';}
+  if(isOther){outEl.disabled=true;outEl.value='';outEl.style.background='#f0f2f5';outEl.closest('.ff').style.opacity='0.4';}
+  else{outEl.disabled=false;outEl.style.background='';outEl.closest('.ff').style.opacity='1';}
 }
 function openSalesModal(id){
   sEditId=id;syncSel();document.getElementById('s-mov').classList.add('open');
@@ -1211,7 +737,8 @@ function openSalesModal(id){
     document.getElementById('s-mt').textContent='売上を編集する';
     document.getElementById('sf-date').value=r.date;document.getElementById('sf-amt').value=r.amt;
     document.getElementById('sf-kind').value=r.kind||'job';document.getElementById('sf-site').value=r.site||'';
-    document.getElementById('sf-other-desc').value=r.otherdesc||'';document.getElementById('sf-wt').value=r.wtype||'';
+    document.getElementById('sf-other-desc').value=r.otherdesc||'';
+    if(r.wtype&&document.getElementById('sf-wt'))document.getElementById('sf-wt').value=r.wtype;
     document.getElementById('sf-cnt').value=r.cnt||1;document.getElementById('sf-out').value=r.out||0;
     document.getElementById('sf-st').value=r.status||'unpaid';document.getElementById('sf-pd').value=r.pdate||'';
     document.getElementById('sf-note').value=r.note||'';
@@ -1250,11 +777,11 @@ function exportSalesCSV(){
   var rows=filteredS().slice().sort(function(a,b){return b.date.localeCompare(a.date);});
   if(!rows.length){alert('データがありません');return;}
   var hdr=['日付','内容','種類','台数','売上(税込)','売上(税抜)','応援代','入金','入金日','メモ'];
-  var lines=[hdr].concat(rows.map(function(r){return [r.date,r.kind==='other'?r.otherdesc:r.site,r.kind==='other'?'工事以外の売上':'工事',r.kind==='job'?r.cnt||1:'',r.amt,exTax(r.amt),r.out||0,r.status==='paid'?'入金済み':'未収入金',r.pdate||'',r.note||''];}));
+  var lines=[hdr].concat(rows.map(function(r){return [r.date,r.kind==='other'?r.otherdesc:r.site,r.kind==='other'?'工事以外':'工事',r.kind==='job'?r.cnt||1:'',r.amt,exTax(r.amt),r.out||0,r.status==='paid'?'入金済み':'未収入金',r.pdate||'',r.note||''];}));
   dlCSV(lines,'売上リスト');
 }
 
-// ===== 経費 =====
+/* ---- EXP ---- */
 function filteredE(){
   var m=document.getElementById('e-fm').value,c=document.getElementById('e-fcat').value,p=document.getElementById('e-fpt').value,k=document.getElementById('e-fk').value.toLowerCase();
   return exps.filter(function(r){return (!m||r.date.startsWith(m))&&(!c||r.cat===c)&&(!p||r.ptype===p)&&(!k||r.desc.toLowerCase().includes(k)||(r.note||'').toLowerCase().includes(k));});
@@ -1267,17 +794,17 @@ function renderExp(){
   document.getElementById('e-met').innerHTML=
     '<div class="mc"><div class="mc-accent" style="background:var(--red)"></div><div class="mc-l">表示中の経費</div><div class="mc-v" style="color:var(--red)">¥'+fmt(tot)+'</div></div>'
     +'<div class="mc"><div class="mc-accent" style="background:var(--profit)"></div><div class="mc-l">現金で払った分</div><div class="mc-v">¥'+fmt(cash)+'</div></div>'
-    +'<div class="mc"><div class="mc-accent" style="background:var(--acma-blue)"></div><div class="mc-l">カードで払った分</div><div class="mc-v">¥'+fmt(card)+'</div></div>';
+    +'<div class="mc"><div class="mc-accent" style="background:var(--blue)"></div><div class="mc-l">カードで払った分</div><div class="mc-v">¥'+fmt(card)+'</div></div>';
   document.getElementById('e-tbody').innerHTML=rows.map(function(r){
     var cc=ccol(r.cat);
-    var note=r.note?'<div style="font-size:11px;color:var(--tx3)">'+r.note+'</div>':'';
-    return '<tr><td style="white-space:nowrap;color:var(--tx2);font-size:12px;">'+r.date+'</td>'
+    var note=r.note?'<div style="font-size:10px;color:var(--tx3)">'+r.note+'</div>':'';
+    return '<tr><td style="white-space:nowrap;color:var(--tx2);font-size:11px;">'+r.date+'</td>'
       +'<td>'+r.desc+note+'</td>'
       +'<td><span class="bdg" style="background:'+cc+'18;color:'+cc+'">'+r.cat+'</span></td>'
       +'<td><span class="bdg '+(r.ptype==='cash'?'b-cash':'b-card')+'">'+(r.ptype==='cash'?'現金':'カード')+'</span></td>'
       +'<td style="text-align:right;font-weight:700;">¥'+fmt(r.amt)+'</td>'
-      +'<td style="text-align:right;color:var(--tx2);font-size:12px;">¥'+fmt(taxAmt(r.amt))+'</td>'
-      +(r.auto?'<td><span style="font-size:11px;color:var(--tx3);">固定費（自動）</span></td>':'<td style="white-space:nowrap;"><button class="btn-sm" onclick="openExpModal(\''+r.id+'\')">編集</button> <button class="btn-sm btn-d" onclick="delExp(\''+r.id+'\')">削除</button></td>')+'</tr>';
+      +'<td style="text-align:right;color:var(--tx2);">¥'+fmt(taxAmt(r.amt))+'</td>'
+      +(r.auto?'<td><span style="font-size:10px;color:var(--tx3);">固定費（自動）</span></td>':'<td style="white-space:nowrap;"><button class="btn-sm" onclick="openExpModal(\''+r.id+'\')">編集</button> <button class="btn-sm btn-d" onclick="delExp(\''+r.id+'\')">削除</button></td>')+'</tr>';
   }).join('');
   document.getElementById('e-empty').style.display=rows.length?'none':'block';
 }
@@ -1324,131 +851,151 @@ function dlCSV(lines,name){
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name+'_'+today()+'.csv';a.click();
 }
 
-// ===== 初期化 =====
-// ===== 各種請求書 =====
-var DOC_TYPES={estimate:'見積書',invoice:'請求書',receipt:'領収書'};
-var curDocType='estimate';
-var dEditId=null;
+/* ---- FIXED ---- */
+function renderFixed(){
+  var acc=fixedAccumulated(),mo=fixedMonthly(),ac=fixed.filter(function(f){return f.active&&f.amt>0;}).length;
+  document.getElementById('fixed-summary-met').innerHTML=
+    '<div class="mc"><div class="mc-accent" style="background:var(--blue)"></div><div class="mc-l">今年度の累計（発生月〜今日）</div><div class="mc-v" style="color:var(--blue)">¥'+fmt(acc)+'</div></div>'
+    +'<div class="mc"><div class="mc-accent" style="background:var(--red)"></div><div class="mc-l">月額合計（ON中）</div><div class="mc-v" style="color:var(--red)">¥'+fmt(mo)+'</div></div>'
+    +'<div class="mc"><div class="mc-accent" style="background:var(--green)"></div><div class="mc-l">自動計上中の項目</div><div class="mc-v">'+ac+'件</div></div>';
+  var el=document.getElementById('fixed-items-list');
+  if(!fixed.length){el.innerHTML='<div style="color:var(--tx3);font-size:12px;padding:16px;text-align:center;">まだ固定費が登録されていません</div>';return;}
+  var now=new Date(),nowY=now.getFullYear(),nowM=now.getMonth()+1;
+  el.innerHTML=fixed.map(function(f){
+    var months=0,accAmt=0;
+    if(f.startYM&&f.active&&f.amt>0){var p=f.startYM.split('-'),sY=parseInt(p[0]),sM=parseInt(p[1]);months=(nowY-sY)*12+(nowM-sM)+1;if(months>0)accAmt=Number(f.amt)*months;}
+    var onC=f.active&&f.amt>0?'#1e8a4a':'var(--tx2)';
+    var onB=f.active&&f.amt>0?'#e8f5ee':'var(--sf2)';
+    var label=f.active&&f.amt>0?'✓ 自動計上中':'OFF';
+    return '<div class="fixed-item">'
+      +'<div class="fixed-item-info">'
+      +'<div class="fixed-item-name">'+f.name+'</div>'
+      +'<div class="fixed-item-amt">'+(f.amt>0?'¥'+fmt(f.amt)+' / 月':'金額未設定')+'</div>'
+      +'<div class="fixed-item-desc">'+(f.startYM?f.startYM.replace('-','年')+'月〜':'開始月未設定')+'　'+ptLabel(f.pt)+(f.note?' ／ '+f.note:'')+'</div>'
+      +(accAmt>0?'<div style="font-size:10px;color:var(--blue);font-weight:700;margin-top:2px;">累計：¥'+fmt(accAmt)+'（'+months+'ヶ月分）</div>':'')
+      +'</div>'
+      +'<div class="fixed-item-actions">'
+      +'<span class="bdg" style="background:'+onB+';color:'+onC+';">'+label+'</span>'
+      +' <button class="btn-sm" onclick="openFixedModal(\''+f.id+'\')">編集</button>'
+      +' <button class="btn-sm btn-d" onclick="delFixed(\''+f.id+'\')">削除</button>'
+      +'</div></div>';
+  }).join('');
+}
+function openFixedModal(id){
+  fEditId=id;document.getElementById('f-mov').classList.add('open');
+  var ymSel=document.getElementById('ff-startYM'),opts='<option value="">選択してください</option>';
+  var now=new Date();
+  for(var y=now.getFullYear()+1;y>=2000;y--){
+    for(var m=12;m>=1;m--){
+      if(y===now.getFullYear()+1&&m>now.getMonth()+1)continue;
+      var ym=y+'-'+(m<10?'0':'')+m;
+      opts+='<option value="'+ym+'">'+y+'年'+m+'月</option>';
+    }
+  }
+  ymSel.innerHTML=opts;
+  if(id){
+    var f=fixed.find(function(x){return x.id===id;});
+    document.getElementById('f-mt').textContent='固定費を編集する';
+    document.getElementById('ff-name').value=f.name;document.getElementById('ff-amt').value=f.amt||'';
+    document.getElementById('ff-pt').value=f.pt||'transfer';document.getElementById('ff-day').value=f.day||'';
+    document.getElementById('ff-note').value=f.note||'';document.getElementById('ff-active').checked=f.active;
+    ymSel.value=f.startYM||'';
+  } else {
+    document.getElementById('f-mt').textContent='固定費を追加する';
+    document.getElementById('ff-name').value='';document.getElementById('ff-amt').value='';
+    document.getElementById('ff-pt').value='transfer';document.getElementById('ff-day').value='';
+    document.getElementById('ff-note').value='';document.getElementById('ff-active').checked=true;
+    ymSel.value='';
+  }
+}
+function closeFixed(){document.getElementById('f-mov').classList.remove('open');fEditId=null;}
+function saveFixed(){
+  var name=document.getElementById('ff-name').value.trim();
+  var amt=parseFloat(document.getElementById('ff-amt').value)||0;
+  var startYM=document.getElementById('ff-startYM').value;
+  if(!name){alert('名前を入力してください');return;}
+  if(!startYM){alert('固定費の発生年月を選択してください');return;}
+  var rec={name:name,amt:amt,pt:document.getElementById('ff-pt').value,day:document.getElementById('ff-day').value,note:document.getElementById('ff-note').value.trim(),active:document.getElementById('ff-active').checked,startYM:startYM};
+  if(fEditId){var i=fixed.findIndex(function(f){return f.id===fEditId;});if(i>=0)fixed[i]=Object.assign({},fixed[i],rec);}
+  else fixed.push(Object.assign({id:'f'+Date.now()},rec));
+  persist();closeFixed();applyFixedExpenses();renderFixed();
+}
+function delFixed(id){if(!confirm('この固定費を削除しますか？'))return;fixed=fixed.filter(function(f){return f.id!==id;});persist();renderFixed();}
 
+/* ---- INVOICE ---- */
 function renderInvoiceList(){
   var el=document.getElementById('doc-history-list');
   if(!docs.length){el.innerHTML='<div class="empty">まだ書類が作られていません</div>';return;}
   el.innerHTML='<table><thead><tr><th>作成日</th><th>種類</th><th>宛先</th><th style="text-align:right">金額</th><th></th></tr></thead><tbody>'
     +docs.slice().reverse().map(function(d){
-      var tc=d.type==='estimate'?'var(--acma-blue)':d.type==='invoice'?'var(--profit)':'var(--warn)';
-      return '<tr>'
-        +'<td style="font-size:12px;color:var(--tx2);white-space:nowrap;">'+d.date+'</td>'
+      var tc=d.type==='estimate'?'var(--blue)':d.type==='invoice'?'var(--profit)':'var(--warn)';
+      return '<tr><td style="font-size:11px;color:var(--tx2);white-space:nowrap;">'+d.date+'</td>'
         +'<td><span class="bdg" style="background:'+tc+'18;color:'+tc+';">'+DOC_TYPES[d.type]+'</span></td>'
-        +'<td>'+d.clientName+'</td>'
-        +'<td style="text-align:right;font-weight:700;">¥'+fmt(d.totalAmt)+'</td>'
+        +'<td>'+d.clientName+'</td><td style="text-align:right;font-weight:700;">¥'+fmt(d.totalAmt)+'</td>'
         +'<td style="white-space:nowrap;">'
-        +'<button class="btn-sm" onclick="printDoc(\''+d.id+'\')">印刷・PDF</button>'
-        +' <button class="btn-sm" onclick="editDoc(\''+d.id+'\')">編集</button>'
-        +' <button class="btn-sm btn-d" onclick="deleteDoc(\''+d.id+'\')">削除</button>'
+        +'<button class="btn-sm" onclick="printDoc(\''+d.id+'\')">印刷・PDF</button> '
+        +'<button class="btn-sm" onclick="editDoc(\''+d.id+'\')">編集</button> '
+        +'<button class="btn-sm btn-d" onclick="deleteDoc(\''+d.id+'\')">削除</button>'
         +'</td></tr>';
     }).join('')+'</tbody></table>';
 }
-
 function openDocModal(type){
   curDocType=type;dEditId=null;
-  var tc=type==='estimate'?'var(--acma-blue)':type==='invoice'?'var(--profit)':'var(--warn)';
+  var tc=type==='estimate'?'var(--blue)':type==='invoice'?'var(--profit)':'var(--warn)';
   document.getElementById('doc-mt').textContent=DOC_TYPES[type]+'を作成';
-  var lbl=document.getElementById('doc-type-label');
-  lbl.textContent=DOC_TYPES[type];lbl.style.background=tc+'18';lbl.style.color=tc;
+  var lbl=document.getElementById('doc-type-label');lbl.textContent=DOC_TYPES[type];lbl.style.color=tc;
   ['doc-client-name','doc-client-addr','doc-site'].forEach(function(i){document.getElementById(i).value='';});
-  document.getElementById('doc-date').value=today();
-  document.getElementById('doc-due-date').value='';
-  document.getElementById('doc-items').innerHTML='';
-  document.getElementById('doc-tax-rate').value='10';
-  addDocItem();calcDocTotal();
-  document.getElementById('d-mov').classList.add('open');
+  document.getElementById('doc-date').value=today();document.getElementById('doc-due-date').value='';
+  document.getElementById('doc-items').innerHTML='';document.getElementById('doc-tax-rate').value='10';
+  addDocItem();calcDocTotal();document.getElementById('d-mov').classList.add('open');
 }
 function closeDoc(){document.getElementById('d-mov').classList.remove('open');dEditId=null;}
-
 function addDocItem(){
-  var el=document.getElementById('doc-items');
-  var row=document.createElement('div');
+  var el=document.getElementById('doc-items'),row=document.createElement('div');
   row.className='doc-item-row';
-  row.style.cssText='display:grid;grid-template-columns:1fr 70px 110px auto;gap:8px;align-items:center;';
-  row.innerHTML=''
-    +'<input type="text" placeholder="工事内容（例：エアコン取付工事）" style="font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;"/>'
-    +'<input type="number" placeholder="数量" value="1" min="0" style="font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;text-align:center;" oninput="calcDocTotal()"/>'
-    +'<input type="number" placeholder="単価" min="0" style="font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;text-align:right;" oninput="calcDocTotal()"/>'
-    +'<button onclick="this.parentElement.remove();calcDocTotal();" style="background:none;border:1px solid var(--red);color:var(--red);border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12px;white-space:nowrap;">削除</button>';
+  row.style.cssText='display:grid;grid-template-columns:1fr 60px 100px auto;gap:6px;align-items:center;';
+  row.innerHTML='<input type="text" placeholder="工事内容（例：エアコン取付工事）" style="font-size:12px;padding:7px 8px;border:1.5px solid var(--bd2);border-radius:7px;background:var(--sf);color:var(--tx);font-family:inherit;"/>'
+    +'<input type="number" placeholder="数量" value="1" min="0" oninput="calcDocTotal()" style="font-size:12px;padding:7px 6px;border:1.5px solid var(--bd2);border-radius:7px;background:var(--sf);color:var(--tx);font-family:inherit;text-align:center;"/>'
+    +'<input type="number" placeholder="単価" min="0" oninput="calcDocTotal()" style="font-size:12px;padding:7px 6px;border:1.5px solid var(--bd2);border-radius:7px;background:var(--sf);color:var(--tx);font-family:inherit;text-align:right;"/>'
+    +'<button onclick="this.parentElement.remove();calcDocTotal();" style="background:none;border:1px solid var(--red);color:var(--red);border-radius:6px;padding:5px 8px;cursor:pointer;font-size:11px;white-space:nowrap;">削除</button>';
   el.appendChild(row);
 }
-
 function calcDocTotal(){
   var rows=document.getElementById('doc-items').querySelectorAll('.doc-item-row');
-  var rate=parseFloat(document.getElementById('doc-tax-rate').value)||10;
-  var subtotal=0;
-  rows.forEach(function(row){
-    var ins=row.querySelectorAll('input[type="number"]');
-    subtotal+=(parseFloat(ins[0].value)||0)*(parseFloat(ins[1].value)||0);
-  });
+  var rate=parseFloat(document.getElementById('doc-tax-rate').value)||10,subtotal=0;
+  rows.forEach(function(row){var ins=row.querySelectorAll('input[type="number"]');subtotal+=(parseFloat(ins[0].value)||0)*(parseFloat(ins[1].value)||0);});
   var tax=Math.round(subtotal*rate/100),total=subtotal+tax;
   document.getElementById('doc-subtotal').textContent='¥'+fmt(subtotal);
   document.getElementById('doc-tax-amt').textContent='¥'+fmt(tax);
   document.getElementById('doc-total').textContent='¥'+fmt(total);
   return {subtotal:subtotal,tax:tax,total:total};
 }
-
 function saveDoc(){
   var cn=document.getElementById('doc-client-name').value.trim();
   var t=calcDocTotal();
   if(!cn){alert('宛先（お客様名）を入力してください');return;}
-  var rows=document.getElementById('doc-items').querySelectorAll('.doc-item-row');
-  var items=[];
-  rows.forEach(function(row){
-    var ins=row.querySelectorAll('input');
-    var d=ins[0].value.trim(),q=parseFloat(ins[1].value)||1,p=parseFloat(ins[2].value)||0;
-    if(d||p)items.push({desc:d,qty:q,price:p});
-  });
+  var rows=document.getElementById('doc-items').querySelectorAll('.doc-item-row'),items=[];
+  rows.forEach(function(row){var ins=row.querySelectorAll('input');var d=ins[0].value.trim(),q=parseFloat(ins[1].value)||1,p=parseFloat(ins[2].value)||0;if(d||p)items.push({desc:d,qty:q,price:p});});
   if(!items.length){alert('明細を1件以上入力してください');return;}
-  var rec={
-    id:dEditId||'d'+Date.now(),type:curDocType,
-    date:document.getElementById('doc-date').value,
-    dueDate:document.getElementById('doc-due-date').value,
-    clientName:cn,
-    clientAddr:document.getElementById('doc-client-addr').value.trim(),
-    site:document.getElementById('doc-site').value.trim(),
-    items:items,
-    taxRate:parseFloat(document.getElementById('doc-tax-rate').value)||10,
-    subtotal:t.subtotal,taxAmt:t.tax,totalAmt:t.total
-  };
-  if(dEditId){var i=docs.findIndex(function(d){return d.id===dEditId;});if(i>=0)docs[i]=rec;}
-  else docs.push(rec);
+  var rec={id:dEditId||'d'+Date.now(),type:curDocType,date:document.getElementById('doc-date').value,dueDate:document.getElementById('doc-due-date').value,clientName:cn,clientAddr:document.getElementById('doc-client-addr').value.trim(),site:document.getElementById('doc-site').value.trim(),items:items,taxRate:parseFloat(document.getElementById('doc-tax-rate').value)||10,subtotal:t.subtotal,taxAmt:t.tax,totalAmt:t.total};
+  if(dEditId){var i=docs.findIndex(function(d){return d.id===dEditId;});if(i>=0)docs[i]=rec;}else docs.push(rec);
   persist();closeDoc();renderInvoiceList();
   if(confirm('保存しました。印刷・PDF出力しますか？'))printDoc(rec.id);
 }
-
 function editDoc(id){
   var d=docs.find(function(x){return x.id===id;});if(!d)return;
-  curDocType=d.type;dEditId=id;
-  openDocModal(d.type);
-  document.getElementById('doc-client-name').value=d.clientName||'';
-  document.getElementById('doc-client-addr').value=d.clientAddr||'';
-  document.getElementById('doc-date').value=d.date||today();
-  document.getElementById('doc-due-date').value=d.dueDate||'';
-  document.getElementById('doc-site').value=d.site||'';
-  document.getElementById('doc-tax-rate').value=d.taxRate||10;
+  curDocType=d.type;dEditId=id;openDocModal(d.type);
+  document.getElementById('doc-client-name').value=d.clientName||'';document.getElementById('doc-client-addr').value=d.clientAddr||'';
+  document.getElementById('doc-date').value=d.date||today();document.getElementById('doc-due-date').value=d.dueDate||'';
+  document.getElementById('doc-site').value=d.site||'';document.getElementById('doc-tax-rate').value=d.taxRate||10;
   document.getElementById('doc-items').innerHTML='';
-  d.items.forEach(function(item){
-    addDocItem();
-    var rows=document.getElementById('doc-items').querySelectorAll('.doc-item-row');
-    var row=rows[rows.length-1],ins=row.querySelectorAll('input');
-    ins[0].value=item.desc;ins[1].value=item.qty;ins[2].value=item.price;
-  });
+  d.items.forEach(function(item){addDocItem();var rs=document.getElementById('doc-items').querySelectorAll('.doc-item-row');var rr=rs[rs.length-1],ins=rr.querySelectorAll('input');ins[0].value=item.desc;ins[1].value=item.qty;ins[2].value=item.price;});
   calcDocTotal();
 }
-
 function deleteDoc(id){if(!confirm('削除しますか？'))return;docs=docs.filter(function(d){return d.id!==id;});persist();renderInvoiceList();}
-
 function printDoc(id){
   var d=docs.find(function(x){return x.id===id;});if(!d)return;
-  var p=profile;
-  var tc=d.type==='estimate'?'#2196c8':d.type==='invoice'?'#1e8a4a':'#e67e00';
-  var tn=DOC_TYPES[d.type];
+  var p=profile,tc=d.type==='estimate'?'#2196c8':d.type==='invoice'?'#1e8a4a':'#e67e00',tn=DOC_TYPES[d.type];
   var bk='';
   if(p.bank||p.acnum){
     bk='<div style="margin-top:20px;padding:16px;background:#f8f9fa;border-radius:8px;border-left:4px solid '+tc+';">'
@@ -1464,15 +1011,14 @@ function printDoc(id){
   var nt=p.invoiceNote?'<div style="margin-top:16px;padding:14px;background:#fffde7;border-radius:8px;border:1px solid #f9a825;"><div style="font-size:12px;font-weight:700;color:#8a5a00;margin-bottom:6px;">【備考・注意事項】</div><div style="font-size:13px;color:#444;white-space:pre-wrap;line-height:1.8;">'+p.invoiceNote+'</div></div>':'';
   var html='<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><title>'+tn+'</title>'
     +'<style>*{box-sizing:border-box;}body{font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN",sans-serif;max-width:800px;margin:40px auto;padding:0 28px;color:#222;font-size:14px;line-height:1.6;}'
-    +'h1{font-size:30px;font-weight:900;color:'+tc+';margin:0 0 6px;}'
+    +'h1{font-size:28px;font-weight:900;color:'+tc+';margin:0 0 6px;}'
     +'table{width:100%;border-collapse:collapse;}th{background:'+tc+';color:#fff;padding:10px 12px;text-align:left;font-size:13px;}td{padding:10px 12px;border-bottom:1px solid #eee;}'
     +'.tr{font-weight:700;font-size:15px;border-top:2px solid '+tc+';border-bottom:none;color:'+tc+';}'
     +'@media print{body{margin:10px;}}</style>'
     +'</head><body>'
     +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;padding-bottom:18px;border-bottom:2px solid '+tc+';">'
     +'<div><h1>'+tn+'</h1><p style="font-size:12px;color:#888;">作成日：'+d.date+(d.dueDate?'　支払期限：'+d.dueDate:'')+'</p></div>'
-    +'<div style="text-align:right;">'
-    +'<p style="font-size:16px;font-weight:800;margin:0;">'+(p.biz||p.name||'')+'</p>'
+    +'<div style="text-align:right;"><p style="font-size:15px;font-weight:800;margin:0;">'+(p.biz||p.name||'')+'</p>'
     +(p.addr?'<p style="font-size:12px;color:#666;margin:2px 0;">'+p.addr+'</p>':'')
     +(p.tel?'<p style="font-size:12px;color:#666;margin:2px 0;">TEL: '+p.tel+(p.email?'　'+p.email:'')+'</p>':'')
     +(p.tnum?'<p style="font-size:12px;color:#888;margin:2px 0;">インボイス登録番号 '+p.tnum+'</p>':'')
@@ -1482,58 +1028,108 @@ function printDoc(id){
     +'<p style="font-size:20px;font-weight:800;margin:0;">'+d.clientName+' 様</p>'
     +(d.clientAddr?'<p style="font-size:13px;color:#666;margin:4px 0 0;">'+d.clientAddr+'</p>':'')
     +'</div>'
-    +'<p style="font-size:24px;font-weight:900;text-align:center;padding:16px;background:'+tc+'12;border-radius:10px;margin-bottom:22px;">ご請求金額：<span style="color:'+tc+';">¥'+fmt(d.totalAmt)+'</span></p>'
+    +'<p style="font-size:22px;font-weight:900;text-align:center;padding:16px;background:'+tc+'12;border-radius:10px;margin-bottom:22px;">ご請求金額：<span style="color:'+tc+';">¥'+fmt(d.totalAmt)+'</span></p>'
     +(d.site?'<p style="font-size:13px;margin-bottom:10px;">工事場所：'+d.site+'</p>':'')
-    +'<table><thead><tr><th>内容</th><th style="text-align:right;width:70px;">数量</th><th style="text-align:right;width:100px;">単価</th><th style="text-align:right;width:110px;">金額</th></tr></thead>'
-    +'<tbody>'
+    +'<table><thead><tr><th>内容</th><th style="text-align:right;width:70px;">数量</th><th style="text-align:right;width:100px;">単価</th><th style="text-align:right;width:110px;">金額</th></tr></thead><tbody>'
     +d.items.map(function(item){return '<tr><td>'+item.desc+'</td><td style="text-align:right;">'+item.qty+'</td><td style="text-align:right;">¥'+fmt(item.price)+'</td><td style="text-align:right;">¥'+fmt(item.qty*item.price)+'</td></tr>';}).join('')
     +'</tbody><tfoot>'
     +'<tr><td colspan="3" style="text-align:right;padding:8px 12px;color:#666;">小計</td><td style="text-align:right;padding:8px 12px;">¥'+fmt(d.subtotal)+'</td></tr>'
     +'<tr><td colspan="3" style="text-align:right;padding:8px 12px;color:#666;">消費税（'+d.taxRate+'%）</td><td style="text-align:right;padding:8px 12px;">¥'+fmt(d.taxAmt)+'</td></tr>'
     +'<tr class="tr"><td colspan="3" style="text-align:right;padding:12px;">合計</td><td style="text-align:right;padding:12px;">¥'+fmt(d.totalAmt)+'</td></tr>'
-    +'</tfoot></table>'
-    +bk+nt
+    +'</tfoot></table>'+bk+nt
     +'<p style="margin-top:40px;font-size:11px;color:#ccc;text-align:center;">本書類は電子的に発行されています</p>'
     +'</body></html>';
   var w=window.open('','_blank','width=900,height=700');
   if(w){w.document.write(html);w.document.close();setTimeout(function(){w.print();},500);}
 }
 
+/* ---- SETTING ---- */
+function updateBankPreview(){
+  var p=profile,el=document.getElementById('bank-preview');if(!el)return;
+  if(!p.bank&&!p.acnum){el.innerHTML='口座情報を入力するとここにプレビューが表示されます';return;}
+  el.innerHTML='<strong>【振込先口座】</strong><br>'
+    +'銀行名　'+(p.bank||'—')+(p.bankCode?' （'+p.bankCode+'）':'')+'<br>'
+    +'支店名　'+(p.branch||'—')+(p.branchCode?' （'+p.branchCode+'）':'')+'<br>'
+    +'口座種別　'+(p.actype||'普通')+'預金<br>'
+    +'口座番号　'+(p.acnum||'—')+'<br>'
+    +'口座名義　'+(p.acname||'—');
+}
+function renderSetting(){
+  var p=profile;
+  [['p-name',p.name],['p-biz',p.biz],['p-tel',p.tel],['p-email',p.email],['p-addr',p.addr],['p-start',p.start],['p-biz-type',p.bizType],['p-tnum',p.tnum],['p-bank',p.bank],['p-bank-code',p.bankCode],['p-branch',p.branch],['p-branch-code',p.branchCode],['p-acnum',p.acnum],['p-acname',p.acname],['p-invoice-note',p.invoiceNote]].forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.value=pair[1]||'';});
+  var at=document.getElementById('p-actype');if(at)at.value=p.actype||'普通';
+  updateBankPreview();
+  document.getElementById('m-cats').innerHTML=cats.map(function(c){return '<div class="stag"><span class="sdot" style="background:'+ccol(c)+'"></span><span>'+c+'</span><span class="stag-del" onclick="delCat(\''+c+'\')">×</span></div>';}).join('')||'<span style="font-size:11px;color:var(--tx3)">まだ登録されていません</span>';
+  document.getElementById('m-wtypes').innerHTML=wtypes.map(function(w){return '<div class="stag"><span class="sdot" style="background:var(--blue)"></span><span>'+w+'</span><span class="stag-del" onclick="delWt(\''+w+'\')">×</span></div>';}).join('')||'<span style="font-size:11px;color:var(--tx3)">まだ登録されていません</span>';
+  syncSel();
+}
+function saveProfile(){
+  profile.name=document.getElementById('p-name').value.trim();profile.biz=document.getElementById('p-biz').value.trim();
+  profile.tel=document.getElementById('p-tel').value.trim();profile.email=document.getElementById('p-email').value.trim();
+  profile.addr=document.getElementById('p-addr').value.trim();profile.start=document.getElementById('p-start').value;
+  profile.bizType=document.getElementById('p-biz-type').value.trim();profile.tnum=document.getElementById('p-tnum').value.trim();
+  if(!profile.name||!profile.tel){alert('氏名と電話番号は必須です');return;}
+  persist();alert('登録しました！');
+}
+function saveBankInfo(){
+  profile.bank=(document.getElementById('p-bank')||{value:''}).value.trim();
+  profile.bankCode=(document.getElementById('p-bank-code')||{value:''}).value.trim();
+  profile.branch=(document.getElementById('p-branch')||{value:''}).value.trim();
+  profile.branchCode=(document.getElementById('p-branch-code')||{value:''}).value.trim();
+  profile.actype=(document.getElementById('p-actype')||{value:'普通'}).value;
+  profile.acnum=(document.getElementById('p-acnum')||{value:''}).value.trim();
+  profile.acname=(document.getElementById('p-acname')||{value:''}).value.trim();
+  persist();updateBankPreview();alert('口座情報を保存しました！');
+}
+function saveInvoiceNote(){
+  profile.invoiceNote=(document.getElementById('p-invoice-note')||{value:''}).value.trim();
+  persist();alert('備考を保存しました！');
+}
+function addCat(){var v=document.getElementById('m-new-cat').value.trim();if(!v||cats.includes(v)){alert('入力してください（重複は追加できません）');return;}cats.push(v);persist();renderSetting();document.getElementById('m-new-cat').value='';}
+function delCat(c){if(exps.some(function(e){return e.cat===c;})){alert('「'+c+'」は使用中のため削除できません');return;}if(!confirm('「'+c+'」を削除しますか？'))return;cats=cats.filter(function(x){return x!==c;});persist();renderSetting();}
+function addWtype(){var v=document.getElementById('m-new-wt').value.trim();if(!v||wtypes.includes(v)){alert('入力してください（重複は追加できません）');return;}wtypes.push(v);persist();renderSetting();document.getElementById('m-new-wt').value='';}
+function delWt(w){if(sales.some(function(s){return s.wtype===w;})){alert('「'+w+'」は使用中のため削除できません');return;}if(!confirm('「'+w+'」を削除しますか？'))return;wtypes=wtypes.filter(function(x){return x!==w;});persist();renderSetting();}
+function resetDataStrict(){
+  var input=document.getElementById('delete-confirm-input').value.trim();
+  if(input!=='DELETE'){alert('確認コードが違います。「DELETE」と正確に入力してください。');return;}
+  if(!confirm('売上・経費・固定費・個人情報をすべて削除します。本当によろしいですか？'))return;
+  if(!confirm('最終確認：この操作は取り消せません。削除しますか？'))return;
+  sales=[];exps=[];fixed=DEF_FIXED.map(function(f){return Object.assign({},f);});docs=[];
+  profile={name:'',biz:'',tel:'',email:'',addr:'',start:'',bizType:'',tnum:'',bank:'',bankCode:'',branch:'',branchCode:'',actype:'普通',acnum:'',acname:'',invoiceNote:''};
+  persist();document.getElementById('delete-confirm-input').value='';alert('削除しました');goTab('top');
+}
 
+/* ---- INIT ---- */
 function init(){
   var cy=new Date().getFullYear();
-  ['d-yr'].forEach(function(id){
-    var el=document.getElementById(id);if(!el)return;
-    for(var y=cy;y>=cy-4;y--)el.innerHTML+='<option value="'+y+'">'+y+'年</option>';
-    el.value=cy;
-  });
+  var el=document.getElementById('d-yr');
+  for(var y=cy;y>=cy-4;y--)el.innerHTML+='<option value="'+y+'">'+y+'年</option>';
+  el.value=cy;
   var tm=new Date().toISOString().slice(0,7);
   document.getElementById('s-fm').value=tm;document.getElementById('e-fm').value=tm;
   syncSel();
   applyFixedExpenses();
+  // ★ 初期表示バグ修正: 最初からrenderTopを呼んでメトリクスを表示
   renderTop();
   document.getElementById('d-yr').addEventListener('change',renderTop);
   document.getElementById('d-mo').addEventListener('change',renderTop);
   ['s-fm','s-fst','s-fkind','s-fk'].forEach(function(i){document.getElementById(i).addEventListener('input',renderSales);});
   ['e-fm','e-fcat','e-fpt','e-fk'].forEach(function(i){document.getElementById(i).addEventListener('input',renderExp);});
-  // 銀行情報リアルタイムプレビュー
   ['p-bank','p-bank-code','p-branch','p-branch-code','p-actype','p-acnum','p-acname'].forEach(function(id){
-    var e=document.getElementById(id);
-    if(!e)return;
+    var e=document.getElementById(id);if(!e)return;
     e.addEventListener('input',function(){
-      profile.bank      =(document.getElementById('p-bank')||{value:''}).value;
-      profile.bankCode  =(document.getElementById('p-bank-code')||{value:''}).value;
-      profile.branch    =(document.getElementById('p-branch')||{value:''}).value;
+      profile.bank=(document.getElementById('p-bank')||{value:''}).value;
+      profile.bankCode=(document.getElementById('p-bank-code')||{value:''}).value;
+      profile.branch=(document.getElementById('p-branch')||{value:''}).value;
       profile.branchCode=(document.getElementById('p-branch-code')||{value:''}).value;
-      profile.actype    =(document.getElementById('p-actype')||{value:'普通'}).value;
-      profile.acnum     =(document.getElementById('p-acnum')||{value:''}).value;
-      profile.acname    =(document.getElementById('p-acname')||{value:''}).value;
+      profile.actype=(document.getElementById('p-actype')||{value:'普通'}).value;
+      profile.acnum=(document.getElementById('p-acnum')||{value:''}).value;
+      profile.acname=(document.getElementById('p-acname')||{value:''}).value;
       updateBankPreview();
     });
   });
 }
 init();
-
 </script>
 </body>
 </html>
