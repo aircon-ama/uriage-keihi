@@ -399,8 +399,9 @@ tr:hover td{background:#f8f9fb;}
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div style="background:var(--sf2);border-radius:var(--r);padding:12px;">
-          <div style="font-size:10px;font-weight:700;color:var(--blue);margin-bottom:7px;">請求書への表示プレビュー</div>
-          <div id="bank-preview" style="font-size:11px;color:var(--tx2);line-height:2;background:var(--sf);border-radius:7px;padding:9px;border:1px dashed var(--bd2);word-break:break-word;">口座情報を入力するとここにプレビューが表示されます</div>
+          <div style="font-size:10px;font-weight:700;color:var(--blue);margin-bottom:3px;">&#128196; 請求書のプレビュー</div>
+          <div style="font-size:10px;color:var(--tx3);margin-bottom:8px;">&#x203B; 見積書・領収書も同じ情報が反映されます。入力した情報がリアルタイムで更新されます。</div>
+          <div id="doc-full-preview" style="background:#fff;border-radius:8px;border:1px solid var(--bd2);overflow:hidden;font-size:11px;box-shadow:0 1px 6px rgba(0,0,0,.06);"></div>
         </div>
         <div style="flex:1;display:flex;flex-direction:column;gap:5px;">
           <div style="font-size:10px;font-weight:700;color:var(--tx2);">請求書の備考・注意書き（自由記載）</div>
@@ -566,7 +567,8 @@ var exps   = JSON.parse(localStorage.getItem('kj5_exps')  ||'[]');
 var cats   = JSON.parse(localStorage.getItem('kj5_cats')  ||'null') ||DEF_CATS.slice();
 var wtypes = JSON.parse(localStorage.getItem('kj5_wtypes')||'null') ||DEF_WTS.slice();
 var fixed  = JSON.parse(localStorage.getItem('kj5_fixed') ||'null') ||DEF_FIXED.map(function(f){return Object.assign({},f);});
-var profile= JSON.parse(localStorage.getItem('kj5_profile')||'null')||{name:'',biz:'',tel:'',email:'',addr:'',start:'',bizType:''};
+var DEF_PROFILE={name:'佐藤 太郎',biz:'佐藤エアコンサービス',tel:'072-123-4567',email:'taro@example.com',addr:'大阪府大阪市北区〇〇1-2-3',start:'2020-04-01',bizType:'エアコン取付・修理',tnum:'T1234567890123',bank:'〇〇銀行',bankCode:'0001',branch:'〇〇支店',branchCode:'001',actype:'普通',acnum:'1234567',acname:'サトウ タロウ',invoiceNote:'・お振込み手数料はご負担ください\n・工事後7日以内にお振込みください'};
+var profile= JSON.parse(localStorage.getItem('kj5_profile')||'null')||Object.assign({},DEF_PROFILE);
 var docs   = JSON.parse(localStorage.getItem('kj5_docs')  ||'[]');
 var sEditId=null,eEditId=null,fEditId=null;
 var DOC_TYPES={estimate:'見積書',invoice:'請求書',receipt:'領収書'};
@@ -1045,14 +1047,75 @@ function printDoc(id){
 
 /* ---- SETTING ---- */
 function updateBankPreview(){
-  var p=profile,el=document.getElementById('bank-preview');if(!el)return;
-  if(!p.bank&&!p.acnum){el.innerHTML='口座情報を入力するとここにプレビューが表示されます';return;}
-  el.innerHTML='<strong>【振込先口座】</strong><br>'
-    +'銀行名　'+(p.bank||'—')+(p.bankCode?' （'+p.bankCode+'）':'')+'<br>'
-    +'支店名　'+(p.branch||'—')+(p.branchCode?' （'+p.branchCode+'）':'')+'<br>'
-    +'口座種別　'+(p.actype||'普通')+'預金<br>'
-    +'口座番号　'+(p.acnum||'—')+'<br>'
-    +'口座名義　'+(p.acname||'—');
+  // 後方互換のため残す（呼び出し箇所があるため）
+  updateDocPreview();
+}
+function updateDocPreview(){
+  var el=document.getElementById('doc-full-preview');if(!el)return;
+  var p=profile;
+  var name=p.biz||p.name||'佐藤エアコンサービス';
+  var tc='#2196c8';
+  // ヘッダー部（発行者情報）
+  var header='<div style="background:#1a1d23;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;">'
+    +'<div style="color:#fff;font-size:12px;font-weight:800;letter-spacing:.3px;">請求書</div>'
+    +'<div style="color:rgba(255,255,255,.6);font-size:9px;">見積書・領収書も同じ形式で出力されます</div>'
+    +'</div>';
+  // 発行者・宛先エリア
+  var meta='<div style="padding:10px 14px;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">'
+    +'<div style="flex:1;">'
+    +'<div style="font-size:9px;color:#999;margin-bottom:2px;">【ご請求先】</div>'
+    +'<div style="font-size:12px;font-weight:800;color:#222;">〇〇様</div>'
+    +'<div style="font-size:9px;color:#888;margin-top:2px;">大阪府〇〇市〇〇 〇〇様宅</div>'
+    +'</div>'
+    +'<div style="text-align:right;flex-shrink:0;">'
+    +'<div style="font-size:12px;font-weight:800;color:#222;">'+name+'</div>'
+    +(p.addr?'<div style="font-size:9px;color:#888;margin-top:1px;">'+p.addr+'</div>':'')
+    +(p.tel?'<div style="font-size:9px;color:#888;">TEL: '+p.tel+'</div>':'')
+    +(p.tnum?'<div style="font-size:9px;color:#aaa;">インボイス: '+p.tnum+'</div>':'')
+    +'</div>'
+    +'</div>';
+  // 金額表示
+  var amount='<div style="background:#e3f2fd;padding:8px 14px;text-align:center;">'
+    +'<div style="font-size:9px;color:#666;margin-bottom:2px;">ご請求金額</div>'
+    +'<div style="font-size:18px;font-weight:900;color:'+tc+';">¥55,000</div>'
+    +'<div style="font-size:9px;color:#888;">（税込）</div>'
+    +'</div>';
+  // 明細テーブル
+  var table='<div style="padding:8px 14px;">'
+    +'<table style="width:100%;border-collapse:collapse;font-size:10px;">'
+    +'<thead><tr style="background:#f5f5f5;">'
+    +'<th style="padding:5px 6px;text-align:left;font-weight:700;color:#555;">内容</th>'
+    +'<th style="padding:5px 6px;text-align:right;width:36px;font-weight:700;color:#555;">数量</th>'
+    +'<th style="padding:5px 6px;text-align:right;width:64px;font-weight:700;color:#555;">単価</th>'
+    +'<th style="padding:5px 6px;text-align:right;width:64px;font-weight:700;color:#555;">金額</th>'
+    +'</tr></thead>'
+    +'<tbody>'
+    +'<tr><td style="padding:5px 6px;border-bottom:1px solid #f0f0f0;">エアコン取付工事</td><td style="padding:5px 6px;text-align:right;border-bottom:1px solid #f0f0f0;">1</td><td style="padding:5px 6px;text-align:right;border-bottom:1px solid #f0f0f0;">¥50,000</td><td style="padding:5px 6px;text-align:right;border-bottom:1px solid #f0f0f0;font-weight:700;">¥50,000</td></tr>'
+    +'</tbody>'
+    +'<tfoot>'
+    +'<tr><td colspan="3" style="padding:4px 6px;text-align:right;color:#888;font-size:9px;">小計</td><td style="padding:4px 6px;text-align:right;">¥50,000</td></tr>'
+    +'<tr><td colspan="3" style="padding:4px 6px;text-align:right;color:#888;font-size:9px;">消費税（10%）</td><td style="padding:4px 6px;text-align:right;">¥5,000</td></tr>'
+    +'<tr style="border-top:2px solid '+tc+';"><td colspan="3" style="padding:6px;text-align:right;font-weight:800;color:'+tc+';">合計</td><td style="padding:6px;text-align:right;font-weight:900;color:'+tc+';">¥55,000</td></tr>'
+    +'</tfoot></table></div>';
+  // 振込先
+  var bk='';
+  if(p.bank||p.acnum){
+    bk='<div style="margin:0 14px 8px;padding:8px 10px;background:#f8f9fa;border-radius:6px;border-left:3px solid '+tc+';">'
+      +'<div style="font-size:9px;font-weight:700;color:'+tc+';margin-bottom:4px;">【振込先口座】</div>'
+      +'<div style="font-size:10px;line-height:1.9;color:#444;">'
+      +(p.bank?'銀行名　'+p.bank+(p.bankCode?' （'+p.bankCode+'）':'')+'<br>':'')
+      +(p.branch?'支店名　'+p.branch+(p.branchCode?' （'+p.branchCode+'）':'')+'<br>':'')
+      +'口座種別　'+(p.actype||'普通')+'預金<br>'
+      +(p.acnum?'口座番号　'+p.acnum+'<br>':'')
+      +(p.acname?'口座名義　'+p.acname:'')
+      +'</div></div>';
+  }
+  // 備考
+  var note=p.invoiceNote?'<div style="margin:0 14px 10px;padding:7px 10px;background:#fffde7;border-radius:6px;border:1px solid #f9a825;">'
+    +'<div style="font-size:9px;font-weight:700;color:#8a5a00;margin-bottom:3px;">【備考・注意事項】</div>'
+    +'<div style="font-size:10px;color:#555;white-space:pre-wrap;line-height:1.7;">'+p.invoiceNote+'</div>'
+    +'</div>':'';
+  el.innerHTML=header+meta+amount+table+bk+note;
 }
 function renderSetting(){
   var p=profile;
@@ -1095,7 +1158,7 @@ function resetDataStrict(){
   if(!confirm('売上・経費・固定費・個人情報をすべて削除します。本当によろしいですか？'))return;
   if(!confirm('最終確認：この操作は取り消せません。削除しますか？'))return;
   sales=[];exps=[];fixed=DEF_FIXED.map(function(f){return Object.assign({},f);});docs=[];
-  profile={name:'',biz:'',tel:'',email:'',addr:'',start:'',bizType:'',tnum:'',bank:'',bankCode:'',branch:'',branchCode:'',actype:'普通',acnum:'',acname:'',invoiceNote:''};
+  profile=Object.assign({},DEF_PROFILE);
   persist();document.getElementById('delete-confirm-input').value='';alert('削除しました');goTab('top');
 }
 
@@ -1115,6 +1178,21 @@ function init(){
   document.getElementById('d-mo').addEventListener('change',renderTop);
   ['s-fm','s-fst','s-fkind','s-fk'].forEach(function(i){document.getElementById(i).addEventListener('input',renderSales);});
   ['e-fm','e-fcat','e-fpt','e-fk'].forEach(function(i){document.getElementById(i).addEventListener('input',renderExp);});
+  // 事業者情報の入力もリアルタイムでプレビューに反映
+  ['p-name','p-biz','p-tel','p-addr','p-tnum'].forEach(function(id){
+    var e=document.getElementById(id);if(!e)return;
+    e.addEventListener('input',function(){
+      profile.name=(document.getElementById('p-name')||{value:''}).value;
+      profile.biz=(document.getElementById('p-biz')||{value:''}).value;
+      profile.tel=(document.getElementById('p-tel')||{value:''}).value;
+      profile.addr=(document.getElementById('p-addr')||{value:''}).value;
+      profile.tnum=(document.getElementById('p-tnum')||{value:''}).value;
+      updateDocPreview();
+    });
+  });
+  // 備考もリアルタイム反映
+  var noteEl=document.getElementById('p-invoice-note');
+  if(noteEl)noteEl.addEventListener('input',function(){profile.invoiceNote=noteEl.value;updateDocPreview();});
   ['p-bank','p-bank-code','p-branch','p-branch-code','p-actype','p-acnum','p-acname'].forEach(function(id){
     var e=document.getElementById(id);if(!e)return;
     e.addEventListener('input',function(){
