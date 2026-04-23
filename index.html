@@ -417,12 +417,12 @@ tr:hover td{background:#f8f9fb;}
 
 <!-- ナビ -->
 <div class="app-nav">
-  <button class="nb active" id="nb-top" onclick="goTab('top')">🏠 トップ</button>
-  <button class="nb" id="nb-sales" onclick="goTab('sales')">💰 売上リスト</button>
-  <button class="nb" id="nb-exp" onclick="goTab('exp')">🧾 経費リスト</button>
-  <button class="nb" id="nb-fixed" onclick="goTab('fixed')">📌 固定費</button>
-  <button class="nb" id="nb-invoice" onclick="goTab('invoice')">📄 各種請求書</button>
-  <button class="nb" id="nb-setting" onclick="goTab('setting')">⚙️ 設定</button>
+  <button class="nb active" id="nb-top" onclick="goTab('top')">　トップ　</button>
+  <button class="nb" id="nb-sales" onclick="goTab('sales')">　売上リスト　</button>
+  <button class="nb" id="nb-exp" onclick="goTab('exp')">　経費リスト　</button>
+  <button class="nb" id="nb-fixed" onclick="goTab('fixed')">　固定費　</button>
+  <button class="nb" id="nb-invoice" onclick="goTab('invoice')">　各種請求書　</button>
+  <button class="nb" id="nb-setting" onclick="goTab('setting')">　設定　</button>
 </div>
 
 <div class="wrap">
@@ -448,7 +448,7 @@ tr:hover td{background:#f8f9fb;}
 
   <div class="mg4" id="top-met"></div>
   <div id="top-fixed-bar" style="display:none;" class="fixed-total-bar">
-    <div class="fixed-total-label">📌 毎月の固定費（自動計上中）</div>
+    <div class="fixed-total-label">毎月の固定費（自動計上中）</div>
     <div class="fixed-total-amt" id="top-fixed-amt">¥0 / 月</div>
   </div>
 
@@ -548,9 +548,9 @@ tr:hover td{background:#f8f9fb;}
 
   <div class="card" style="border-left:4px solid var(--acma-blue);background:#f0f7fd;">
     <div style="font-size:13px;color:var(--acma-blue);line-height:1.8;">
-      📌 <strong>固定費について</strong><br>
+      <strong>固定費について</strong><br>
       ・毎月決まった金額を登録すると、発生年月から今日まで自動で集計します。<br>
-      ・日割り分や月の途中で変わった費用は、<strong>「🧾 経費リスト」</strong>から通常の経費として入力してください。<br>
+      ・日割り分や月の途中で変わった費用は、<strong>「経費リスト」</strong>から通常の経費として入力してください。<br>
       ・固定費の開始年月は各項目で設定できます。
     </div>
   </div>
@@ -595,7 +595,7 @@ tr:hover td{background:#f8f9fb;}
 <div class="sec" id="sec-setting">
   <div class="sec-title">設定</div>
   <div class="setting-block">
-    <div class="setting-block-t">👤 事業者情報の登録<span class="setting-block-t-sub">アプリを使うために最初に入力してください</span></div>
+    <div class="setting-block-t">事業者情報の登録<span class="setting-block-t-sub">アプリを使うために最初に入力してください</span></div>
     <div class="fg">
       <div class="ff"><label style="color:var(--acma-blue);">氏名 <span style="font-weight:900;">必須</span></label><input type="text" id="p-name" placeholder="例：佐藤 太郎" style="border-color:var(--acma-blue);background:#f0f7fd;"/></div>
       <div class="ff"><label>屋号（なければ氏名でOK）</label><input type="text" id="p-biz" placeholder="例：佐藤エアコンサービス"/></div>
@@ -609,7 +609,7 @@ tr:hover td{background:#f8f9fb;}
     <div style="margin-top:14px;"><button class="btn btn-p" onclick="saveProfile()" style="padding:11px 28px;">登録・更新する</button></div>
   </div>
   <div class="setting-block">
-    <div class="setting-block-t">🏦 振込先口座情報<span class="setting-block-t-sub">請求書・見積書に自動表示されます</span></div>
+    <div class="setting-block-t">振込先口座情報<span class="setting-block-t-sub">請求書・見積書に自動表示されます</span></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
       <div style="background:var(--sf2);border-radius:var(--r);padding:16px 18px;">
         <div style="font-size:11px;font-weight:700;color:var(--tx2);margin-bottom:12px;">口座情報</div>
@@ -633,18 +633,18 @@ tr:hover td{background:#f8f9fb;}
             <input type="text" id="p-acnum" placeholder="1234567" style="width:100%;font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;"/>
           </div>
           <div><div style="font-size:11px;color:var(--tx3);margin-bottom:3px;">口座名義（カタカナ）</div>
-            <input type="text" id="p-acname" placeholder="ミヤラ タロウ" style="width:100%;font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;"/>
+            <input type="text" id="p-acname" placeholder="サトウ タロウ" style="width:100%;font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;"/>
           </div>
         </div>
         <button class="btn btn-p" onclick="saveBankInfo()" style="width:100%;margin-top:14px;padding:10px;">口座情報を保存する</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div style="background:var(--bl-bg);border-radius:var(--r);padding:14px 16px;">
-          <div style="font-size:11px;font-weight:700;color:var(--acma-blue);margin-bottom:8px;">💡 請求書への表示プレビュー</div>
+          <div style="font-size:11px;font-weight:700;color:var(--acma-blue);margin-bottom:8px;">請求書への表示プレビュー</div>
           <div id="bank-preview" style="font-size:12px;color:var(--tx2);line-height:2.2;background:var(--sf);border-radius:8px;padding:10px 12px;border:1px dashed var(--bd2);">口座情報を入力するとここにプレビューが表示されます</div>
         </div>
         <div style="flex:1;display:flex;flex-direction:column;gap:6px;">
-          <div style="font-size:11px;font-weight:700;color:var(--tx2);">📝 請求書の備考・注意書き（自由記載）</div>
+          <div style="font-size:11px;font-weight:700;color:var(--tx2);">請求書の備考・注意書き（自由記載）</div>
           <textarea id="p-invoice-note" placeholder="例：・お振込み手数料はご負担ください&#10;・工事後7日以内にお振込みください" style="flex:1;min-height:120px;font-size:13px;padding:10px 12px;border:1.5px solid #f9a825;border-radius:10px;background:#fffde7;color:var(--tx);font-family:inherit;resize:vertical;line-height:1.7;"></textarea>
           <div style="font-size:11px;color:var(--tx3);">入力した内容は全ての書類の備考欄に自動表示されます</div>
           <button class="btn btn-p" onclick="saveInvoiceNote()" style="padding:9px;">備考を保存する</button>
@@ -653,12 +653,12 @@ tr:hover td{background:#f8f9fb;}
     </div>
   </div>
   <div class="setting-block">
-    <div class="setting-block-t">🏷️ 経費の種類</div>
+    <div class="setting-block-t">経費の種類</div>
     <div class="stags" id="m-cats"></div>
     <div class="sadd"><input type="text" id="m-new-cat" placeholder="種類の名前（例：会食・飲み代）"/><button class="btn btn-p" onclick="addCat()">追加</button></div>
   </div>
   <div class="setting-block">
-    <div class="setting-block-t">🔧 工事の種類</div>
+    <div class="setting-block-t">工事の種類</div>
     <div class="stags" id="m-wtypes"></div>
     <div class="sadd"><input type="text" id="m-new-wt" placeholder="種類の名前（例：新規取付）"/><button class="btn btn-p" onclick="addWtype()">追加</button></div>
   </div>
@@ -685,7 +685,7 @@ tr:hover td{background:#f8f9fb;}
 <div class="mov" id="s-mov">
   <div class="modal">
     <div class="mhdr">
-      <div class="mt2" id="s-mt">💰 売上を入れる</div>
+      <div class="mt2" id="s-mt">売上を入れる</div>
       <button class="mc3" onclick="closeSales()">×</button>
     </div>
     <div class="fg">
@@ -698,7 +698,7 @@ tr:hover td{background:#f8f9fb;}
         </select>
       </div>
       <div class="ff" id="sf-cnt-wrap"><label>台数</label><input type="number" id="sf-cnt" min="1" value="1"/></div>
-      <div class="ff full" id="sf-site-wrap"><label style="color:var(--acma-blue);">現場の名前 <span style="font-weight:900;">必須</span></label><input type="text" id="sf-site" placeholder="例：大阪市北区〇〇様宅" style="border-color:var(--acma-blue);background:#fff8f8;"/></div>
+      <div class="ff full" id="sf-site-wrap"><label style="color:var(--acma-blue);">現場の名前 <span style="font-weight:900;">必須</span></label><input type="text" id="sf-site" placeholder="例：大阪府〇〇市〇〇１－１－１ー１０１ 〇〇様宅" style="border-color:var(--acma-blue);background:#fff8f8;"/></div>
       <div class="ff full" id="sf-other-wrap" style="display:none;"><label style="color:var(--acma-blue);">内容 <span style="font-weight:900;">必須</span></label><input type="text" id="sf-other-desc" placeholder="例：工具アフィリエイト収入"/><div style="font-size:11px;color:#e67e00;background:#fffde7;border:1px solid #f9a825;border-radius:8px;padding:8px 10px;margin-top:4px;">📷 <strong>証跡はメモ欄に記録してください</strong>（スクリーンショットの内容・振込元など）</div></div>
       <div class="ff" id="sf-wt-wrap"><label>工事の種類</label><select id="sf-wt"></select></div>
       <div class="ff"><label>応援に払ったお金（円）</label><input type="number" id="sf-out" min="0" placeholder="0"/></div>
@@ -709,7 +709,7 @@ tr:hover td{background:#f8f9fb;}
         </select>
       </div>
       <div class="ff"><label>入金した日</label><input type="date" id="sf-pd"/></div>
-      <div class="ff full"><label>📷 メモ・証跡（写真の内容などを記録）</label><textarea id="sf-note" placeholder="例：〇〇にて購入、レシートあり" style="background:#fffde7;border-color:#f9a825;"></textarea></div>
+      <div class="ff full"><label>メモ・証跡（写真の内容などを記録）</label><textarea id="sf-note" placeholder="例：〇〇にて購入、レシートあり" style="background:#fffde7;border-color:#f9a825;"></textarea></div>
     </div>
     <div class="mbr">
       <button class="btn" onclick="closeSales()">キャンセル</button>
@@ -722,7 +722,7 @@ tr:hover td{background:#f8f9fb;}
 <div class="mov" id="e-mov">
   <div class="modal">
     <div class="mhdr">
-      <div class="mt2" id="e-mt">🧾 経費を入れる</div>
+      <div class="mt2" id="e-mt">経費を入れる</div>
       <button class="mc3" onclick="closeExp()">×</button>
     </div>
     <div class="fg">
@@ -736,7 +736,7 @@ tr:hover td{background:#f8f9fb;}
           <option value="card">カード</option>
         </select>
       </div>
-      <div class="ff full"><label>📷 メモ・証跡（写真の内容などを記録）</label><textarea id="ef-note" placeholder="例：〇〇にて購入、レシートあり" style="background:#fffde7;border-color:#f9a825;"></textarea></div>
+      <div class="ff full"><label>メモ・証跡（写真の内容などを記録）</label><textarea id="ef-note" placeholder="例：〇〇にて購入、レシートあり" style="background:#fffde7;border-color:#f9a825;"></textarea></div>
     </div>
     <div class="mbr">
       <button class="btn" onclick="closeExp()">キャンセル</button>
@@ -755,7 +755,7 @@ tr:hover td{background:#f8f9fb;}
       <div class="ff"><label>宛先住所（任意）</label><input type="text" id="doc-client-addr" placeholder="例：大阪府大阪市〇〇"/></div>
       <div class="ff"><label>作成日</label><input type="date" id="doc-date"/></div>
       <div class="ff" id="doc-due-row"><label>支払期限（任意）</label><input type="date" id="doc-due-date"/></div>
-      <div class="ff full"><label>現場住所（任意）</label><input type="text" id="doc-site" placeholder="例：大阪市北区〇〇様宅"/></div>
+      <div class="ff full"><label>現場住所（任意）</label><input type="text" id="doc-site" placeholder="例：大阪府〇〇市〇〇１－１－１ー１０１ 〇〇様宅"/></div>
     </div>
     <div style="margin:14px 0 8px;font-size:13px;font-weight:700;">明細</div>
     <div id="doc-items" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -781,11 +781,11 @@ tr:hover td{background:#f8f9fb;}
 <div class="mov" id="f-mov">
   <div class="modal">
     <div class="mhdr">
-      <div class="mt2" id="f-mt">📌 固定費を登録する</div>
+      <div class="mt2" id="f-mt">固定費を登録する</div>
       <button class="mc3" onclick="closeFixed()">×</button>
     </div>
     <div class="fg">
-      <div class="ff full"><label style="color:var(--acma-blue);">名前 <span style="font-weight:900;">必須</span></label><input type="text" id="ff-name" placeholder="例：事務所家賃" style="border-color:var(--acma-blue);background:#f0f7fd;"/></div>
+      <div class="ff full"><label style="color:var(--acma-blue);">名前 <span style="font-weight:900;">必須</span></label><input type="text" id="ff-name" placeholder="例：事務所 家賃" style="border-color:var(--acma-blue);background:#f0f7fd;"/></div>
       <div class="ff full"><label style="color:var(--acma-blue);">固定費の発生年月 <span style="font-weight:900;">必須</span></label><select id="ff-startYM" style="border-color:var(--acma-blue);background:#f0f7fd;"></select><div style="font-size:11px;color:var(--acma-blue);background:#e8f0fb;border-radius:7px;padding:7px 10px;margin-top:4px;">📅 月の途中から始まった場合や日割り分は、「🧾 経費リスト」から通常経費として入力してください</div></div>
       <div class="ff"><label>月額（円） ＊</label><input type="number" id="ff-amt" min="0" placeholder="例：50000"/></div>
       <div class="ff"><label>支払い方法</label>
@@ -806,7 +806,7 @@ tr:hover td{background:#f8f9fb;}
         </select>
       </div>
       <div style="grid-column:1/-1;font-size:11px;color:var(--acma-blue);background:#e8f0fb;border-radius:8px;padding:8px 12px;">
-        ⚠️ 引落日未設定の場合は月末に経費リストへ自動反映。日割り分は経費リストから手動入力してください。
+        　 引落日未設定の場合は月末に経費リストへ自動反映。日割り分は経費リストから手動入力してください。
       </div>
       <div class="ff full"><label>メモ</label><textarea id="ff-note" placeholder="例：〇〇不動産、毎月27日引落" style="background:#fffde7;border-color:#f9a825;"></textarea></div>
       <div class="ff full" style="flex-direction:row;align-items:center;gap:12px;background:var(--sf2);padding:12px 14px;border-radius:10px;">
@@ -967,7 +967,7 @@ function saveProfile(){
   profile.bizType =document.getElementById('p-biz-type').value.trim();
   if(!profile.name||!profile.tel){alert('氏名と電話番号は必須です');return;}
   persist();
-  alert('✅ 登録しました！');
+  alert('登録しました！');
 }
 function addCat(){var v=document.getElementById('m-new-cat').value.trim();if(!v||cats.includes(v)){alert('入力してください（重複は追加できません）');return;}cats.push(v);persist();renderSetting();document.getElementById('m-new-cat').value='';}
 function delCat(c){if(exps.some(function(e){return e.cat===c;})){alert('「'+c+'」は使用中のため削除できません');return;}if(!confirm('「'+c+'」を削除しますか？'))return;cats=cats.filter(function(x){return x!==c;});persist();renderSetting();}
@@ -982,11 +982,11 @@ function saveBankInfo(){
   profile.actype    =(document.getElementById('p-actype')||{value:'普通'}).value;
   profile.acnum     =(document.getElementById('p-acnum')||{value:''}).value.trim();
   profile.acname    =(document.getElementById('p-acname')||{value:''}).value.trim();
-  persist();updateBankPreview();alert('✅ 口座情報を保存しました！');
+  persist();updateBankPreview();alert('口座情報を保存しました！');
 }
 function saveInvoiceNote(){
   profile.invoiceNote=(document.getElementById('p-invoice-note')||{value:''}).value.trim();
-  persist();alert('✅ 備考を保存しました！');
+  persist();alert('備考を保存しました！');
 }
 function resetDataStrict(){
   var input=document.getElementById('delete-confirm-input').value.trim();
@@ -1065,7 +1065,7 @@ function openFixedModal(id){
 
   if(id){
     var f=fixed.find(function(x){return x.id===id;});
-    document.getElementById('f-mt').textContent='📌 固定費を編集する';
+    document.getElementById('f-mt').textContent='固定費を編集する';
     document.getElementById('ff-name').value=f.name;
     document.getElementById('ff-amt').value=f.amt||'';
     document.getElementById('ff-pt').value=f.pt||'transfer';
@@ -1074,7 +1074,7 @@ function openFixedModal(id){
     document.getElementById('ff-active').checked=f.active;
     ymSel.value=f.startYM||'';
   } else {
-    document.getElementById('f-mt').textContent='📌 固定費を追加する';
+    document.getElementById('f-mt').textContent='固定費を追加する';
     document.getElementById('ff-name').value='';
     document.getElementById('ff-amt').value='';
     document.getElementById('ff-pt').value='transfer';
@@ -1115,7 +1115,7 @@ function renderTop(){
   // 事業者名表示
   var bizName=profile.biz||profile.name||'';
   var greetEl=document.getElementById('top-greeting');
-  if(greetEl&&bizName)greetEl.textContent='👋 '+bizName+' さんの経営状況';
+  if(greetEl&&bizName)greetEl.textContent=''+bizName+' さんの経営状況';
 
   var profitColor=profit>=0?'var(--profit)':'var(--red)';
   var profitAccent=profit>=0?'var(--acma-green)':'var(--red)';
@@ -1208,7 +1208,7 @@ function openSalesModal(id){
   sEditId=id;syncSel();document.getElementById('s-mov').classList.add('open');
   if(id){
     var r=sales.find(function(x){return x.id===id;});
-    document.getElementById('s-mt').textContent='💰 売上を編集する';
+    document.getElementById('s-mt').textContent='売上を編集する';
     document.getElementById('sf-date').value=r.date;document.getElementById('sf-amt').value=r.amt;
     document.getElementById('sf-kind').value=r.kind||'job';document.getElementById('sf-site').value=r.site||'';
     document.getElementById('sf-other-desc').value=r.otherdesc||'';document.getElementById('sf-wt').value=r.wtype||'';
@@ -1216,7 +1216,7 @@ function openSalesModal(id){
     document.getElementById('sf-st').value=r.status||'unpaid';document.getElementById('sf-pd').value=r.pdate||'';
     document.getElementById('sf-note').value=r.note||'';
   } else {
-    document.getElementById('s-mt').textContent='💰 売上を入れる';
+    document.getElementById('s-mt').textContent='売上を入れる';
     document.getElementById('sf-date').value=today();
     ['sf-amt','sf-out','sf-note','sf-pd'].forEach(function(i){document.getElementById(i).value='';});
     document.getElementById('sf-site').value='';document.getElementById('sf-other-desc').value='';
@@ -1285,12 +1285,12 @@ function openExpModal(id){
   eEditId=id;syncSel();document.getElementById('e-mov').classList.add('open');
   if(id){
     var r=exps.find(function(x){return x.id===id;});
-    document.getElementById('e-mt').textContent='🧾 経費を編集する';
+    document.getElementById('e-mt').textContent='経費を編集する';
     document.getElementById('ef-date').value=r.date;document.getElementById('ef-amt').value=r.amt;
     document.getElementById('ef-desc').value=r.desc;document.getElementById('ef-cat').value=r.cat;
     document.getElementById('ef-pt').value=r.ptype||'cash';document.getElementById('ef-note').value=r.note||'';
   } else {
-    document.getElementById('e-mt').textContent='🧾 経費を入れる';
+    document.getElementById('e-mt').textContent='経費を入れる';
     document.getElementById('ef-date').value=today();
     ['ef-amt','ef-desc','ef-note'].forEach(function(i){document.getElementById(i).value='';});
     document.getElementById('ef-pt').value='cash';
@@ -1372,7 +1372,7 @@ function addDocItem(){
   row.style.cssText='display:grid;grid-template-columns:1fr 70px 110px auto;gap:8px;align-items:center;';
   row.innerHTML=''
     +'<input type="text" placeholder="工事内容（例：エアコン取付工事）" style="font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;"/>'
-    +'<input type="number" placeholder="数量" value="1" min="1" style="font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;text-align:center;" oninput="calcDocTotal()"/>'
+    +'<input type="number" placeholder="数量" value="1" min="0" style="font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;text-align:center;" oninput="calcDocTotal()"/>'
     +'<input type="number" placeholder="単価" min="0" style="font-size:13px;padding:8px;border:1.5px solid var(--bd2);border-radius:8px;background:var(--sf);color:var(--tx);font-family:inherit;text-align:right;" oninput="calcDocTotal()"/>'
     +'<button onclick="this.parentElement.remove();calcDocTotal();" style="background:none;border:1px solid var(--red);color:var(--red);border-radius:6px;padding:6px 10px;cursor:pointer;font-size:12px;white-space:nowrap;">削除</button>';
   el.appendChild(row);
