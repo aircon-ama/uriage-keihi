@@ -301,13 +301,13 @@ tr:last-child td{border-bottom:none;}
   <div class="sb">
     <div class="sb-t">事業者情報</div>
     <div class="sb-fg">
-      <div class="ff"><label style="color:var(--pri);">氏名 必須</label><input type="text" id="st-nm"/></div>
-      <div class="ff"><label>屋号</label><input type="text" id="st-biz"/></div>
-      <div class="ff"><label style="color:var(--pri);">電話番号 必須</label><input type="tel" id="st-tel"/></div>
-      <div class="ff"><label>メール</label><input type="email" id="st-em"/></div>
-      <div class="ff" style="grid-column:1/-1;"><label>住所</label><input type="text" id="st-addr"/></div>
-      <div class="ff"><label>事業内容</label><input type="text" id="st-bt"/></div>
-      <div class="ff"><label>インボイス番号</label><input type="text" id="st-tn"/></div>
+      <div class="ff"><label style="color:var(--pri);">氏名 必須</label><input type="text" id="st-nm" placeholder="佐藤 太郎"/></div>
+      <div class="ff"><label>屋号</label><input type="text" id="st-biz" placeholder="佐藤エアコンサービス"/></div>
+      <div class="ff"><label style="color:var(--pri);">電話番号 必須</label><input type="tel" id="st-tel" placeholder="072-123-4567"/></div>
+      <div class="ff"><label>メール</label><input type="email" id="st-em" placeholder="taro@example.com"/></div>
+      <div class="ff" style="grid-column:1/-1;"><label>住所</label><input type="text" id="st-addr" placeholder="大阪府大阪市北区〇〇1-2-3"/></div>
+      <div class="ff"><label>事業内容</label><input type="text" id="st-bt" placeholder="エアコン取付・修理"/></div>
+      <div class="ff"><label>インボイス番号</label><input type="text" id="st-tn" placeholder="T1234567890123"/></div>
     </div>
     <div style="margin-top:12px;"><button class="bt bt-p" onclick="savePf()">登録する</button></div>
   </div>
@@ -317,11 +317,11 @@ tr:last-child td{border-bottom:none;}
     <div class="bk-grid">
       <div style="background:var(--sf2);border-radius:var(--r);padding:16px;">
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <div><div class="bk-sub">銀行名</div><input type="text" class="bk-in" id="st-bank"/></div>
-          <div><div class="bk-sub">支店名</div><input type="text" class="bk-in" id="st-br"/></div>
+          <div><div class="bk-sub">銀行名</div><input type="text" class="bk-in" id="st-bank" placeholder="〇〇銀行"/></div>
+          <div><div class="bk-sub">支店名</div><input type="text" class="bk-in" id="st-br" placeholder="〇〇支店"/></div>
           <div><div class="bk-sub">口座種別</div><select class="bk-in" id="st-act"><option value="普通">普通預金</option><option value="当座">当座預金</option></select></div>
-          <div><div class="bk-sub">口座番号</div><input type="text" class="bk-in" id="st-acn"/></div>
-          <div><div class="bk-sub">口座名義</div><input type="text" class="bk-in" id="st-acnm"/></div>
+          <div><div class="bk-sub">口座番号</div><input type="text" class="bk-in" id="st-acn" placeholder="1234567"/></div>
+          <div><div class="bk-sub">口座名義</div><input type="text" class="bk-in" id="st-acnm" placeholder="サトウ タロウ"/></div>
         </div>
         <button class="bt bt-p" onclick="saveBk()" style="width:100%;margin-top:12px;">口座情報を保存</button>
       </div>
@@ -330,7 +330,7 @@ tr:last-child td{border-bottom:none;}
           <div style="font-size:10px;font-weight:700;color:var(--pri);margin-bottom:6px;">📄 書類プレビュー</div>
           <div id="doc-pv" style="background:#fff;border-radius:10px;border:1px solid var(--bd);overflow:hidden;font-size:11px;"></div>
         </div>
-        <div class="ff"><label>備考・注意書き</label><textarea id="st-inv" style="background:var(--amb-l);border-color:var(--amb);min-height:60px;"></textarea></div>
+        <div class="ff"><label>備考・注意書き</label><textarea id="st-inv" placeholder="・振込手数料はご負担ください" style="background:var(--amb-l);border-color:var(--amb);min-height:60px;"></textarea></div>
         <button class="bt bt-p" onclick="saveInv()" style="width:100%;margin-top:8px;">備考を保存</button>
       </div>
     </div>
@@ -419,10 +419,10 @@ tr:last-child td{border-bottom:none;}
 <div class="ov" id="ov-cli"><div class="md" style="max-width:420px;">
   <div class="md-bar"></div><div class="md-title" id="cl-mt">取引先を追加</div>
   <div class="fg">
-    <div class="ff"><label style="color:var(--pri);">名前 必須</label><input type="text" id="cl-nm"/></div>
-    <div class="ff"><label>電話番号</label><input type="tel" id="cl-tel"/></div>
-    <div class="ff"><label>担当者</label><input type="text" id="cl-ps"/></div>
-    <div class="ff"><label>メモ</label><textarea id="cl-nt"></textarea></div>
+    <div class="ff"><label style="color:var(--pri);">名前 必須</label><input type="text" id="cl-nm" placeholder="田中産業"/></div>
+    <div class="ff"><label>電話番号</label><input type="tel" id="cl-tel" placeholder="090-0000-0000"/></div>
+    <div class="ff"><label>担当者</label><input type="text" id="cl-ps" placeholder="田中太郎"/></div>
+    <div class="ff"><label>メモ</label><textarea id="cl-nt" placeholder="メモ"></textarea></div>
   </div>
   <div class="md-ft"><button class="bt bt-p" onclick="saveCli()">保存する</button><button class="bt bt-g" onclick="clOv('cli')">キャンセル</button></div>
 </div></div>
@@ -458,11 +458,11 @@ tr:last-child td{border-bottom:none;}
 <div class="ov" id="ov-fix"><div class="md">
   <div class="md-bar"></div><div class="md-title" id="fx-mt">毎月の支払いを登録</div>
   <div class="fg">
-    <div class="ff"><label style="color:var(--pri);">名前 必須</label><input type="text" id="fx-nm"/></div>
+    <div class="ff"><label style="color:var(--pri);">名前 必須</label><input type="text" id="fx-nm" placeholder="事務所 家賃"/></div>
     <div class="ff"><label style="color:var(--pri);">開始年月 必須</label><select id="fx-ym"></select><div style="font-size:10px;color:var(--pri);margin-top:3px;">この月以降の月額 × 月数で計算されます</div></div>
-    <div class="ff"><label>月額（円）</label><input type="number" id="fx-am" min="0"/></div>
+    <div class="ff"><label>月額（円）</label><input type="number" id="fx-am" min="0" placeholder="50000"/></div>
     <div class="ff"><label>支払い方法</label><select id="fx-pt"><option value="transfer">口座引き落とし</option><option value="card">カード</option><option value="cash">現金</option></select></div>
-    <div class="ff"><label>メモ</label><textarea id="fx-nt" style="background:var(--amb-l);border-color:var(--amb);"></textarea></div>
+    <div class="ff"><label>メモ</label><textarea id="fx-nt" placeholder="メモ" style="background:var(--amb-l);border-color:var(--amb);"></textarea></div>
     <div class="doc-opt"><input type="checkbox" id="fx-ac" checked style="accent-color:var(--grn);"/><label for="fx-ac">いま払っている</label></div>
   </div>
   <div class="md-ft"><button class="bt bt-p" onclick="saveFx()">保存する</button><button class="bt bt-g" onclick="clOv('fix')">キャンセル</button></div>
@@ -507,7 +507,7 @@ tr:last-child td{border-bottom:none;}
 var V='4.0';
 var DC=['工具・部材費','交通費・ガソリン代','応援代（外注費）','消耗品','通信費','会食費','固定費','その他'];
 var DP={name:'',biz:'',tel:'',email:'',addr:'',bizType:'',tnum:'',bank:'',branch:'',actype:'普通',acnum:'',acname:'',invoiceNote:''};
-var DF=[];
+var DF=[{id:'f1',name:'事務所・駐車場',amt:0,pt:'transfer',note:'',active:false,startYM:''},{id:'f2',name:'車のローン',amt:0,pt:'transfer',note:'',active:false,startYM:''},{id:'f3',name:'自動車保険',amt:0,pt:'transfer',note:'',active:false,startYM:''},{id:'f4',name:'携帯電話代',amt:0,pt:'card',note:'',active:false,startYM:''},{id:'f5',name:'Wi-Fi代',amt:0,pt:'card',note:'',active:false,startYM:''}];
 var DT={estimate:'見積書',invoice:'請求書',receipt:'領収書'};
 var CC=['#2563eb','#16a34a','#dc2626','#7c3aed','#d97706','#0ea5e9','#0d9488','#9f1239'];
 var DOC_OPTS_DEF=[{key:'clientAddr',label:'相手の住所',on:false},{key:'person',label:'担当者名',on:false},{key:'orderNo',label:'発注番号',on:false},{key:'dueDate',label:'支払期限',on:true},{key:'remarks',label:'備考欄',on:true},{key:'detailedItems',label:'内訳の詳細（数量・単価・税区分）',on:true},{key:'site',label:'現場住所',on:true}];
@@ -517,7 +517,7 @@ function S(k,v){localStorage.setItem(k,JSON.stringify(v));}
 
 var meta=L('sg_meta')||{version:V,fixedStartYM:'',createdAt:new Date().toISOString().slice(0,7)};
 if(!meta.fixedStartYM)meta.fixedStartYM=meta.createdAt;
-var rcvs=L('sg_rcvs')||[],pays=L('sg_pays')||[],clis=L('sg_clis')||[],fxd=L('sg_fxd')||DF.slice(),docs=L('sg_docs')||[],cats=L('sg_cats')||DC.slice(),pf=L('sg_pf')||Object.assign({},DP),docOpts=L('sg_docOpts')||DOC_OPTS_DEF.slice();
+var rcvs=L('sg_rcvs')||[],pays=L('sg_pays')||[],clis=L('sg_clis')||[],fxd=L('sg_fxd')||DF.map(function(f){return Object.assign({},f);}),docs=L('sg_docs')||[],cats=L('sg_cats')||DC.slice(),pf=L('sg_pf')||Object.assign({},DP),docOpts=L('sg_docOpts')||DOC_OPTS_DEF.slice();
 var rcvPrs=L('sg_rcvPrs')||[{id:'rp1',name:'ブロンズプラン入門（2日間）',price:87780},{id:'rp2',name:'シルバープラン（5日間）',price:217800}];
 var payPrs=L('sg_payPrs')||[{id:'pp1',name:'ガソリン代',price:5000},{id:'pp2',name:'材料費',price:10000}];
 var docPrs=L('sg_docPrs')||[{id:'dp1',name:'ブロンズプラン入門（2日間）／AIRCON MART ACADEMY',price:87780},{id:'dp2',name:'シルバープラン（5日間）／AIRCON MART ACADEMY',price:217800}];
@@ -770,7 +770,7 @@ function expCSV(t){
   if(t==='rcv'){var rows=fR().sort(function(a,b){return b.date.localeCompare(a.date);});if(!rows.length){toast('データなし');return;}var h=['日付','相手先','内容','金額','入金','期限'];var l=[h].concat(rows.map(function(r){return[r.date,r.client,r.desc,r.amt,r.status==='paid'?'入金済':'まだ',r.dueDate||''];}));dlCSV(l,'もらうお金');}
   else{var rows2=fP().sort(function(a,b){return b.date.localeCompare(a.date);});if(!rows2.length){toast('データなし');return;}var h2=['日付','相手先','内容','種類','支払','金額'];var l2=[h2].concat(rows2.map(function(r){return[r.date,r.client,r.desc,r.cat,ptL(r.method),r.amt];}));dlCSV(l2,'払うお金');}}
 function dlCSV(l,n){var c='\uFEFF'+l.map(function(r){return r.map(function(v){return'"'+String(v).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download=n+'_'+td()+'.csv';a.click();}
-function resetAll(){var v=document.getElementById('del-c').value.trim();if(v!=='DELETE'){toast('確認コードが違います');return;}if(!confirm('全データを削除しますか？'))return;rcvs=[];pays=[];clis=[];fxd=[];docs=[];rcvPrs=[];payPrs=[];docPrs=[];pf=Object.assign({},DP);docOpts=DOC_OPTS_DEF.slice();meta={version:V,fixedStartYM:tYM(),createdAt:tYM()};save();document.getElementById('del-c').value='';toast('削除しました');go('top');}
+function resetAll(){var v=document.getElementById('del-c').value.trim();if(v!=='DELETE'){toast('確認コードが違います');return;}if(!confirm('全データを削除しますか？'))return;rcvs=[];pays=[];clis=[];fxd=DF.map(function(f){return Object.assign({},f);});docs=[];rcvPrs=[];payPrs=[];docPrs=[];pf=Object.assign({},DP);docOpts=DOC_OPTS_DEF.slice();meta={version:V,fixedStartYM:tYM(),createdAt:tYM()};save();document.getElementById('del-c').value='';toast('削除しました');go('top');}
 function init(){syncCat();rH();document.getElementById('hm-period').addEventListener('change',rH);['rv-fm','rv-fs','rv-fk'].forEach(function(i){document.getElementById(i).addEventListener('input',rRcv);});['py-fm','py-fc','py-fk'].forEach(function(i){document.getElementById(i).addEventListener('input',rPay);});document.getElementById('cli-s').addEventListener('input',rCli);}
 init();
 </script>
