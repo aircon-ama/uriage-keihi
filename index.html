@@ -175,15 +175,15 @@ tr:last-child td{border-bottom:none;}
 <div class="hd">
   <div class="hd-logo">スグダス<small>SUGUDAS</small></div>
   <div class="hd-btns">
-    <button class="hd-btn" onclick="startFlow('rcv')">💰 もらう</button>
-    <button class="hd-btn" onclick="startFlow('pay')">💳 払う</button>
+    <button class="hd-btn" onclick="startFlow('rcv')">💰 受取金額</button>
+    <button class="hd-btn" onclick="startFlow('pay')">💳 支払金額</button>
   </div>
 </div>
 
 <div class="nv">
   <button class="on" id="nb-top" onclick="go('top')">ホーム</button>
-  <button id="nb-rcv" onclick="go('rcv')">もらうお金</button>
-  <button id="nb-pay" onclick="go('pay')">払うお金</button>
+  <button id="nb-rcv" onclick="go('rcv')">受取金額</button>
+  <button id="nb-pay" onclick="go('pay')">支払金額</button>
   <button id="nb-doc" onclick="go('doc')">書類</button>
   <button id="nb-cli" onclick="go('cli')">取引先</button>
   <button id="nb-fix" onclick="go('fix')">毎月の支払</button>
@@ -200,13 +200,14 @@ tr:last-child td{border-bottom:none;}
       <div class="pg-t" style="margin-bottom:0;">今の状況</div>
     </div>
     <select id="hm-period" style="font-size:12px;padding:9px 14px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;">
-      <option value="month">今月</option><option value="year" selected>今年</option><option value="all">全期間</option>
+      <option value="month">今月</option><option value="year" selected>今年</option><option value="custom">期間を選ぶ</option>
     </select>
+  <div id="hm-range" style="display:none;align-items:center;gap:8px;margin-top:10px;"><input type="month" id="hm-from" style="font-size:12px;padding:9px 12px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;"><span style="color:var(--tx);">〜</span><input type="month" id="hm-to" style="font-size:12px;padding:9px 12px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;"></div>
   </div>
   <div id="hm-overdue"></div>
   <div class="hero">
-    <div class="hero-c rcv" onclick="startFlow('rcv')"><span class="ico">💰</span><div class="lbl">もらう</div><div class="sub">見積・請求・領収を発行</div></div>
-    <div class="hero-c pay" onclick="startFlow('pay')"><span class="ico">💳</span><div class="lbl">払う</div><div class="sub">経費を記録</div></div>
+    <div class="hero-c rcv" onclick="startFlow('rcv')"><span class="ico">💰</span><div class="lbl">受取金額</div><div class="sub">見積・請求・領収を発行</div></div>
+    <div class="hero-c pay" onclick="startFlow('pay')"><span class="ico">💳</span><div class="lbl">支払金額</div><div class="sub">経費を記録</div></div>
   </div>
   <div class="mets" id="hm-mets"></div>
   <div class="cd" id="hm-expense-breakdown"><div class="cd-t">経費の内訳</div><div id="hm-exp-detail"></div></div>
@@ -219,9 +220,9 @@ tr:last-child td{border-bottom:none;}
   </div>
 </div>
 
-<!-- もらうお金 -->
+<!-- 受取金額 -->
 <div class="pg" id="pg-rcv">
-  <div class="pg-t">もらうお金</div>
+  <div class="pg-t">受取金額</div>
   <div class="mets" id="rv-mets" style="grid-template-columns:repeat(3,1fr);"></div>
   <div class="fl">
     <input type="month" id="rv-fm" style="width:140px;"/>
@@ -232,9 +233,9 @@ tr:last-child td{border-bottom:none;}
   <div class="tw"><table><thead><tr><th>日付</th><th>相手・内容</th><th style="text-align:right">金額</th><th>入金</th><th></th></tr></thead><tbody id="rv-tb"></tbody></table><div class="emp" id="rv-emp" style="display:none;">まだデータがありません</div></div>
 </div>
 
-<!-- 払うお金 -->
+<!-- 支払金額 -->
 <div class="pg" id="pg-pay">
-  <div class="pg-t">払うお金</div>
+  <div class="pg-t">支払金額</div>
   <div class="mets" id="py-mets" style="grid-template-columns:repeat(3,1fr);"></div>
   <div class="fl">
     <input type="month" id="py-fm" style="width:140px;"/>
@@ -343,11 +344,11 @@ tr:last-child td{border-bottom:none;}
 
   <div class="sb"><div class="sb-t">経費の種類</div><div class="tags-w" id="st-cats"></div><div class="add-row"><input type="text" id="st-nc" placeholder="種類名"/><button class="bt bt-p" onclick="addCat()" style="white-space:nowrap;">追加</button></div></div>
 
-  <div class="sb"><div class="sb-t">💰 もらうお金プリセット<span class="sb-sub">1タップで入力</span></div><div id="st-rprs"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;"><input type="text" id="st-rprn" placeholder="名前" style="flex:1;min-width:100px;font-size:13px;padding:10px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;"/><input type="number" id="st-rprp" placeholder="金額" min="0" style="width:100px;font-size:13px;padding:10px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;"/><button class="bt bt-p" onclick="addRPr()" style="white-space:nowrap;">追加</button></div></div>
+  <div class="sb"><div class="sb-t">💰 受取金額プリセット<span class="sb-sub">1タップで入力</span></div><div id="st-rprs"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;"><input type="text" id="st-rprn" placeholder="名前" style="flex:1;min-width:100px;font-size:13px;padding:10px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;"/><input type="number" id="st-rprp" placeholder="金額" min="0" style="width:100px;font-size:13px;padding:10px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;"/><button class="bt bt-p" onclick="addRPr()" style="white-space:nowrap;">追加</button></div></div>
 
-  <div class="sb"><div class="sb-t">💳 払うお金プリセット<span class="sb-sub">1タップで入力</span></div><div id="st-pprs"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;"><input type="text" id="st-pprn" placeholder="名前" style="flex:1;min-width:100px;font-size:13px;padding:10px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;"/><input type="number" id="st-pprp" placeholder="金額" min="0" style="width:100px;font-size:13px;padding:10px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;"/><button class="bt bt-p" onclick="addPPr()" style="white-space:nowrap;">追加</button></div></div>
+  <div class="sb"><div class="sb-t">💳 支払金額プリセット<span class="sb-sub">1タップで入力</span></div><div id="st-pprs"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;"><input type="text" id="st-pprn" placeholder="名前" style="flex:1;min-width:100px;font-size:13px;padding:10px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;"/><input type="number" id="st-pprp" placeholder="金額" min="0" style="width:100px;font-size:13px;padding:10px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;"/><button class="bt bt-p" onclick="addPPr()" style="white-space:nowrap;">追加</button></div></div>
 
-  <div class="sb"><div class="sb-t">📋 明細プリセット<span class="sb-sub">書類の明細で選択できます</span></div><div id="st-dprs"></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;"><input type="text" id="st-dprn" placeholder="明細名" style="flex:1;min-width:100px;font-size:13px;padding:10px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;"/><input type="number" id="st-dprp" placeholder="単価" min="0" style="width:100px;font-size:13px;padding:10px;border:1.5px solid var(--bd2);border-radius:12px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;min-height:44px;"/><button class="bt bt-p" onclick="addDPr()" style="white-space:nowrap;">追加</button></div></div>
+  
 
   <div class="sb" style="border-left:4px solid var(--grn);">
     <div class="sb-t" style="color:var(--grn);">💾 バックアップ</div>
@@ -368,14 +369,14 @@ tr:last-child td{border-bottom:none;}
 </div>
 
 <div class="fab">
-  <button class="fab-b" style="background:var(--sky);" onclick="startFlow('pay')">💳 払う</button>
-  <button class="fab-b" style="background:var(--pri);" onclick="startFlow('rcv')">💰 もらう</button>
+  <button class="fab-b" style="background:var(--sky);" onclick="startFlow('pay')">💳 支払金額</button>
+  <button class="fab-b" style="background:var(--pri);" onclick="startFlow('rcv')">💰 受取金額</button>
 </div>
 
-<!-- もらうモーダル -->
+<!-- 受取金額モーダル -->
 <div class="ov" id="ov-rcv"><div class="md">
   <div class="md-bar"></div>
-  <div class="md-title" id="rv-mt">💰 もらうお金を記録</div>
+  <div class="md-title" id="rv-mt">💰 受取金額を記録</div>
   <div class="chips" id="rv-chips"></div>
   <div class="prg" id="rv-prs"></div>
   <div class="fg">
@@ -394,10 +395,10 @@ tr:last-child td{border-bottom:none;}
   <div class="md-ft"><button class="bt bt-p" onclick="saveRcv()">保存する</button><button class="bt bt-g" onclick="clOv('rcv')">キャンセル</button></div>
 </div></div>
 
-<!-- 払うモーダル -->
+<!-- 支払金額モーダル -->
 <div class="ov" id="ov-pay"><div class="md">
   <div class="md-bar"></div>
-  <div class="md-title" id="py-mt">💳 払うお金を記録</div>
+  <div class="md-title" id="py-mt">💳 支払金額を記録</div>
   <div class="chips" id="py-chips"></div>
   <div class="prg" id="py-prs"></div>
   <div class="fg">
@@ -419,8 +420,11 @@ tr:last-child td{border-bottom:none;}
 <div class="ov" id="ov-cli"><div class="md" style="max-width:420px;">
   <div class="md-bar"></div><div class="md-title" id="cl-mt">取引先を追加</div>
   <div class="fg">
-    <div class="ff"><label style="color:var(--pri);">名前 必須</label><input type="text" id="cl-nm" placeholder="田中産業"/></div>
+    <div class="ff"><label>法人名</label><input type="text" id="cl-corp" placeholder="株式会社〇〇"/></div>
+    <div class="ff"><label style="color:var(--pri);">顧客名 必須</label><input type="text" id="cl-nm" placeholder="田中太郎"/></div>
     <div class="ff"><label>電話番号</label><input type="tel" id="cl-tel" placeholder="090-0000-0000"/></div>
+    <div class="ff"><label>住所</label><input type="text" id="cl-addr" placeholder="東京都〇〇区..."/></div>
+    <div class="ff"><label>メールアドレス</label><input type="email" id="cl-email" placeholder="example@mail.com"/></div>
     <div class="ff"><label>担当者</label><input type="text" id="cl-ps" placeholder="田中太郎"/></div>
     <div class="ff"><label>メモ</label><textarea id="cl-nt" placeholder="メモ"></textarea></div>
   </div>
@@ -431,8 +435,10 @@ tr:last-child td{border-bottom:none;}
 <div class="ov" id="ov-doc"><div class="md" style="max-width:560px;">
   <div class="md-bar"></div><div class="md-title" id="dc-mt">書類を作成</div>
   <div class="fg">
-    <div class="ff"><label style="color:var(--pri);">宛先 必須</label><input type="text" id="dc-to" list="dc-dl"/><datalist id="dc-dl"></datalist></div>
+    <div class="ff" id="dc-corp-w" style="display:none;"><label>法人名</label><input type="text" id="dc-corp"/></div>
+    <div class="ff"><label style="color:var(--pri);">顧客名 必須</label><input type="text" id="dc-to" list="dc-dl" onchange="fillClientInDoc()"/><datalist id="dc-dl"></datalist></div>
     <div class="ff" id="dc-addr-w"><label>宛先住所</label><input type="text" id="dc-addr"/></div><div class="ff" id="dc-tel-w"><label>宛先電話番号</label><input type="tel" id="dc-tel"/></div>
+    <div class="ff" id="dc-email-w" style="display:none;"><label>宛先メールアドレス</label><input type="email" id="dc-email"/></div>
     <div class="ff"><label>作成日</label><input type="date" id="dc-dt"/></div>
     <div class="ff" id="dc-due-w"><label>支払期限</label><input type="date" id="dc-due"/></div>
     <div class="ff" id="dc-site-w"><label>現場</label><input type="text" id="dc-site"/></div>
@@ -542,7 +548,7 @@ function vN(id){var e=document.getElementById(id),f=e.closest('.ff'),v=parseFloa
 function vC(){document.querySelectorAll('.ff.err').forEach(function(e){e.classList.remove('err');});}
 function isOverdue(r){if(r.status==='paid')return false;var due=r.dueDate||r.due;if(!due)return false;return due<td();}
 
-function gR(){var m=document.getElementById('hm-period').value,n=new Date(),y=n.getFullYear(),mo=n.getMonth()+1,ms=mo<10?'0'+mo:''+mo;if(m==='month')return{from:y+'-'+ms,to:y+'-'+ms};if(m==='year')return{from:y+'-01',to:y+'-12'};return{from:'2000-01',to:'2099-12'};}
+function gR(){var m=document.getElementById('hm-period').value,n=new Date(),y=n.getFullYear(),mo=n.getMonth()+1,ms=mo<10?'0'+mo:''+mo;if(m==='month')return{from:y+'-'+ms,to:y+'-'+ms};if(m==='year')return{from:y+'-01',to:y+'-12'};var cf=(document.getElementById('hm-from')||{}).value,ct=(document.getElementById('hm-to')||{}).value;if(!cf)cf=y+'-'+ms;if(!ct)ct=y+'-'+ms;if(cf>ct){var _tmp=cf;cf=ct;ct=_tmp;}return{from:cf,to:ct};}
 function inR(d,r){var ym=d.slice(0,7);return ym>=r.from&&ym<=r.to;}
 function fxR(r){var st=meta.fixedStartYM||tYM(),ef=r.from>st?r.from:st;if(ef>r.to)return 0;return fxd.filter(function(f){return f.active&&f.amt>0&&f.startYM;}).reduce(function(s,f){var fs=f.startYM>ef?f.startYM:ef;if(fs>r.to)return s;var a=fs.split('-'),tp=r.to.split('-');var m=(parseInt(tp[0])-parseInt(a[0]))*12+(parseInt(tp[1])-parseInt(a[1]))+1;return m>0?s+Number(f.amt)*m:s;},0);}
 function fxMo(){return fxd.filter(function(f){return f.active&&f.amt>0;}).reduce(function(s,f){return s+Number(f.amt);},0);}
@@ -552,7 +558,8 @@ function clOv(n){document.getElementById('ov-'+n).classList.remove('on');}
 function syncCat(){var e=document.getElementById('py-ct');if(e){var v=e.value;e.innerHTML=cats.map(function(c){return'<option value="'+c+'">'+c+'</option>';}).join('');if(v)e.value=v;}var f=document.getElementById('py-fc');if(f){var v2=f.value;f.innerHTML='<option value="">全部</option>'+cats.map(function(c){return'<option value="'+c+'">'+c+'</option>';}).join('');if(v2)f.value=v2;}}
 function bChips(cid,iid){var e=document.getElementById(cid);if(!e)return;var u=[];clis.forEach(function(c){if(u.indexOf(c.name)===-1)u.push(c.name);});rcvs.concat(pays).forEach(function(r){if(r.client&&u.indexOf(r.client)===-1)u.push(r.client);});e.innerHTML=u.slice(0,6).map(function(n){return'<div class="chip" onclick="this.parentElement.querySelectorAll(\'.chip\').forEach(function(c){c.classList.remove(\'on\');});this.classList.add(\'on\');document.getElementById(\''+iid+'\').value=\''+n.replace(/'/g,"\\'")+'\';">'+n+'</div>';}).join('');}
 function bDescSel(selId,presets){var sel=document.getElementById(selId);if(!sel)return;sel.innerHTML='<option value="">-- 選択 --</option>'+presets.map(function(p){return'<option value="'+p.name+'">'+p.name+'</option>';}).join('')+'<option value="__custom__">✏️ その他（入力する）</option>';}
-function autoCli(n){if(!n)return;if(!clis.some(function(c){return c.name===n;})){clis.push({id:'c'+Date.now(),name:n,tel:'',person:'',note:''});save();}}
+function fillClientInDoc(){var nmEl=document.getElementById('dc-to');if(!nmEl)return;var nm=nmEl.value.trim();if(!nm)return;var c=clis.find(function(x){return x.name===nm;});if(!c)return;function sv(id,val){var el=document.getElementById(id);if(el&&!el.value)el.value=val||'';}function sw(id,val){var w=document.getElementById(id);if(w&&val)w.style.display='flex';}sv('dc-corp',c.corp);sw('dc-corp-w',c.corp);sv('dc-addr',c.addr);sw('dc-addr-w',c.addr);sv('dc-tel',c.tel);sw('dc-tel-w',c.tel);sv('dc-email',c.email);sw('dc-email-w',c.email);}
+function autoCli(n){if(!n)return;if(!clis.some(function(c){return c.name===n;})){clis.push({id:'c'+Date.now(),name:n,tel:'',person:'',note:'',corp:'',addr:'',email:''});save();}}
 function optOn(k){var o=docOpts.find(function(x){return x.key===k;});return o?o.on:false;}
 
 function startFlow(t){if(t==='rcv')opRcv(null);else opPay(null);}
@@ -561,7 +568,7 @@ function startFlow(t){if(t==='rcv')opRcv(null);else opPay(null);}
 function generateReceipt(r){
   var existing=docs.find(function(d){return d.receiptForRcv===r.id;});
   if(existing)return existing;
-  var rec={id:'d'+Date.now(),type:'receipt',date:td(),dueDate:'',clientName:r.client,clientAddr:'',clientTel:'',site:'',items:[{desc:r.desc||'支払い',qty:1,price:Number(r.amt)}],taxRate:10,subtotal:Math.round(Number(r.amt)/1.1),taxAmt:Number(r.amt)-Math.round(Number(r.amt)/1.1),totalAmt:Number(r.amt),receiptForRcv:r.id,paymentDate:td(),paymentMethod:'銀行振込',invoiceRef:r.docId||''};
+  var rec={id:'d'+Date.now(),type:'receipt',date:td(),dueDate:'',clientName:r.client,clientAddr:'',clientTel:'',clientCorp:'',clientEmail:'',site:'',items:[{desc:r.desc||'支払い',qty:1,price:Number(r.amt)}],taxRate:10,subtotal:Math.round(Number(r.amt)/1.1),taxAmt:Number(r.amt)-Math.round(Number(r.amt)/1.1),totalAmt:Number(r.amt),receiptForRcv:r.id,paymentDate:td(),paymentMethod:'銀行振込',invoiceRef:r.docId||''};
   // Find linked invoice
   if(r.docId){var inv=docs.find(function(d){return d.id===r.docId;});if(inv){rec.items=inv.items;rec.subtotal=inv.subtotal;rec.taxAmt=inv.taxAmt;rec.totalAmt=inv.totalAmt;rec.taxRate=inv.taxRate;rec.clientAddr=inv.clientAddr||'';rec.site=inv.site||'';}}
   docs.push(rec);save();
@@ -611,7 +618,7 @@ function opRcv(id){vC();rE=id;bChips('rv-chips','rv-cl');bDescSel('rv-ds-sel',rc
   var prsEl=document.getElementById('rv-prs');prsEl.innerHTML=rcvPrs.map(function(p){return'<div class="prb" onclick="document.getElementById(\'rv-am\').value=\''+p.price+'\';var s=document.getElementById(\'rv-ds-sel\');for(var i=0;i<s.options.length;i++){if(s.options[i].value===\''+p.name.replace(/'/g,"\\'")+'\'){s.selectedIndex=i;break;}}document.getElementById(\'rv-ds\').value=\''+p.name.replace(/'/g,"\\'")+'\';document.getElementById(\'rv-ds\').style.display=\'none\';"><div class="prb-n">'+p.name+'</div><div class="prb-p">¥'+fm(p.price)+'</div></div>';}).join('');
   document.getElementById('ov-rcv').classList.add('on');
   if(id){var r=rcvs.find(function(x){return x.id===id;});document.getElementById('rv-mt').textContent='💰 編集';document.getElementById('rv-cl').value=r.client||'';document.getElementById('rv-dt').value=r.date;document.getElementById('rv-am').value=r.amt;document.getElementById('rv-ds').value=r.desc||'';document.getElementById('rv-ds').style.display='block';document.getElementById('rv-ds-sel').value='__custom__';document.getElementById('rv-doc').value=r.doctype||'none';document.getElementById('rv-due').value=r.dueDate||'';document.getElementById('rv-st').value=r.status||'unpaid';document.getElementById('rv-nt').value=r.note||'';}
-  else{document.getElementById('rv-mt').textContent='💰 もらうお金を記録';document.getElementById('rv-cl').value='';document.getElementById('rv-dt').value=td();document.getElementById('rv-am').value='';document.getElementById('rv-ds').value='';document.getElementById('rv-ds').style.display='none';document.getElementById('rv-ds-sel').value='';document.getElementById('rv-doc').value='invoice';document.getElementById('rv-due').value='';document.getElementById('rv-st').value='unpaid';document.getElementById('rv-nt').value='';}}
+  else{document.getElementById('rv-mt').textContent='💰 受取金額を記録';document.getElementById('rv-cl').value='';document.getElementById('rv-dt').value=td();document.getElementById('rv-am').value='';document.getElementById('rv-ds').value='';document.getElementById('rv-ds').style.display='none';document.getElementById('rv-ds-sel').value='';document.getElementById('rv-doc').value='invoice';document.getElementById('rv-due').value='';document.getElementById('rv-st').value='unpaid';document.getElementById('rv-nt').value='';}}
 function edRcv(id){opRcv(id);}
 function saveRcv(){vC();var ok=true;if(!vR('rv-cl'))ok=false;if(!vN('rv-am'))ok=false;if(!ok)return;spin(true);setTimeout(function(){var descVal=document.getElementById('rv-ds').value.trim();if(!descVal){var selV=document.getElementById('rv-ds-sel').value;if(selV&&selV!=='__custom__')descVal=selV;}
   var rec={date:document.getElementById('rv-dt').value||td(),client:document.getElementById('rv-cl').value.trim(),amt:parseFloat(document.getElementById('rv-am').value),desc:descVal,doctype:document.getElementById('rv-doc').value,status:document.getElementById('rv-st').value,dueDate:document.getElementById('rv-due').value,note:document.getElementById('rv-nt').value.trim()};autoCli(rec.client);
@@ -633,7 +640,7 @@ function opPay(id){vC();pE=id;syncCat();bChips('py-chips','py-cl');bDescSel('py-
   var prsEl=document.getElementById('py-prs');prsEl.innerHTML=payPrs.map(function(p){return'<div class="prb" onclick="document.getElementById(\'py-am\').value=\''+p.price+'\';var s=document.getElementById(\'py-ds-sel\');for(var i=0;i<s.options.length;i++){if(s.options[i].value===\''+p.name.replace(/'/g,"\\'")+'\'){s.selectedIndex=i;break;}}document.getElementById(\'py-ds\').value=\''+p.name.replace(/'/g,"\\'")+'\';document.getElementById(\'py-ds\').style.display=\'none\';"><div class="prb-n">'+p.name+'</div><div class="prb-p">¥'+fm(p.price)+'</div></div>';}).join('');
   document.getElementById('ov-pay').classList.add('on');
   if(id){var r=pays.find(function(x){return x.id===id;});document.getElementById('py-mt').textContent='💳 編集';document.getElementById('py-cl').value=r.client||'';document.getElementById('py-dt').value=r.date;document.getElementById('py-am').value=r.amt;document.getElementById('py-ds').value=r.desc||'';document.getElementById('py-ds').style.display='block';document.getElementById('py-ds-sel').value='__custom__';document.getElementById('py-ct').value=r.cat||cats[0];document.getElementById('py-mt2').value=r.method||'cash';document.getElementById('py-nt').value=r.note||'';}
-  else{document.getElementById('py-mt').textContent='💳 払うお金を記録';document.getElementById('py-cl').value='';document.getElementById('py-dt').value=td();document.getElementById('py-am').value='';document.getElementById('py-ds').value='';document.getElementById('py-ds').style.display='none';document.getElementById('py-ds-sel').value='';document.getElementById('py-ct').value=cats[0]||'';document.getElementById('py-mt2').value='cash';document.getElementById('py-nt').value='';}}
+  else{document.getElementById('py-mt').textContent='💳 支払金額を記録';document.getElementById('py-cl').value='';document.getElementById('py-dt').value=td();document.getElementById('py-am').value='';document.getElementById('py-ds').value='';document.getElementById('py-ds').style.display='none';document.getElementById('py-ds-sel').value='';document.getElementById('py-ct').value=cats[0]||'';document.getElementById('py-mt2').value='cash';document.getElementById('py-nt').value='';}}
 function edPay(id){opPay(id);}
 function savePay(){vC();var ok=true;if(!vR('py-cl'))ok=false;if(!vN('py-am'))ok=false;if(!ok)return;spin(true);setTimeout(function(){var descVal=document.getElementById('py-ds').value.trim();if(!descVal){var selV=document.getElementById('py-ds-sel').value;if(selV&&selV!=='__custom__')descVal=selV;}
   var rec={date:document.getElementById('py-dt').value||td(),client:document.getElementById('py-cl').value.trim(),amt:parseFloat(document.getElementById('py-am').value),desc:descVal,cat:document.getElementById('py-ct').value,method:document.getElementById('py-mt2').value,note:document.getElementById('py-nt').value.trim()};autoCli(rec.client);
@@ -660,8 +667,8 @@ function applyOCR(){var amt=document.getElementById('ocr-amt')?document.getEleme
 // CLIENTS
 function rCli(){var k=document.getElementById('cli-s').value.toLowerCase();var rows=clis.filter(function(c){return!k||c.name.toLowerCase().includes(k);});var el=document.getElementById('cli-list');
   el.innerHTML=rows.length?rows.map(function(c){var rC=rcvs.filter(function(x){return x.client===c.name;}).length;var pC=pays.filter(function(x){return x.client===c.name;}).length;return'<div class="fi"><div class="fi-info"><div class="fi-nm">'+c.name+'</div><div class="fi-sub">'+(c.person?'担当：'+c.person+'　':'')+'取引 '+(rC+pC)+'件'+(c.tel?' ／ '+c.tel:'')+'</div></div><div class="fi-acts"><button class="bt-s" onclick="openCli(\''+c.id+'\')">編集</button> <button class="bt-s bt-d" onclick="dlCli(\''+c.id+'\')">削除</button></div></div>';}).join(''):'<div class="emp">取引先がまだありません</div>';}
-function openCli(id){cE=id;document.getElementById('ov-cli').classList.add('on');if(id){var c=clis.find(function(x){return x.id===id;});document.getElementById('cl-mt').textContent='編集';document.getElementById('cl-nm').value=c.name;document.getElementById('cl-tel').value=c.tel||'';document.getElementById('cl-ps').value=c.person||'';document.getElementById('cl-nt').value=c.note||'';}else{document.getElementById('cl-mt').textContent='取引先を追加';['cl-nm','cl-tel','cl-ps','cl-nt'].forEach(function(i){document.getElementById(i).value='';});}}
-function saveCli(){var n=document.getElementById('cl-nm').value.trim();if(!n){toast('名前を入力');return;}var rec={name:n,tel:document.getElementById('cl-tel').value.trim(),person:document.getElementById('cl-ps').value.trim(),note:document.getElementById('cl-nt').value.trim()};if(cE){var i=clis.findIndex(function(c){return c.id===cE;});if(i>=0)clis[i]=Object.assign({},clis[i],rec);}else clis.push(Object.assign({id:'c'+Date.now()},rec));save();clOv('cli');rCli();toast('保存しました');}
+function openCli(id){cE=id;document.getElementById('ov-cli').classList.add('on');if(id){var c=clis.find(function(x){return x.id===id;});document.getElementById('cl-mt').textContent='編集';document.getElementById('cl-nm').value=c.name;document.getElementById('cl-tel').value=c.tel||'';document.getElementById('cl-ps').value=c.person||'';document.getElementById('cl-nt').value=c.note||'';if(document.getElementById('cl-corp'))document.getElementById('cl-corp').value=c.corp||'';if(document.getElementById('cl-addr'))document.getElementById('cl-addr').value=c.addr||'';if(document.getElementById('cl-email'))document.getElementById('cl-email').value=c.email||'';}else{document.getElementById('cl-mt').textContent='取引先を追加';['cl-nm','cl-tel','cl-ps','cl-nt','cl-corp','cl-addr','cl-email'].forEach(function(i){document.getElementById(i).value='';});}}
+function saveCli(){var n=document.getElementById('cl-nm').value.trim();if(!n){toast('名前を入力');return;}var rec={name:n,tel:document.getElementById('cl-tel').value.trim(),person:document.getElementById('cl-ps').value.trim(),note:document.getElementById('cl-nt').value.trim(),corp:(document.getElementById('cl-corp')||{}).value?document.getElementById('cl-corp').value.trim():'',addr:(document.getElementById('cl-addr')||{}).value?document.getElementById('cl-addr').value.trim():'',email:(document.getElementById('cl-email')||{}).value?document.getElementById('cl-email').value.trim():''};if(cE){var i=clis.findIndex(function(c){return c.id===cE;});if(i>=0)clis[i]=Object.assign({},clis[i],rec);}else clis.push(Object.assign({id:'c'+Date.now()},rec));save();clOv('cli');rCli();toast('保存しました');}
 function dlCli(id){askDel('削除しますか？',function(){clis=clis.filter(function(c){return c.id!==id;});save();rCli();toast('削除しました');});}
 
 // FIXED
@@ -687,9 +694,9 @@ function rDocH(){
     // If invoice and not yet receipted, show "受領済み" button
     if(d.type==='invoice'){var linked=rcvs.find(function(r){return r.docId===d.id;});if(linked&&linked.status==='unpaid')btns='<button class="bt-s bt-grn" style="background:var(--grn);color:#fff;border-color:var(--grn);" onclick="askConfirmPaid(\''+linked.id+'\')">受領済み</button> '+btns;}
     return'<tr><td style="font-size:11px;color:var(--tx2);">'+d.date+'</td><td><span class="tg '+(d.type==='estimate'?'tg-pri':d.type==='invoice'?'tg-grn':'tg-amb')+'">'+DT[d.type]+'</span></td><td>'+d.clientName+'</td><td style="text-align:right;font-weight:700;">¥'+fm(d.totalAmt)+'</td><td style="white-space:nowrap;">'+btns+'</td></tr>';}).join('')+'</tbody></table></div>';}
-function openDoc(t){curDT=t;dE=null;document.getElementById('dc-mt').textContent=DT[t]+'を作成';document.getElementById('dc-to').value='';document.getElementById('dc-addr').value='';document.getElementById('dc-tel').value='';document.getElementById('dc-dt').value=td();document.getElementById('dc-due').value='';document.getElementById('dc-site').value='';document.getElementById('dc-items').innerHTML='';document.getElementById('dc-tax').value='10';
+function openDoc(t){curDT=t;dE=null;document.getElementById('dc-mt').textContent=DT[t]+'を作成';document.getElementById('dc-to').value='';document.getElementById('dc-addr').value='';document.getElementById('dc-tel').value='';if(document.getElementById('dc-corp'))document.getElementById('dc-corp').value='';if(document.getElementById('dc-email'))document.getElementById('dc-email').value='';document.getElementById('dc-dt').value=td();document.getElementById('dc-due').value='';document.getElementById('dc-site').value='';document.getElementById('dc-items').innerHTML='';document.getElementById('dc-tax').value='10';
   // Build presets for doc items
-  var dpEl=document.getElementById('dc-presets');dpEl.innerHTML=docPrs.map(function(p){return'<div class="prb" onclick="addDIWithPreset(\''+p.name.replace(/'/g,"\\'")+'\','+p.price+')"><div class="prb-n" style="font-size:10px;">'+p.name+'</div><div class="prb-p">¥'+fm(p.price)+'</div></div>';}).join('');
+  var dpEl=document.getElementById('dc-presets');dpEl.innerHTML=rcvPrs.map(function(p){return'<div class="prb" onclick="addDIWithPreset(\''+p.name.replace(/'/g,"\\'")+'\','+p.price+')"><div class="prb-n" style="font-size:10px;">'+p.name+'</div><div class="prb-p">¥'+fm(p.price)+'</div></div>';}).join('');
   addDI();calcDc();
   document.getElementById('dc-addr-w').style.display=optOn('clientAddr')?'flex':'none';document.getElementById('dc-tel-w').style.display=optOn('clientTel')?'flex':'none';
   document.getElementById('dc-due-w').style.display=optOn('dueDate')?'flex':'none';
@@ -707,7 +714,7 @@ function saveDc(){var cn=document.getElementById('dc-to').value.trim();if(!cn){t
   // Get desc from visible input
   r.querySelectorAll('input[type="text"]').forEach(function(inp){if(inp.value.trim())d=inp.value.trim();});
   q=parseFloat(numInputs[0].value)||1;p=parseFloat(numInputs[1].value)||0;if(d||p)items.push({desc:d,qty:q,price:p});});if(!items.length){toast('明細を入力');return;}
-  var rec={id:dE||'d'+Date.now(),type:curDT,date:document.getElementById('dc-dt').value||td(),dueDate:document.getElementById('dc-due').value,clientName:cn,clientAddr:document.getElementById('dc-addr').value.trim(),clientTel:document.getElementById('dc-tel').value.trim(),site:document.getElementById('dc-site').value.trim(),items:items,taxRate:parseFloat(document.getElementById('dc-tax').value)||10,subtotal:t.sub,taxAmt:t.tax,totalAmt:t.tot};
+  var rec={id:dE||'d'+Date.now(),type:curDT,date:document.getElementById('dc-dt').value||td(),dueDate:document.getElementById('dc-due').value,clientName:cn,clientAddr:document.getElementById('dc-addr').value.trim(),clientTel:document.getElementById('dc-tel').value.trim(),clientCorp:(document.getElementById('dc-corp')||{}).value?document.getElementById('dc-corp').value.trim():'',clientEmail:(document.getElementById('dc-email')||{}).value?document.getElementById('dc-email').value.trim():'',site:document.getElementById('dc-site').value.trim(),items:items,taxRate:parseFloat(document.getElementById('dc-tax').value)||10,subtotal:t.sub,taxAmt:t.tax,totalAmt:t.tot};
   if(dE){var i=docs.findIndex(function(d){return d.id===dE;});if(i>=0)docs[i]=rec;}else docs.push(rec);
   if(curDT==='invoice'||curDT==='estimate'){if(!rcvs.some(function(r){return r.docId===rec.id;}))rcvs.push({id:'ar'+Date.now(),date:rec.date,client:rec.clientName,amt:rec.totalAmt,desc:items.map(function(i){return i.desc;}).join('、'),doctype:curDT,status:'unpaid',note:'書類から自動登録',auto:true,docId:rec.id,dueDate:rec.dueDate||''});}
   autoCli(cn);save();clOv('doc');rDocH();toast('保存しました');if(confirm('印刷しますか？'))prDoc(rec.id);}
@@ -717,7 +724,7 @@ function convertToInvoice(id){
   var dueD=new Date();dueD.setDate(dueD.getDate()+30);
   var dueStr=dueD.toISOString().slice(0,10);
   var inv={id:'d'+Date.now(),type:'invoice',date:td(),dueDate:dueStr,clientName:src.clientName,clientAddr:src.clientAddr||'',clientTel:src.clientTel||'',site:src.site||'',items:JSON.parse(JSON.stringify(src.items||[])),taxRate:src.taxRate,subtotal:src.subtotal,taxAmt:src.taxAmt,totalAmt:src.totalAmt};
-  docs.push(inv);save();rDocH();toast('請求書を作成しました');
+  docs.push(inv);rcvs.push({id:'ar'+Date.now(),date:inv.date,client:inv.clientName,amt:inv.totalAmt,desc:(inv.items||[]).map(function(i){return i.desc;}).join('、'),doctype:'invoice',status:'unpaid',note:'見積書から変換',auto:true,docId:inv.id,dueDate:inv.dueDate||''});save();rDocH();if(typeof rRcv==='function')rRcv();toast('請求書を作成しました');
   if(confirm('作成した請求書を印刷しますか？'))prDoc(inv.id);
 }
 function dlDoc(id){askDel('削除しますか？',function(){docs=docs.filter(function(d){return d.id!==id;});save();rDocH();toast('削除しました');});}
@@ -733,7 +740,7 @@ function prDoc(id){var d=docs.find(function(x){return x.id===id;});if(!d)return;
   var html='<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><title>'+d.date+'</title><style>@page{size:A4;margin:15mm;}*{box-sizing:border-box;}body{font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN",sans-serif;max-width:700px;margin:0 auto;padding:20px;color:#1e293b;font-size:12px;line-height:1.5;}h1{font-size:22px;font-weight:900;color:'+tc+';margin:0;}table{width:100%;border-collapse:collapse;}th{background:'+tc+';color:#fff;padding:8px 10px;text-align:left;font-size:11px;}td{padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:11px;}@media print{body{margin:0;padding:10px;}}</style></head><body>';
   if(p.logo){html+='<div style="margin-bottom:14px;"><img src="'+p.logo+'" style="max-height:64px;max-width:220px;"/></div>';}
   html+='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid '+tc+';"><div><h1>'+tn+'</h1><p style="font-size:10px;color:#94a3b8;margin:3px 0 0;">作成日：'+d.date+(d.dueDate&&d.type!=='receipt'?' ／ 支払期限：'+d.dueDate:'')+'</p><p style="font-size:9px;color:#94a3b8;margin:2px 0 0;">※本書類は電子的に発行されたものであり、印紙税法上の課税文書には該当しません。</p></div><div style="text-align:right;position:relative;">'+(p.seal?'<img src="'+p.seal+'" style="position:absolute;top:-6px;right:-4px;width:60px;height:60px;object-fit:contain;opacity:.9;"/>':'')+'<p style="font-size:14px;font-weight:800;margin:0;">'+(p.biz||p.name||'')+'</p>'+(p.addr?'<p style="font-size:10px;color:#64748b;margin:2px 0;">'+p.addr+'</p>':'')+(p.tel?'<p style="font-size:10px;color:#64748b;margin:2px 0;">TEL: '+p.tel+'</p>':'')+(p.tnum?'<p style="font-size:9px;color:#94a3b8;margin:2px 0;">インボイス: '+p.tnum+'</p>':'')+'</div></div>';
-  html+='<div style="background:#f7f9fc;border-radius:8px;padding:12px 16px;margin-bottom:16px;"><p style="font-size:9px;color:#94a3b8;margin:0 0 2px;">【宛先】</p><p style="font-size:16px;font-weight:800;margin:0;">'+d.clientName+' 様</p>'+(d.clientAddr?'<p style="font-size:11px;color:#64748b;margin:2px 0 0;">'+d.clientAddr+'</p>':'')+(d.clientTel?'<p style="font-size:11px;color:#64748b;margin:2px 0 0;">TEL: '+d.clientTel+'</p>':'')+'</div>';
+  html+='<div style="background:#f7f9fc;border-radius:8px;padding:12px 16px;margin-bottom:16px;"><p style="font-size:9px;color:#94a3b8;margin:0 0 2px;">【宛先】</p><p style="font-size:16px;font-weight:800;margin:0;">'+(d.clientCorp?d.clientCorp+'<br>':'')+d.clientName+' 様</p>'+(d.clientAddr?'<p style="font-size:11px;color:#64748b;margin:2px 0 0;">'+d.clientAddr+'</p>':'')+(d.clientTel?'<p style="font-size:11px;color:#64748b;margin:2px 0 0;">TEL: '+d.clientTel+'</p>':'')+(d.clientEmail?'<p style="font-size:11px;color:#64748b;margin:2px 0 0;">'+d.clientEmail+'</p>':'')+'</div>';
 
   if(d.type==='receipt'){html+='<p style="font-size:16px;font-weight:900;margin-bottom:16px;">'+d.date.replace(/-/g,'年').replace(/年(\d+)$/,'月$1日')+'に ¥'+fm(d.totalAmt)+' を領収いたしました</p>';}
   html+='<p style="font-size:18px;font-weight:900;text-align:center;padding:12px;background:'+tc+'10;border-radius:8px;margin-bottom:16px;">合計：<span style="color:'+tc+';">¥'+fm(d.totalAmt)+'</span>（税込）</p>';
@@ -758,7 +765,7 @@ function rSet(){var p=pf;refreshImgPreviews();
   // Pay presets
   document.getElementById('st-pprs').innerHTML=payPrs.length?'<div class="prg">'+payPrs.map(function(p){return'<div class="prb" style="cursor:default;"><div class="prb-n">'+p.name+'</div><div class="prb-p">¥'+fm(p.price)+'</div><div style="margin-top:4px;"><button class="bt-s bt-d" onclick="dlPPr(\''+p.id+'\')">削除</button></div></div>';}).join('')+'</div>':'<div style="font-size:12px;color:var(--tx3);">まだ登録なし</div>';
   // Doc presets
-  document.getElementById('st-dprs').innerHTML=docPrs.length?'<div class="prg">'+docPrs.map(function(p){return'<div class="prb" style="cursor:default;"><div class="prb-n" style="font-size:10px;">'+p.name+'</div><div class="prb-p">¥'+fm(p.price)+'</div><div style="margin-top:4px;"><button class="bt-s bt-d" onclick="dlDPr(\''+p.id+'\')">削除</button></div></div>';}).join('')+'</div>':'<div style="font-size:12px;color:var(--tx3);">まだ登録なし</div>';
+  var _dpEl=document.getElementById('st-dprs');if(_dpEl)_dpEl.innerHTML=docPrs.length?'<div class="prg">'+docPrs.map(function(p){return'<div class="prb" style="cursor:default;"><div class="prb-n" style="font-size:10px;">'+p.name+'</div><div class="prb-p">¥'+fm(p.price)+'</div><div style="margin-top:4px;"><button class="bt-s bt-d" onclick="dlDPr(\''+p.id+'\')">削除</button></div></div>';}).join('')+'</div>':'<div style="font-size:12px;color:var(--tx3);">まだ登録なし</div>';
   document.getElementById('doc-opts-list').innerHTML=docOpts.map(function(o){return'<div class="doc-opt"><input type="checkbox" id="do-'+o.key+'" '+(o.on?'checked':'')+' onchange="toggleDocOpt(\''+o.key+'\',this.checked)"/><label for="do-'+o.key+'">'+o.label+'</label></div>';}).join('');
   syncCat();}
 function toggleDocOpt(k,v){var o=docOpts.find(function(x){return x.key===k;});if(o){o.on=v;save();}}
@@ -781,11 +788,11 @@ function dlDPr(id){docPrs=docPrs.filter(function(p){return p.id!==id;});save();r
 function expAll(){var d={version:V,exportedAt:new Date().toISOString(),meta:meta,rcvs:rcvs,pays:pays,clis:clis,fxd:fxd,docs:docs,cats:cats,pf:pf,docOpts:docOpts,rcvPrs:rcvPrs,payPrs:payPrs,docPrs:docPrs};var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='sugudas_'+td()+'.json';a.click();toast('エクスポートしました');}
 function impAll(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){try{var d=JSON.parse(e.target.result);if(!d.version){toast('無効なファイル');return;}if(!confirm('現在のデータを上書きしますか？'))return;if(d.meta)meta=d.meta;if(d.rcvs)rcvs=d.rcvs;if(d.pays)pays=d.pays;if(d.clis)clis=d.clis;if(d.fxd)fxd=d.fxd;if(d.docs)docs=d.docs;if(d.cats)cats=d.cats;if(d.pf)pf=d.pf;if(d.docOpts)docOpts=d.docOpts;if(d.rcvPrs)rcvPrs=d.rcvPrs;if(d.payPrs)payPrs=d.payPrs;if(d.docPrs)docPrs=d.docPrs;save();toast('インポートしました');go('top');}catch(err){toast('読み込み失敗');}};r.readAsText(f);ev.target.value='';}
 function expCSV(t){
-  if(t==='rcv'){var rows=fR().sort(function(a,b){return b.date.localeCompare(a.date);});if(!rows.length){toast('データなし');return;}var h=['日付','相手先','内容','金額','入金','期限'];var l=[h].concat(rows.map(function(r){return[r.date,r.client,r.desc,r.amt,r.status==='paid'?'入金済':'まだ',r.dueDate||''];}));dlCSV(l,'もらうお金');}
-  else{var rows2=fP().sort(function(a,b){return b.date.localeCompare(a.date);});if(!rows2.length){toast('データなし');return;}var h2=['日付','相手先','内容','種類','支払','金額'];var l2=[h2].concat(rows2.map(function(r){return[r.date,r.client,r.desc,r.cat,ptL(r.method),r.amt];}));dlCSV(l2,'払うお金');}}
+  if(t==='rcv'){var rows=fR().sort(function(a,b){return b.date.localeCompare(a.date);});if(!rows.length){toast('データなし');return;}var h=['日付','相手先','内容','金額','入金','期限'];var l=[h].concat(rows.map(function(r){return[r.date,r.client,r.desc,r.amt,r.status==='paid'?'入金済':'まだ',r.dueDate||''];}));dlCSV(l,'受取金額');}
+  else{var rows2=fP().sort(function(a,b){return b.date.localeCompare(a.date);});if(!rows2.length){toast('データなし');return;}var h2=['日付','相手先','内容','種類','支払','金額'];var l2=[h2].concat(rows2.map(function(r){return[r.date,r.client,r.desc,r.cat,ptL(r.method),r.amt];}));dlCSV(l2,'支払金額');}}
 function dlCSV(l,n){var c='\uFEFF'+l.map(function(r){return r.map(function(v){return'"'+String(v).replace(/"/g,'""')+'"';}).join(',');}).join('\r\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download=n+'_'+td()+'.csv';a.click();}
 function resetAll(){var v=document.getElementById('del-c').value.trim();if(v!=='DELETE'){toast('確認コードが違います');return;}if(!confirm('全データを削除しますか？'))return;rcvs=[];pays=[];clis=[];fxd=DF.map(function(f){return Object.assign({},f);});docs=[];rcvPrs=[];payPrs=[];docPrs=[];pf=Object.assign({},DP);docOpts=DOC_OPTS_DEF.slice();meta={version:V,fixedStartYM:tYM(),createdAt:tYM()};save();document.getElementById('del-c').value='';toast('削除しました');go('top');}
-function init(){syncCat();rH();document.getElementById('hm-period').addEventListener('change',rH);['rv-fm','rv-fs','rv-fk'].forEach(function(i){document.getElementById(i).addEventListener('input',rRcv);});['py-fm','py-fc','py-fk'].forEach(function(i){document.getElementById(i).addEventListener('input',rPay);});document.getElementById('cli-s').addEventListener('input',rCli);}
+function init(){syncCat();rH();document.getElementById('hm-period').addEventListener('change',function(){var _hp=document.getElementById('hm-period'),_hr=document.getElementById('hm-range');if(_hr)_hr.style.display=(_hp.value==='custom')?'flex':'none';rH();});var _hf=document.getElementById('hm-from'),_ht=document.getElementById('hm-to');if(_hf)_hf.addEventListener('change',rH);if(_ht)_ht.addEventListener('change',rH);['rv-fm','rv-fs','rv-fk'].forEach(function(i){document.getElementById(i).addEventListener('input',rRcv);});['py-fm','py-fc','py-fk'].forEach(function(i){document.getElementById(i).addEventListener('input',rPay);});document.getElementById('cli-s').addEventListener('input',rCli);}
 init();
 </script>
 </body>
